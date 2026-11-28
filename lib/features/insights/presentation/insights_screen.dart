@@ -17,6 +17,8 @@ import '../../../core/design/theme/theme_context.dart';
 import '../../../core/design/tokens/k_spacing.dart';
 import '../../tasks/domain/task.dart';
 import '../application/insights_providers.dart';
+import '../../../core/design/components/k_heatmap.dart';
+import '../../habits/domain/habit_heatmap.dart' show allHabitsGrid;
 import '../domain/insights.dart';
 import '../domain/weekly_review.dart';
 import 'holo_panel.dart';
@@ -335,6 +337,42 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> with SingleTick
                 ),
             ],
           ),
+        ),
+        gap,
+      ],
+      if (ref.watch(insightsInputProvider).value case final input?
+          when input.areas.contains(InsightArea.habits) && input.habits.isNotEmpty) ...[
+        HoloPanel(
+          fromLeft: _nextSide(),
+          title: 'Habit year',
+          glyph: KGlyphs.habit,
+          effects: effects,
+          hold: hold,
+          child: () {
+            final grid = allHabitsGrid(input.habits, {
+              for (final c in input.checkIns) (c.habitId, c.date): c.count,
+            }, input.today);
+            final days = grid.cells.whereType<double>().toList();
+            final full = days.where((v) => v >= 1).length;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                KHeatmap(
+                  cells: grid.cells,
+                  firstDay: grid.firstMonday.startOfDay,
+                  semanticLabel: 'All habits done on $full of ${days.length} days in the last year',
+                ),
+                const SizedBox(height: KSpacing.sm),
+                Text(
+                  days.isEmpty
+                      ? "Each square is a day; it fills as you finish that day's habits."
+                      : 'Every habit done on $full of ${days.length} days. Brighter squares: more of that '
+                            "day's habits done. Open a habit for its own year.",
+                  style: muted,
+                ),
+              ],
+            );
+          }(),
         ),
         gap,
       ],

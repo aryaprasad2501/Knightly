@@ -14,6 +14,7 @@ import '../../features/places/presentation/places_screen.dart';
 import '../../features/account/presentation/account_screen.dart';
 import '../../features/search/presentation/search_screen.dart';
 import '../../features/wishlist/presentation/wishlist_screen.dart';
+import '../../features/habits/presentation/habit_year_screen.dart';
 import '../../core/design/tokens/k_motion.dart';
 import '../../features/recycle_bin/presentation/recycle_bin_screen.dart';
 import '../../features/routines/presentation/routine_run_screen.dart';
@@ -107,6 +108,11 @@ GoRouter buildAppRouter({required bool includeDevTools}) {
       GoRoute(path: AppRoutes.places, builder: (context, state) => const PlacesScreen()),
       GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountScreen()),
       GoRoute(path: AppRoutes.wishlist, builder: (context, state) => const WishlistScreen()),
+      GoRoute(
+        path: AppRoutes.habitYear,
+        builder: (context, state) =>
+            HabitYearScreen(habitId: int.tryParse(state.pathParameters['id'] ?? '') ?? -1),
+      ),
       // Search opens as a see-through layer over the current page.
       GoRoute(
         path: AppRoutes.search,

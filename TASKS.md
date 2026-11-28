@@ -77,7 +77,7 @@ Status: `[x]` done (works end to end, tested) · `[~]` in progress · `[ ]` not 
 - [x] Habits reminder: one evening check when habits are due (2026-11-28); per-habit times not built
 - [x] Check in for a past day this week (week strip, 2026-11-28)
 - [x] Reorder habits (2026-11-28)
-- [ ] Longer history view / calendar heatmap (natural fit for Insights)
+- [x] Habit heatmap: Year view per habit + Habit year in Insights (2026-11-29)
 - [x] Notes per check-in (2026-11-28)
 
 ## Visual transformation — Dark Knight & Shadow Cat ✅

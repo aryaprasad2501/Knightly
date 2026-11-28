@@ -274,4 +274,28 @@ void main() {
     expect(find.text('Wrote two pages').hitTestable(), findsOneWidget);
     expect(find.text('Add note').hitTestable(), findsNothing);
   });
+
+  testWidgets('the habit editor opens its Year view', (tester) async {
+    usePhoneViewport(tester);
+    await pumpSeededKnightlyApp(
+      tester,
+      now: now,
+      seed: (db) async {
+        final repo = repoAt(db, daysAgo: 20);
+        final id = await repo.create(const HabitDraft(name: 'Journal', schedule: EveryDay()));
+        for (var d = 1; d <= 5; d++) {
+          await repoAt(db).setCount(id, today.addDays(-d), 1);
+        }
+      },
+    );
+    await goToTab(tester, 'Track');
+    await scrollTo(tester, find.text('Journal'));
+    await tester.tap(find.text('Journal').hitTestable());
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Year view'));
+    await settleWithDatabase(tester);
+    expect(find.text('THE LAST YEAR'), findsOneWidget);
+    await scrollTo(tester, find.text('BEST MONTH'));
+    expect(find.text('BEST MONTH'), findsOneWidget);
+  });
 }

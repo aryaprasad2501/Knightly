@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Habit heatmap**: a habit's **Year view** (from its editor) shows every day of the last year as a
+  square (done, part, missed, rest), the share done, current and best streak, the best month and its
+  notes. Insights adds a **Habit year** panel for all habits together.
 - **Wishlist & Purchase Planner** (new module, on Track): items with price, quantity, category (or none),
   status Want → Planned → Bought (tap the status to move it along), link and notes; a monthly budget
   with what's bought and planned against it; filters To buy / Want / Planned / Bought / All; categories

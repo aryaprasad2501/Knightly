@@ -16,6 +16,7 @@ import 'package:knightly/core/design/components/k_divider.dart';
 import 'package:knightly/core/design/components/k_dropdown.dart';
 import 'package:knightly/core/design/components/k_empty_state.dart';
 import 'package:knightly/core/design/components/k_fab.dart';
+import 'package:knightly/core/design/components/k_heatmap.dart';
 import 'package:knightly/core/design/components/k_icon_button.dart';
 import 'package:knightly/core/design/components/k_loading_indicator.dart';
 import 'package:knightly/core/design/components/k_metal_text.dart';
@@ -384,5 +385,22 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Add'));
     expect(taps, 1);
     expect(tester.getSize(find.byType(KFab)).width, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets('KHeatmap lays out a year of squares and speaks one summary', (tester) async {
+    await pumpThemed(
+      tester,
+      SizedBox(
+        width: 360,
+        child: KHeatmap(
+          cells: [for (var i = 0; i < 53 * 7; i++) i.isEven ? 1.0 : null],
+          firstDay: DateTime(2025, 12, 1),
+          semanticLabel: 'Done on 10 of 12 days',
+        ),
+      ),
+    );
+    expect(find.bySemanticsLabel('Done on 10 of 12 days'), findsOneWidget);
+    expect(tester.getSize(find.byType(KHeatmap)).width, lessThanOrEqualTo(360));
+    expect(find.text('D'), findsWidgets, reason: 'month initials (December)');
   });
 }

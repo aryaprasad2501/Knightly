@@ -18,6 +18,8 @@ abstract final class AppRoutes {
   static const account = '/account';
   static const search = '/search';
   static const wishlist = '/wishlist';
+  static const habitYear = '/habits/:id/year';
+  static String habitYearFor(int id) => '/habits/$id/year';
 
   /// A routine's run-through mode. Build with [routineRunFor].
   static const routineRun = '/routines/:id/run';

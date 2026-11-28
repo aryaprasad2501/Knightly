@@ -23,11 +23,13 @@ import '../../../../core/design/icons/k_glyphs.dart';
 import '../../../../core/design/theme/k_tone.dart';
 import '../../../../core/design/theme/theme_context.dart';
 import '../../../../core/design/tokens/k_spacing.dart';
+import '../../../../core/design/components/k_heatmap.dart';
 import 'gallery_section.dart';
 
 List<Widget> galleryDisplay() => const [
   GallerySection(title: 'Surfaces & cards', children: [_Surfaces()]),
   GallerySection(title: 'Progress', children: [_Progress()]),
+  GallerySection(title: 'Heatmap', children: [_Heatmap()]),
   GallerySection(title: 'Feedback', children: [_Feedback()]),
   GallerySection(title: 'Overlays', children: [_Overlays()]),
 ];
@@ -252,4 +254,16 @@ class _Overlays extends StatelessWidget {
       ],
     );
   }
+}
+
+class _Heatmap extends StatelessWidget {
+  const _Heatmap();
+
+  @override
+  Widget build(BuildContext context) => KHeatmap(
+    // A sample pattern for the gallery only (debug builds).
+    cells: [for (var i = 0; i < 53 * 7; i++) i % 7 == 6 ? null : (i % 5) / 4],
+    firstDay: DateTime(2025, 12, 1),
+    semanticLabel: 'Sample heatmap',
+  );
 }

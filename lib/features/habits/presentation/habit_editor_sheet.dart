@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../app/router/app_routes.dart';
 import '../../../core/design/components/k_bottom_sheet.dart';
 import '../../../core/design/components/k_button.dart';
 import '../../../core/design/components/k_chip.dart';
@@ -267,6 +269,18 @@ class _HabitEditorState extends ConsumerState<_HabitEditor> {
                 ),
                 if (!_isNew) ...[
                   const SizedBox(height: KSpacing.lg),
+                  KButton(
+                    label: 'Year view',
+                    glyph: KGlyphs.chart,
+                    variant: KButtonVariant.secondary,
+                    expand: true,
+                    onPressed: () {
+                      final router = GoRouter.of(context);
+                      Navigator.of(context).pop();
+                      router.push(AppRoutes.habitYearFor(widget.habit!.id));
+                    },
+                  ),
+                  const SizedBox(height: KSpacing.sm),
                   KButton(
                     label: 'Archive habit',
                     glyph: KGlyphs.archive,

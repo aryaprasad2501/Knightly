@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
+import '../domain/bug_report.dart';
+import 'report_bug_sheet.dart';
 import '../../account/application/account_providers.dart';
 import '../../../core/design/ambient/k_backdrop.dart';
 import '../../../core/design/components/k_bottom_sheet.dart';
@@ -247,6 +249,16 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: KSpacing.xl),
         KSectionHeader(context.byStyle('Intel', 'About')),
+        KCard(
+          glyph: KGlyphs.alert,
+          title: 'Report a bug',
+          subtitle: bugReportEmail.isEmpty
+              ? 'Not set up in this build'
+              : 'Opens your mail app with the details filled in',
+          trailing: chevron,
+          onTap: bugReportEmail.isEmpty ? null : () => showReportBugSheet(context),
+        ),
+        const SizedBox(height: KSpacing.md),
         KSurface(
           child: Column(
             children: [

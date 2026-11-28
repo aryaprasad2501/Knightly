@@ -6,6 +6,10 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Report a bug** (Settings › About): describe the problem and Knightly opens your mail app with it
+  and the app/phone details filled in (never your records); you press Send. The address is set when
+  building (`--dart-define=KNIGHTLY_BUG_EMAIL=…`) so it isn't in the public source; without it the
+  option says it isn't set up.
 - **Habit check-in notes**: "Add note" under each habit (today), or long-press a day in the week
   strip for an earlier day; the sheet lists recent notes. A note never counts as a check-in; unticking
   a day keeps its note. Included in backups and sync.

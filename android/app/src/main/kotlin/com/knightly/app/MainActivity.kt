@@ -1,7 +1,9 @@
 package com.knightly.app
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.os.Build
 import android.net.Uri
 import android.provider.OpenableColumns
 import io.flutter.embedding.android.FlutterActivity
@@ -20,6 +22,33 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // "Report a bug": phone details for the report, and handing the
+        // prefilled email to the person's own mail app (they press Send).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SUPPORT_CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "deviceInfo" -> result.success(
+                    mapOf(
+                        "android" to Build.VERSION.RELEASE,
+                        "sdk" to Build.VERSION.SDK_INT,
+                        "model" to "${Build.MANUFACTURER} ${Build.MODEL}",
+                    ),
+                )
+                "email" -> {
+                    val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+                        putExtra(Intent.EXTRA_EMAIL, arrayOf(call.argument<String>("to") ?: ""))
+                        putExtra(Intent.EXTRA_SUBJECT, call.argument<String>("subject") ?: "")
+                        putExtra(Intent.EXTRA_TEXT, call.argument<String>("body") ?: "")
+                    }
+                    try {
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (e: ActivityNotFoundException) {
+                        result.success(false) // No mail app on this phone.
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             if (pending != null) {
                 result.error("busy", "Another file dialog is already open.", null)
@@ -107,6 +136,7 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val CHANNEL = "knightly/documents"
+        private const val SUPPORT_CHANNEL = "knightly/support"
         private const val REQUEST_SAVE = 4101
         private const val REQUEST_OPEN = 4102
         private const val MAX_OPEN_BYTES = 32 * 1024 * 1024

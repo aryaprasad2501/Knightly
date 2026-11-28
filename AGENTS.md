@@ -27,6 +27,7 @@ python tool/brand/apply_launcher_icon.py                    # launcher icon from
 python tool/backdrops/prepare_backdrops.py                 # page backdrops + logos from KNIGHTLY_THEME_PACK/user_supplied
 flutter build apk --release --dart-define=KNIGHTLY_PERF=true  # frame-timing build (logcat: KNIGHTLY_PERF)
 flutter build appbundle --release                     # store build (needs the release key: docs/RELEASE_SIGNING.md)
+flutter build apk --release --dart-define=KNIGHTLY_BUG_EMAIL=you@example.com  # enables Report a bug (address stays out of Git)
 ```
 
 If a Gradle build fails with a missing resource that exists on disk, run

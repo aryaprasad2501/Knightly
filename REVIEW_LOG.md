@@ -51,6 +51,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 36 | Edit scope for repeating missions | 5c2c160 | Edit a repeating mission, Save: choose This one only / future / all |
 | 37 | Wishlist data (no screens yet) | d17dfb2 | Nothing to try yet; tests cover it |
 | 38 | Search as see-through overlay | 13b3bda | Tap the magnifier: bar + results over the dimmed page |
+| 39 | Wishlist screens | 92c84e5 | Track > Wishlist: Add item, tap status, Open list, Set a monthly budget, filters, categories |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

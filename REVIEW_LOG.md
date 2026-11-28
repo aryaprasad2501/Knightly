@@ -60,7 +60,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 45 | Help Center | 9cce43f | Settings > Help: search "repeat", open a guide, open a question, Welcome tour, Report a bug |
 | 46 | Demo mode | 4a7dfa1 | Settings > Help > Try with sample data; look around; Leave at the top; your data is back |
 | 47 | Units | 5e83b32 | Settings > Units: fl oz, lb, ft / in; then Track > Water, Body stats, a workout set |
-| 48 | Classic theme | (this commit) | Settings > choose CLASSIC; walk every tab, a details page, Insights; switch back and forth |
+| 48 | Classic theme | be03e00 | Settings > choose CLASSIC; walk every tab, a details page, Insights; switch back and forth |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

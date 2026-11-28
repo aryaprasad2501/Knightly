@@ -98,6 +98,7 @@ void main() {
       'Workouts',
       'Nutrition',
       'Home care',
+      'Wishlist',
     ]);
     expect(tab('Track'), findsNothing);
 

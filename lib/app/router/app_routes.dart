@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   static const places = '/places';
   static const account = '/account';
   static const search = '/search';
+  static const wishlist = '/wishlist';
 
   /// A routine's run-through mode. Build with [routineRunFor].
   static const routineRun = '/routines/:id/run';

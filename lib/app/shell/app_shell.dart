@@ -51,6 +51,7 @@ class AppShell extends ConsumerStatefulWidget {
           on.contains(AppModule.routines) ||
           on.contains(AppModule.analytics) ||
           on.contains(AppModule.homeCare) ||
+          on.contains(AppModule.wishlist) ||
           on.any(AppModule.trackers.contains),
     _ => true,
   };

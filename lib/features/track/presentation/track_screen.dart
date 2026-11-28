@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../wishlist/presentation/wishlist_section.dart';
 import '../../../core/design/ambient/k_backdrop.dart';
 import '../../../core/design/components/k_activity_rings.dart';
 import '../../../core/design/components/k_chip.dart';
@@ -58,6 +59,7 @@ class TrackScreen extends ConsumerWidget {
       TrackPanel.workouts => const WorkoutsSection(),
       TrackPanel.nutrition => const NutritionSection(),
       TrackPanel.homeCare => const HomeCareSection(),
+      TrackPanel.wishlist => const WishlistSection(),
     };
     final shown = {
       for (final p in order)

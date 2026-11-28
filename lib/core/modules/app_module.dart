@@ -28,7 +28,8 @@ enum AppModule {
     'Home care',
     'Chores, plant care, pet care and maintenance on repeat, with reminders',
     built: true,
-  );
+  ),
+  wishlist('Wishlist', 'Things to buy: categories, prices, status and a monthly budget', built: true);
 
   const AppModule(this.label, this.description, {this.built = false});
 

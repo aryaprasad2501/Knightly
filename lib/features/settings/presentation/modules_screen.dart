@@ -28,6 +28,7 @@ class ModulesScreen extends ConsumerWidget {
     AppModule.workouts => KGlyphs.dumbbell,
     AppModule.nutrition => KGlyphs.leaf,
     AppModule.homeCare => KGlyphs.home,
+    AppModule.wishlist => KGlyphs.spark,
   };
 
   Future<void> _set(BuildContext context, WidgetRef ref, AppModule module, bool on) async {

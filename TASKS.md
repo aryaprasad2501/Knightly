@@ -119,7 +119,7 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Workouts (2026-11-27)
 - [x] Nutrition (2026-11-27)
 - [x] Home care — chores, garden, pets, maintenance with reminders (2026-11-27)
-- [ ] Wishlist & Purchase Planner (separate module; shopping lists live here, not in Home care)
+- [x] Wishlist & Purchase Planner (2026-11-29)
 - [x] Home care "When I get home" reminders (2026-11-28) — arrival trigger still to be checked on a real phone
 - [x] Workouts details page (charts and stats like Water / Sleep / Nutrition) (2026-11-28)
 - [x] Insights command centre (2026-11-27)

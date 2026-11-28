@@ -12,7 +12,8 @@ enum TrackPanel {
   sleep('Sleep', AppModule.sleep),
   workouts('Workouts', AppModule.workouts),
   nutrition('Nutrition', AppModule.nutrition),
-  homeCare('Home care', AppModule.homeCare);
+  homeCare('Home care', AppModule.homeCare),
+  wishlist('Wishlist', AppModule.wishlist);
 
   const TrackPanel(this.label, this.module);
 

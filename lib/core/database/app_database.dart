@@ -13,6 +13,7 @@ import '../../features/routines/data/routines_tables.dart';
 import '../../features/sleep/data/sleep_tables.dart';
 import '../../features/tasks/data/tasks_tables.dart';
 import '../../features/today/data/today_tables.dart';
+import '../../features/wishlist/data/wishlist_tables.dart';
 import '../../features/water/data/water_tables.dart';
 import '../../features/workouts/data/workouts_tables.dart';
 import 'ids.dart';
@@ -42,7 +43,7 @@ class AppSettings extends Table {
 /// v4 uuid / updatedAt / deletedAt on projects, tasks and habits (sync-ready
 /// ids, Recycle Bin) · v5 Calendar: events + event_exceptions · v6 routines, routine_steps,
 /// routine_runs · v7 water_logs · v8 sleep_logs · v9 workouts, workout_sets · v10 foods,
-/// meal_entries · v11 care_jobs, care_logs · v12 care_jobs.category · v13 task_checks · v14 workout_templates · v15 sync_outbox, sync_tombstones, sync_meta + change triggers · v16 triggers store UTC times with 'Z' and use upserts · v17 habits.position · v18 habit_check_ins.note · v19 day_reviews · v20 tasks.sort_order.
+/// meal_entries · v11 care_jobs, care_logs · v12 care_jobs.category · v13 task_checks · v14 workout_templates · v15 sync_outbox, sync_tombstones, sync_meta + change triggers · v16 triggers store UTC times with 'Z' and use upserts · v17 habits.position · v18 habit_check_ins.note · v19 day_reviews · v20 tasks.sort_order · v21 wish_categories, wish_items.
 @DriftDatabase(
   include: {'sync_tracking.drift'},
   tables: [
@@ -67,13 +68,15 @@ class AppSettings extends Table {
     CareJobs,
     CareLogs,
     DayReviews,
+    WishCategories,
+    WishItems,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openDefault());
 
   @override
-  int get schemaVersion => 20;
+  int get schemaVersion => 21;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -401,6 +404,22 @@ class AppDatabase extends _$AppDatabase {
     // Mission order within a day: one new nullable column.
     from19To20: (m, schema) async {
       await m.addColumn(schema.tasks, schema.tasks.sortOrder);
+    },
+    // Wishlist & Purchase Planner: two new tables and their sync triggers.
+    from20To21: (m, schema) async {
+      await m.createTable(schema.wishCategories);
+      await m.createTable(schema.wishItems);
+      await m.createIndex(schema.wishItemsStatus);
+      for (final trigger in [
+        schema.syncWishCategoriesInsert,
+        schema.syncWishCategoriesUpdate,
+        schema.syncWishCategoriesDelete,
+        schema.syncWishItemsInsert,
+        schema.syncWishItemsUpdate,
+        schema.syncWishItemsDelete,
+      ]) {
+        await m.createTrigger(trigger);
+      }
     },
   );
 

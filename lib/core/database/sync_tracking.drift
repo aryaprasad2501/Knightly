@@ -13,6 +13,7 @@ import '../../features/workouts/data/workouts_tables.dart';
 import '../../features/nutrition/data/nutrition_tables.dart';
 import '../../features/home_care/data/home_care_tables.dart';
 import '../../features/today/data/today_tables.dart';
+import '../../features/wishlist/data/wishlist_tables.dart';
 
 CREATE TABLE sync_outbox (
   entity TEXT NOT NULL,
@@ -373,6 +374,44 @@ WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying') AND OLD.uuid 
 BEGIN
   DELETE FROM sync_outbox WHERE entity = 'day_reviews' AND row_key = OLD.uuid;
   INSERT INTO sync_tombstones (entity, doc_id, deleted_at) VALUES ('day_reviews', OLD.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, doc_id) DO UPDATE SET deleted_at = excluded.deleted_at;
+END;
+
+CREATE TRIGGER sync_wish_categories_insert AFTER INSERT ON wish_categories
+WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying')
+BEGIN
+  INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES ('wish_categories', NEW.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;
+END;
+
+CREATE TRIGGER sync_wish_categories_update AFTER UPDATE ON wish_categories
+WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying')
+BEGIN
+  INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES ('wish_categories', NEW.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;
+END;
+
+CREATE TRIGGER sync_wish_categories_delete AFTER DELETE ON wish_categories
+WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying') AND OLD.uuid IS NOT NULL
+BEGIN
+  DELETE FROM sync_outbox WHERE entity = 'wish_categories' AND row_key = OLD.uuid;
+  INSERT INTO sync_tombstones (entity, doc_id, deleted_at) VALUES ('wish_categories', OLD.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, doc_id) DO UPDATE SET deleted_at = excluded.deleted_at;
+END;
+
+CREATE TRIGGER sync_wish_items_insert AFTER INSERT ON wish_items
+WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying')
+BEGIN
+  INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES ('wish_items', NEW.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;
+END;
+
+CREATE TRIGGER sync_wish_items_update AFTER UPDATE ON wish_items
+WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying')
+BEGIN
+  INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES ('wish_items', NEW.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;
+END;
+
+CREATE TRIGGER sync_wish_items_delete AFTER DELETE ON wish_items
+WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = 'applying') AND OLD.uuid IS NOT NULL
+BEGIN
+  DELETE FROM sync_outbox WHERE entity = 'wish_items' AND row_key = OLD.uuid;
+  INSERT INTO sync_tombstones (entity, doc_id, deleted_at) VALUES ('wish_items', OLD.uuid, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) ON CONFLICT (entity, doc_id) DO UPDATE SET deleted_at = excluded.deleted_at;
 END;
 
 CREATE TRIGGER sync_habit_check_ins_insert AFTER INSERT ON habit_check_ins

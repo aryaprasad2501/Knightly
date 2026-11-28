@@ -44,6 +44,8 @@ const syncTables = [
   SyncTableSpec('care_jobs'),
   SyncTableSpec('care_logs', parents: {'job_id': 'care_jobs'}),
   SyncTableSpec('day_reviews'),
+  SyncTableSpec('wish_categories'),
+  SyncTableSpec('wish_items', parents: {'category_id': 'wish_categories'}),
 ];
 
 SyncTableSpec specFor(String table) => syncTables.firstWhere((s) => s.table == table);

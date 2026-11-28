@@ -75,6 +75,8 @@ class BackupService {
         _db.workoutTemplates,
       )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
       final reviews = await (_db.select(_db.dayReviews)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+      final wishCats = await (_db.select(_db.wishCategories)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+      final wishes = await (_db.select(_db.wishItems)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
       return <String, List<Map<String, Object?>>>{
         'settings': [
           for (final s in settings)
@@ -365,6 +367,35 @@ class BackupService {
               'updatedAt': _time(r.updatedAt),
             },
         ],
+        'wishCategories': [
+          for (final c in wishCats)
+            {
+              'id': c.id,
+              'uuid': c.uuid,
+              'name': c.name,
+              'createdAt': _time(c.createdAt),
+              'updatedAt': _time(c.updatedAt),
+              'deletedAt': _time(c.deletedAt),
+            },
+        ],
+        'wishItems': [
+          for (final w in wishes)
+            {
+              'id': w.id,
+              'uuid': w.uuid,
+              'categoryId': w.categoryId,
+              'name': w.name,
+              'quantity': w.quantity,
+              'priceMinor': w.priceMinor,
+              'status': w.status,
+              'notes': w.notes,
+              'link': w.link,
+              'boughtAt': _time(w.boughtAt),
+              'createdAt': _time(w.createdAt),
+              'updatedAt': _time(w.updatedAt),
+              'deletedAt': _time(w.deletedAt),
+            },
+        ],
       };
     });
 
@@ -469,6 +500,8 @@ class BackupService {
       taskChecks: [for (final r in tables['taskChecks']!) _taskCheckRow(r)],
       templates: [for (final r in tables['workoutTemplates']!) _templateRow(r)],
       reviews: [for (final r in tables['dayReviews']!) _reviewRow(r)],
+      wishCategories: [for (final r in tables['wishCategories']!) _wishCategoryRow(r)],
+      wishItems: [for (final r in tables['wishItems']!) _wishItemRow(r)],
     );
     _checkRelations(parsed);
     return parsed;
@@ -565,6 +598,15 @@ class BackupService {
     unique(p.templates.map((r) => r.uuid.value));
     unique(p.reviews.map((r) => r.id.value));
     unique(p.reviews.map((r) => r.date.value));
+    unique(p.wishCategories.map((r) => r.id.value));
+    unique(p.wishCategories.map((r) => r.uuid.value));
+    unique(p.wishItems.map((r) => r.id.value));
+    unique(p.wishItems.map((r) => r.uuid.value));
+    final wishCategoryIds = {for (final r in p.wishCategories) r.id.value};
+    for (final w in p.wishItems) {
+      final c = w.categoryId.value;
+      if (c != null && !wishCategoryIds.contains(c)) throw _damaged;
+    }
   }
 
   // ---- Restore --------------------------------------------------------------
@@ -579,6 +621,8 @@ class BackupService {
       await _db.delete(_db.taskChecks).go();
       await _db.delete(_db.workoutTemplates).go();
       await _db.delete(_db.dayReviews).go();
+      await _db.delete(_db.wishItems).go();
+      await _db.delete(_db.wishCategories).go();
       await _db.delete(_db.careLogs).go();
       await _db.delete(_db.careJobs).go();
       await _db.delete(_db.mealEntries).go();
@@ -619,6 +663,8 @@ class BackupService {
         b.insertAll(_db.taskChecks, parsed.taskChecks);
         b.insertAll(_db.workoutTemplates, parsed.templates);
         b.insertAll(_db.dayReviews, parsed.reviews);
+        b.insertAll(_db.wishCategories, parsed.wishCategories);
+        b.insertAll(_db.wishItems, parsed.wishItems);
       });
     });
     return parsed.summary;
@@ -935,6 +981,36 @@ class BackupService {
     updatedAt: Value(_requiredTime(r, 'updatedAt')),
   );
 
+  WishCategoriesCompanion _wishCategoryRow(Map<String, Object?> r) => WishCategoriesCompanion.insert(
+    id: Value(_int(r, 'id')),
+    uuid: Value(_uuid(r)),
+    name: _string(r, 'name', min: 1, max: 40),
+    createdAt: Value(_requiredTime(r, 'createdAt')),
+    updatedAt: Value(_requiredTime(r, 'updatedAt')),
+    deletedAt: Value(_optionalTime(r, 'deletedAt')),
+  );
+
+  WishItemsCompanion _wishItemRow(Map<String, Object?> r) {
+    final status = _int(r, 'status');
+    final quantity = _int(r, 'quantity');
+    if (status < 0 || status > 2 || quantity < 1) throw _damaged;
+    return WishItemsCompanion.insert(
+      id: Value(_int(r, 'id')),
+      uuid: Value(_uuid(r)),
+      categoryId: Value(_optionalInt(r, 'categoryId')),
+      name: _string(r, 'name', min: 1, max: 80),
+      quantity: Value(quantity),
+      priceMinor: Value(_optionalInt(r, 'priceMinor')),
+      status: Value(status),
+      notes: Value(_string(r, 'notes', max: 500)),
+      link: Value(_optionalString(r, 'link')),
+      boughtAt: Value(_optionalTime(r, 'boughtAt')),
+      createdAt: Value(_requiredTime(r, 'createdAt')),
+      updatedAt: Value(_requiredTime(r, 'updatedAt')),
+      deletedAt: Value(_optionalTime(r, 'deletedAt')),
+    );
+  }
+
   DayReviewsCompanion _reviewRow(Map<String, Object?> r) {
     final rating = _optionalInt(r, 'rating');
     if (rating != null && (rating < 1 || rating > 5)) throw _damaged;
@@ -1028,6 +1104,8 @@ class _Parsed {
     required this.taskChecks,
     required this.templates,
     required this.reviews,
+    required this.wishCategories,
+    required this.wishItems,
   });
 
   final BackupSummary summary;
@@ -1052,6 +1130,8 @@ class _Parsed {
   final List<TaskChecksCompanion> taskChecks;
   final List<WorkoutTemplatesCompanion> templates;
   final List<DayReviewsCompanion> reviews;
+  final List<WishCategoriesCompanion> wishCategories;
+  final List<WishItemsCompanion> wishItems;
 }
 
 final backupServiceProvider = Provider<BackupService>(

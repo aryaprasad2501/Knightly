@@ -14,6 +14,7 @@ UUID_TABLES = [
     'projects', 'tasks', 'task_checks', 'habits', 'events', 'routines', 'routine_steps',
     'routine_runs', 'water_logs', 'sleep_logs', 'workouts', 'workout_sets', 'workout_templates',
     'foods', 'meal_entries', 'care_jobs', 'care_logs', 'day_reviews',
+    'wish_categories', 'wish_items',
 ]
 
 # Settings that describe this phone, never synced (keep in step with
@@ -74,6 +75,7 @@ import '../../features/workouts/data/workouts_tables.dart';
 import '../../features/nutrition/data/nutrition_tables.dart';
 import '../../features/home_care/data/home_care_tables.dart';
 import '../../features/today/data/today_tables.dart';
+import '../../features/wishlist/data/wishlist_tables.dart';
 
 CREATE TABLE sync_outbox (
   entity TEXT NOT NULL,

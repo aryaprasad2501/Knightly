@@ -22,6 +22,8 @@ import 'package:knightly/features/sleep/data/sleep_repository.dart';
 import 'package:knightly/features/sleep/domain/sleep.dart';
 import 'package:knightly/features/tasks/data/task_repository.dart';
 import 'package:knightly/features/today/data/day_review_repository.dart';
+import 'package:knightly/features/wishlist/data/wishlist_repository.dart';
+import 'package:knightly/features/wishlist/domain/wishlist.dart';
 import 'package:knightly/features/tasks/domain/recurrence.dart';
 import 'package:knightly/features/tasks/domain/task.dart';
 import 'package:knightly/features/water/data/water_repository.dart';
@@ -85,6 +87,15 @@ void main() {
     await habits.setCount(water, today, 2);
     await habits.archive(water);
     await DayReviewRepository(db, clock: () => now).save(today, rating: 4, note: 'Good day');
+    final wishes = WishlistRepository(db, clock: () => now);
+    final gifts = await wishes.createCategory('Gifts');
+    await wishes.create(
+      WishItemDraft(name: 'Scarf', categoryId: gifts, priceMinor: 120000, link: 'https://shop.example/scarf'),
+    );
+    await wishes.setStatus(
+      await wishes.create(const WishItemDraft(name: 'Lamp', quantity: 2)),
+      WishStatus.bought,
+    );
     await db
         .into(db.workoutTemplates)
         .insert(

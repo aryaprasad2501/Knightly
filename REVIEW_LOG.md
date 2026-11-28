@@ -57,7 +57,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 42 | Habit heatmap | 7920348 | Tap a habit > Year view; Insights > Habit year |
 | 43 | Automatic sleep detection | 6d4ec72 | Track > Sleep > Detect sleep automatically; allow Physical activity; next morning the night appears |
 | 44 | Welcome tour (onboarding) | 016f964 | Settings > Welcome tour: Next / Back / Skip, Allow reminders on step 5 |
-| 45 | Help Center | (this commit) | Settings > Help: search "repeat", open a guide, open a question, Welcome tour, Report a bug |
+| 45 | Help Center | 9cce43f | Settings > Help: search "repeat", open a guide, open a question, Welcome tour, Report a bug |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

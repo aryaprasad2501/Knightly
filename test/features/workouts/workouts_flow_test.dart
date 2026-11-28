@@ -35,7 +35,7 @@ Future<void> settle(WidgetTester tester) async {
 }
 
 Future<void> tapShown(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await ensureClear(tester, finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
 }

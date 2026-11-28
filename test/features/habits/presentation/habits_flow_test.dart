@@ -22,7 +22,7 @@ Future<void> goToTab(WidgetTester tester, String label) async {
 }
 
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await ensureClear(tester, finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
 }
@@ -238,7 +238,8 @@ void main() {
       },
     );
     await goToTab(tester, 'Track');
-    await tapVisible(tester, find.widgetWithText(KButton, 'Reorder').hitTestable().first);
+    await scrollTo(tester, find.widgetWithText(KButton, 'Reorder'));
+    await tester.tap(find.widgetWithText(KButton, 'Reorder').hitTestable().first);
     await tester.pumpAndSettle();
     expect(find.text('Reorder habits'), findsOneWidget);
 
@@ -264,7 +265,8 @@ void main() {
       seed: (db) => repoAt(db).create(const HabitDraft(name: 'Journal', schedule: EveryDay())),
     );
     await goToTab(tester, 'Track');
-    await tapVisible(tester, find.text('Add note').hitTestable().first);
+    await scrollTo(tester, find.text('Add note'));
+    await tester.tap(find.text('Add note').hitTestable().first);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'Wrote two pages');
     await tester.tap(find.text('Save note'));

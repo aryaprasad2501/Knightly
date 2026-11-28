@@ -165,6 +165,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   active: i == widget.navigationShell.currentIndex,
                   child: KPageChrome(
                     onSettings: () => context.push(AppRoutes.settings),
+                    onSearch: () => context.push(AppRoutes.search),
                     child: widget.children[i],
                   ),
                 ),

@@ -115,7 +115,7 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> with SingleTick
                       padding: EdgeInsets.fromLTRB(
                         KSpacing.gutter,
                         insets.top + KSpacing.xl,
-                        KSpacing.gutter + 40,
+                        KSpacing.gutter + 92,
                         KSpacing.lg,
                       ),
                       sliver: SliverToBoxAdapter(child: _Header(period: _period)),
@@ -196,6 +196,17 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> with SingleTick
                       tooltip: 'Settings',
                       variant: KIconButtonVariant.tonal,
                       onPressed: chrome.onSettings,
+                    ),
+                  ),
+                if (chrome?.onSearch case final onSearch?)
+                  Positioned(
+                    top: insets.top + KSpacing.xs,
+                    right: KSpacing.gutter - KSpacing.sm + 52,
+                    child: KIconButton(
+                      glyph: KGlyphs.search,
+                      tooltip: 'Search everything',
+                      variant: KIconButtonVariant.tonal,
+                      onPressed: onSearch,
                     ),
                   ),
                 if (_introRunning) Positioned.fill(child: InsightsActivationOverlay(progress: _intro)),

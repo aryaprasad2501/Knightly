@@ -18,7 +18,7 @@ Future<void> goToTab(WidgetTester tester, String label) async {
 
 /// Scrolls [finder] into view (clear of the dock and snackbars), then taps it.
 Future<void> tapShown(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await ensureClear(tester, finder);
   await tester.pumpAndSettle();
   await tester.dragUntilVisible(finder, find.byType(Scrollable).hitTestable().first, const Offset(0, -80));
   await tester.tap(finder);
@@ -66,7 +66,7 @@ void main() {
     expect(inWater(find.text('1 L')), findsWidgets);
 
     final goal = inWater(find.text('Goal · 2 L'));
-    await tester.ensureVisible(goal);
+    await ensureClear(tester, goal);
     await tester.pumpAndSettle();
     await tester.tap(goal);
     await tester.pumpAndSettle();

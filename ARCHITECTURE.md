@@ -113,6 +113,7 @@ of re-implementing them:
 | home_care | `HomeCareCard` (`home_care_card.dart`) | Home |
 | home_care | `HomeCareSection` (`home_care_section.dart`) | Track |
 | home_care | `HomeArrivalRow` (`care_reminders_sheet.dart`) | Settings › Places |
+| tasks, habits, calendar, routines | `showTaskEditor`, `showHabitEditor`, `showEventEditor`, `showRoutineEditor` | Search results |
 | routines | `RoutinesSection` (`routines_section.dart`) | Track tab |
 | routines | `showRoutineEditor()` (`routine_editor_sheet.dart`) | App shell dock "New routine" (Track, habits off); Calendar agenda |
 | routines | `openRoutineRun()` (`routines_section.dart`) | Calendar day agenda |
@@ -492,3 +493,4 @@ codegen not needed yet).
 | D109 | 2026-11-28 | Schema v18: nullable `habit_check_ins.note`. A note-only day is a row with count 0 (never "done": every reader compares count with the target); unticking keeps a noted row; the start date ignores count-0 rows | Notes without a second table; sync and backup carry the column. |
 | D110 | 2026-11-28 | Report a bug via a `knightly/support` MethodChannel (device details + `ACTION_SENDTO mailto:` to the person's mail app) instead of `url_launcher`; recipient from `--dart-define=KNIGHTLY_BUG_EMAIL` so no address is committed to the public repo | No new package; no silent sending; owner's address stays private. |
 | D111 | 2026-11-28 | Signed-in bug reports go to Firestore `bugReports` (create-only rule: own uid, fixed keys, size limits; no reads from the app). One shared configured Firestore (`knightlyFirestore()`), since settings can be applied only once | In-app reports without a server or exposed address. Owner must publish the updated firestore.rules. |
+| D112 | 2026-11-28 | `search` feature: plain-Dart `searchAll` over `Searchable`s built from each module's providers (no copy, no index); `KPageChrome.onSearch` puts a search button beside the gear on every tab (Insights too). Search opens results through the modules' public editor entry points | One search for all modules without a new table. |

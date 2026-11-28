@@ -12,15 +12,19 @@ import '../tokens/k_spacing.dart';
 /// Page chrome supplied by the app shell: [onSettings] puts a settings gear
 /// at the top right of every top-level page inside it.
 class KPageChrome extends InheritedWidget {
-  const KPageChrome({super.key, required this.onSettings, required super.child});
+  const KPageChrome({super.key, required this.onSettings, this.onSearch, required super.child});
 
   final VoidCallback onSettings;
+
+  /// Opens search everything; puts a search button beside the gear.
+  final VoidCallback? onSearch;
 
   static KPageChrome? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<KPageChrome>();
 
   @override
-  bool updateShouldNotify(KPageChrome oldWidget) => oldWidget.onSettings != onSettings;
+  bool updateShouldNotify(KPageChrome oldWidget) =>
+      oldWidget.onSettings != onSettings || oldWidget.onSearch != onSearch;
 }
 
 /// Standard top-level page: the theme's live scene behind a large title, then
@@ -173,8 +177,9 @@ class _KPageState extends State<KPage> {
                 padding: EdgeInsets.fromLTRB(
                   KSpacing.gutter,
                   insets.top + KSpacing.xl + (pushed ? 40 : 0),
-                  // Room for the gear at the top right.
-                  KSpacing.gutter + (chrome != null && header == null ? 40 : 0),
+                  // Room for the gear (and search) at the top right.
+                  KSpacing.gutter +
+                      (chrome != null && header == null ? (chrome.onSearch != null ? 92 : 40) : 0),
                   0,
                 ),
                 sliver: SliverToBoxAdapter(
@@ -240,6 +245,17 @@ class _KPageState extends State<KPage> {
                 tooltip: 'Settings',
                 variant: KIconButtonVariant.tonal,
                 onPressed: chrome.onSettings,
+              ),
+            ),
+          if (chrome?.onSearch case final onSearch?)
+            Positioned(
+              top: insets.top + KSpacing.xs,
+              right: KSpacing.gutter - KSpacing.sm + 52,
+              child: KIconButton(
+                glyph: KGlyphs.search,
+                tooltip: 'Search everything',
+                variant: KIconButtonVariant.tonal,
+                onPressed: onSearch,
               ),
             ),
         ],

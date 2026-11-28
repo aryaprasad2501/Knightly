@@ -38,7 +38,7 @@ Finder fieldOf(String label) =>
 
 /// Scrolls [finder] into view (e.g. inside a bottom sheet) and taps it.
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
-  await tester.ensureVisible(finder);
+  await ensureClear(tester, finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
 }

@@ -131,8 +131,32 @@ Color canvasOf(WidgetTester tester, Finder finder) =>
 /// Scrolls the visible page until [finder] is built and on screen. Pages build
 /// lower sections lazily, so anything below the fold needs this first.
 Future<void> scrollTo(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(finder, 250, scrollable: find.byType(Scrollable).hitTestable().first);
+  final scrollable = find.byType(Scrollable).hitTestable().first;
+  await tester.scrollUntilVisible(finder, 250, scrollable: scrollable);
   await tester.pumpAndSettle();
+  // Keep it clear of the buttons fixed at the top (search, settings, back).
+  final top = tester.getTopLeft(finder.first).dy;
+  if (top < 180 && finder.first.hitTestable().evaluate().isEmpty) {
+    await tester.drag(scrollable, Offset(0, 180 - top));
+    await tester.pumpAndSettle();
+  }
+}
+
+/// Like `ensureVisible`, but also keeps [finder] clear of the buttons fixed
+/// at the top of a page (search, settings, back), which would take the tap.
+Future<void> ensureClear(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  // Scroll only when something actually covers it (and never a bottom
+  // sheet: dragging one down closes it).
+  final covered = finder.first.hitTestable().evaluate().isEmpty;
+  final inSheet = find.ancestor(of: finder.first, matching: find.byType(BottomSheet)).evaluate().isNotEmpty;
+  final top = tester.getTopLeft(finder.first).dy;
+  if (covered && !inSheet && top < 180) {
+    final scrollable = find.ancestor(of: finder.first, matching: find.byType(Scrollable)).first;
+    await tester.drag(scrollable, Offset(0, 180 - top));
+    await tester.pumpAndSettle();
+  }
 }
 
 /// Scrolls the visible page back to its top.

@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Search everything**: a search button next to Settings on every tab. Finds missions (titles, notes,
+  checklists), habits (and their check-in notes), events, routines (and steps), Home care jobs, foods
+  and workout templates, grouped by module; tap a result to open it.
 - **Report a bug from inside the app** when signed in with Google: "Send report" files it straight to
   the developer (Firebase `bugReports`, readable only in the console), with "Send by email instead" if
   it can't go. Signed out, the mail app is used as before.

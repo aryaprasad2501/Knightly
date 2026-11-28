@@ -46,6 +46,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 31 | Report a bug | 7df92b4 | Build with --dart-define=KNIGHTLY_BUG_EMAIL=your Gmail; Settings > Report a bug |
 | 32 | In-app bug report; Track tidy; dock box | 6a400e5 | Publish new firestore.rules; signed in: Settings > Report a bug > Send report; Track; dock on Home |
 | 33 | Search everything | 8928056 | Magnifier beside the gear on any tab; try a checklist word or a routine step |
+| 34 | Evening review | 3fb38e4 | Home after 7 pm: Move to tomorrow, rate the day, Save; Insights weekly review |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

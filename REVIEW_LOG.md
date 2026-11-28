@@ -56,7 +56,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 41 | Wishlist picture header | d13810a | Track > Wishlist and its page, in both themes |
 | 42 | Habit heatmap | 7920348 | Tap a habit > Year view; Insights > Habit year |
 | 43 | Automatic sleep detection | 6d4ec72 | Track > Sleep > Detect sleep automatically; allow Physical activity; next morning the night appears |
-| 44 | Welcome tour (onboarding) | (this commit) | Settings > Welcome tour: Next / Back / Skip, Allow reminders on step 5 |
+| 44 | Welcome tour (onboarding) | 016f964 | Settings > Welcome tour: Next / Back / Skip, Allow reminders on step 5 |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

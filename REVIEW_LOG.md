@@ -54,6 +54,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 39 | Wishlist screens | 92c84e5 | Track > Wishlist: Add item, tap status, Open list, Set a monthly budget, filters, categories |
 | 40 | Wishlist everywhere | 32b18dc | Home + > Wishlist item; search an item; delete and restore from Recycle Bin; Insights weekly review |
 | 41 | Wishlist picture header | d13810a | Track > Wishlist and its page, in both themes |
+| 42 | Habit heatmap | 7920348 | Tap a habit > Year view; Insights > Habit year |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

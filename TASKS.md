@@ -151,5 +151,5 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Optional Google account + Firebase cloud sync (2026-11-28; check on a real phone: reinstall + sign in restores data)
 - [x] "Report a bug" via the mail app (2026-11-28; address set at build time)
 - [x] Onboarding: 5-step welcome tour, skippable, replay in Settings (2026-11-29)
-- [ ] Help Center (Settings › Help: guides, FAQ, Report a bug, replay tour)
+- [x] Help Center: Settings › Help with guides, FAQ, search, tour, Report a bug (2026-11-29)
 - [ ] Demo mode (sample data in a separate temporary database)

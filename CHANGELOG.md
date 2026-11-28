@@ -6,6 +6,10 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Help Center** (Settings › Help): 12 short guides (getting around, missions, how repeats work, habits,
+  trackers and the evening review, sleep, wishlist, places, widgets, Google sync, backup and the Recycle
+  Bin, themes), common questions that open to their answers, a search over all of it, the welcome tour
+  and Report a bug. All written in the app; works offline.
 - **Welcome tour**: the first-start welcome is now five short steps: choose a theme, the five tabs, adding
   anything with +, where your data lives (offline, backup file, optional Google sync), and reminders
   (with an "Allow reminders" button). Skip it any time; see it again from Settings › Welcome tour.

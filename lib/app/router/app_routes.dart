@@ -17,6 +17,7 @@ abstract final class AppRoutes {
   static const places = '/places';
   static const account = '/account';
   static const search = '/search';
+  static const help = '/help';
   static const wishlist = '/wishlist';
   static const habitYear = '/habits/:id/year';
   static String habitYearFor(int id) => '/habits/$id/year';

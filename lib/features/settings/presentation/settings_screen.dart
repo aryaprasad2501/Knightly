@@ -3,9 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'welcome_sheet.dart';
 import '../../../app/router/app_routes.dart';
-import '../domain/bug_report.dart';
 import 'report_bug_sheet.dart';
 import '../../account/application/account_providers.dart';
 import '../../../core/design/ambient/k_backdrop.dart';
@@ -252,28 +250,13 @@ class SettingsScreen extends ConsumerWidget {
         KSectionHeader(context.byStyle('Intel', 'About')),
         KCard(
           glyph: KGlyphs.info,
-          title: 'Welcome tour',
-          subtitle: 'The five short steps from the first start: themes, tabs, +, your data, reminders',
+          title: 'Help',
+          subtitle: 'How things work, common questions and the welcome tour',
           trailing: chevron,
-          onTap: () => showWelcomeTour(context),
+          onTap: () => context.push(AppRoutes.help),
         ),
         const SizedBox(height: KSpacing.md),
-        () {
-          final signedIn = ref.watch(accountProvider).value != null;
-          return KCard(
-            glyph: KGlyphs.alert,
-            title: 'Report a bug',
-            subtitle: signedIn
-                ? 'Send it from here, straight to the developer'
-                : bugReportEmail.isEmpty
-                ? 'Sign in with Google (top of Settings) to send reports from here'
-                : 'Opens your mail app with the details filled in',
-            trailing: chevron,
-            onTap: signedIn || bugReportEmail.isNotEmpty
-                ? () => showReportBugSheet(context, signedIn: signedIn)
-                : null,
-          );
-        }(),
+        const ReportBugCard(),
         const SizedBox(height: KSpacing.md),
         KSurface(
           child: Column(

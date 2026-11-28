@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/design/components/k_bottom_sheet.dart';
 import '../../../core/design/components/k_button.dart';
+import '../../../core/design/components/k_card.dart';
+import '../../../core/design/icons/k_glyph.dart';
+import '../../../core/design/icons/k_glyphs.dart';
 import '../../../core/design/components/k_text_field.dart';
 import '../../../core/design/theme/theme_context.dart';
 import '../../../core/design/tokens/k_spacing.dart';
@@ -24,6 +27,30 @@ Future<void> showReportBugSheet(BuildContext context, {required bool signedIn}) 
       : 'Your mail app opens with this filled in; nothing is sent until you press Send.',
   child: const _ReportBug(),
 );
+
+/// The "Report a bug" row, used by Settings and Help: sends from the app when
+/// signed in, else through the mail app when an address is built in.
+class ReportBugCard extends ConsumerWidget {
+  const ReportBugCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final signedIn = ref.watch(accountProvider).value != null;
+    return KCard(
+      glyph: KGlyphs.alert,
+      title: 'Report a bug',
+      subtitle: signedIn
+          ? 'Send it from here, straight to the developer'
+          : bugReportEmail.isEmpty
+          ? 'Sign in with Google (top of Settings) to send reports from here'
+          : 'Opens your mail app with the details filled in',
+      trailing: KIcon(KGlyphs.chevronRight, size: 20, color: context.palette.textMuted),
+      onTap: signedIn || bugReportEmail.isNotEmpty
+          ? () => showReportBugSheet(context, signedIn: signedIn)
+          : null,
+    );
+  }
+}
 
 class _ReportBug extends ConsumerStatefulWidget {
   const _ReportBug();

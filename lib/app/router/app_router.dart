@@ -18,6 +18,7 @@ import '../../features/habits/presentation/habit_year_screen.dart';
 import '../../core/design/tokens/k_motion.dart';
 import '../../features/recycle_bin/presentation/recycle_bin_screen.dart';
 import '../../features/routines/presentation/routine_run_screen.dart';
+import '../../features/settings/presentation/help_screen.dart';
 import '../../features/settings/presentation/modules_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/tasks/presentation/tasks_screen.dart';
@@ -107,6 +108,7 @@ GoRouter buildAppRouter({required bool includeDevTools}) {
       GoRoute(path: AppRoutes.notifications, builder: (context, state) => const NotificationsScreen()),
       GoRoute(path: AppRoutes.places, builder: (context, state) => const PlacesScreen()),
       GoRoute(path: AppRoutes.account, builder: (context, state) => const AccountScreen()),
+      GoRoute(path: AppRoutes.help, builder: (context, state) => const HelpScreen()),
       GoRoute(path: AppRoutes.wishlist, builder: (context, state) => const WishlistScreen()),
       GoRoute(
         path: AppRoutes.habitYear,

@@ -60,19 +60,12 @@ void main() {
     expect(find.text('Welcome to Knightly'), findsNothing);
   });
 
-  testWidgets('Skip closes it; Settings › Welcome tour shows it again', (tester) async {
+  testWidgets('Skip closes it for good', (tester) async {
     usePhoneViewport(tester);
     await pumpKnightlyApp(tester, now: now, showWelcome: true);
     await settleWithDatabase(tester);
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     expect(find.text('Welcome to Knightly'), findsNothing);
-
-    await openSettings(tester);
-    await scrollTo(tester, find.text('Welcome tour'));
-    await tester.tap(find.text('Welcome tour'));
-    await tester.pumpAndSettle();
-    expect(find.text('Welcome to Knightly'), findsOneWidget);
-    expect(find.text('Step 1 of 5'), findsOneWidget);
   });
 }

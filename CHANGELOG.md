@@ -6,6 +6,10 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Demo mode** (Settings › Help › Try with sample data): opens Knightly on made-up missions, habits with a
+  month of check-ins, water, sleep, events and wishlist items, with a "DEMO" band at the top. It runs on a
+  separate temporary copy: your own data is closed and untouched, nothing syncs, reminds, updates widgets
+  or sets places, and Leave wipes the samples and brings your data back.
 - **Help Center** (Settings › Help): 12 short guides (getting around, missions, how repeats work, habits,
   trackers and the evening review, sleep, wishlist, places, widgets, Google sync, backup and the Recycle
   Bin, themes), common questions that open to their answers, a search over all of it, the welcome tour

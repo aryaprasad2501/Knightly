@@ -5,7 +5,7 @@ _Last updated: 2026-11-27 · Insights complete_
 ## Where things stand
 
 **Latest (2026-11-29, Phase 5 #14):** onboarding = `settings/presentation/welcome_sheet.dart` 5-step tour
-(`showWelcomeTour`; Settings › About › Welcome tour). Help Center: `settings/domain/help_guides.dart` + `presentation/help_screen.dart` (`/help`); keep the guides in step when features change. Next: Demo mode, Units, then a third, calm theme (user request 2026-11-29: elegant, subtle classic animation only). 700 tests.
+(`showWelcomeTour`; Settings › About › Welcome tour). Help Center: `settings/domain/help_guides.dart` + `presentation/help_screen.dart` (`/help`); keep the guides in step when features change. Demo mode: `app/knightly_root.dart` (container swap, `demoOverrides`, `DemoRelay`), `features/demo/` (seed, `demoActiveProvider`, `DemoBand`, `DemoCard` in Help); any new outward service must get a demo stand-in there. Next: Units, then a third, calm theme (user request 2026-11-29: elegant, subtle classic animation only). 700 tests.
 
 **Latest (2026-11-29):** automatic sleep detection. Android `SleepTracker.kt` / `SleepReceiver` (Sleep API,
 ACTIVITY_RECOGNITION, boot re-register), channel `knightly/sleep`; Dart `sleep/domain/sleep_detection.dart`,

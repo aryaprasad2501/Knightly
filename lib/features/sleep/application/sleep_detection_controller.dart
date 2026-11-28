@@ -19,6 +19,7 @@ class SleepDetectionController extends AsyncNotifier<bool> {
       return null;
     }
     state = const AsyncData(false);
+    if (problem == 'demo') return 'Not in the demo. Leave the demo (top of the screen) to turn this on.';
     return problem == 'permission'
         ? 'Knightly needs the "Physical activity" permission to notice when you sleep.'
         : 'Sleep detection isn\'t available on this phone (it needs Google Play services).';

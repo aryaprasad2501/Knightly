@@ -152,4 +152,4 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] "Report a bug" via the mail app (2026-11-28; address set at build time)
 - [x] Onboarding: 5-step welcome tour, skippable, replay in Settings (2026-11-29)
 - [x] Help Center: Settings › Help with guides, FAQ, search, tour, Report a bug (2026-11-29)
-- [ ] Demo mode (sample data in a separate temporary database)
+- [x] Demo mode: sample data in a separate temporary database, DEMO band, Leave wipes (2026-11-29)

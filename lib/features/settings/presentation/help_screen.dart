@@ -9,6 +9,7 @@ import '../../../core/design/icons/k_glyphs.dart';
 import '../../../core/design/layout/k_page.dart';
 import '../../../core/design/theme/theme_context.dart';
 import '../../../core/design/tokens/k_spacing.dart';
+import '../../demo/presentation/demo_widgets.dart';
 import '../domain/help_guides.dart';
 import 'report_bug_sheet.dart';
 import 'welcome_sheet.dart';
@@ -108,6 +109,8 @@ class _HelpScreenState extends State<HelpScreen> {
           trailing: chevron,
           onTap: () => showWelcomeTour(context),
         ),
+        const SizedBox(height: KSpacing.md),
+        const DemoCard(),
         const SizedBox(height: KSpacing.md),
         const ReportBugCard(),
       ],

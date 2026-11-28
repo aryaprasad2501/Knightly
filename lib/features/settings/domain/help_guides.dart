@@ -372,6 +372,12 @@ const helpFaq = <HelpQuestion>[
   (question: 'Can I hide parts I do not use?', answer: 'Yes: Settings › Modules. Their data is kept.'),
   (question: 'Screens feel slow.', answer: 'Turn on Low mode in Settings, and turn off Live backdrop.'),
   (
+    question: 'Can I try it with sample data first?',
+    answer:
+        'Yes: Try with sample data, below. The demo runs on a separate temporary copy with made-up data; '
+        'your own data is closed and untouched, nothing syncs or reminds, and leaving wipes the samples.',
+  ),
+  (
     question: 'Something is broken.',
     answer: 'Use Report a bug at the bottom of this page. Say what you did and what you expected.',
   ),

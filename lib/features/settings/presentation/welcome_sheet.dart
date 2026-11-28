@@ -345,7 +345,10 @@ class _RemindersPage extends StatelessWidget {
           Text('Not allowed. You can turn it on later in Settings › Notifications.', style: muted),
         ],
         const SizedBox(height: KSpacing.md),
-        Text('You can see this tour again from Settings › Help.', style: muted),
+        Text(
+          'You can see this tour again, or try Knightly with sample data, from Settings › Help.',
+          style: muted,
+        ),
       ],
     );
   }

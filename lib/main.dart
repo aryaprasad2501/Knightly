@@ -3,7 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'app/knightly_app.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import 'app/knightly_root.dart';
+import 'core/database/app_database.dart';
+import 'features/demo/application/demo_mode.dart';
 import 'core/design/ambient/k_ambient_scene.dart';
 import 'core/perf/frame_probe.dart';
 import 'core/design/motion/k_effects.dart';
@@ -35,17 +39,24 @@ Future<void> main() async {
     debugPrint('Knightly: notifications unavailable: $e');
   }
 
-  final container = ProviderContainer(
+  ProviderContainer build({AppDatabase? demo, required List<Override> extra}) => ProviderContainer(
     overrides: [
-      notificationGatewayProvider.overrideWithValue(notifications),
+      // Reminders go to the device only from the real app; the demo gets stand-ins.
+      if (demo == null)
+        notificationGatewayProvider.overrideWithValue(notifications)
+      else
+        ...demoOverrides(demo),
       // Core's live header scene follows the user's "Live backdrop" setting.
       // Low mode switches the live scene off too.
       liveSceneEnabledProvider.overrideWith(
         (ref) => ref.watch(liveBackdropProvider) && !ref.watch(lowModeProvider),
       ),
       lowEffectsProvider.overrideWith((ref) => ref.watch(lowModeProvider)),
+      ...extra,
     ],
   );
+  final relay = DemoRelay();
+  final container = build(extra: [demoSwitchProvider.overrideWithValue(relay)]);
 
   // Load the saved theme before the first frame so there is no theme flash.
   // On failure the app still starts with the fallback theme.
@@ -55,7 +66,7 @@ Future<void> main() async {
     // Fallback theme is used; the error resurfaces if the user changes theme.
   }
 
-  runApp(UncontrolledProviderScope(container: container, child: const KnightlyApp()));
+  runApp(KnightlyRoot(build: build, relay: relay, initial: container));
 }
 
 /// Bundled fonts are SIL OFL 1.1; their licences appear on the licences page.

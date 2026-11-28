@@ -50,6 +50,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 35 | Drag missions into order | 6dda827 | Missions > Today: long-press a mission and drag |
 | 36 | Edit scope for repeating missions | 5c2c160 | Edit a repeating mission, Save: choose This one only / future / all |
 | 37 | Wishlist data (no screens yet) | d17dfb2 | Nothing to try yet; tests cover it |
+| 38 | Search as see-through overlay | 13b3bda | Tap the magnifier: bar + results over the dimmed page |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

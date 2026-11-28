@@ -13,12 +13,15 @@ import '../application/theme_controller.dart';
 import '../data/support_channel.dart';
 import '../domain/bug_report.dart';
 
-/// Settings › Report a bug: describe it, then Knightly opens your mail app
-/// with the report and the app/phone details filled in. You press Send.
-Future<void> showReportBugSheet(BuildContext context) => showKBottomSheet<void>(
+/// Settings › Report a bug. Signed in with Google, the report is sent from
+/// inside Knightly; otherwise your mail app opens with it filled in and you
+/// press Send.
+Future<void> showReportBugSheet(BuildContext context, {required bool signedIn}) => showKBottomSheet<void>(
   context: context,
   title: 'Report a bug',
-  subtitle: 'Your mail app opens with this filled in; nothing is sent until you press Send.',
+  subtitle: signedIn
+      ? 'Sent from Knightly with your account email, so the developer can reply.'
+      : 'Your mail app opens with this filled in; nothing is sent until you press Send.',
   child: const _ReportBug(),
 );
 
@@ -45,17 +48,45 @@ class _ReportBugState extends ConsumerState<_ReportBug> {
       _busy = true;
       _problem = null;
     });
-    final support = ref.read(supportChannelProvider);
     final navigator = Navigator.of(context);
-    final (subject, body) = bugReport(
-      description: _what.text,
-      appVersion: ref.read(appVersionProvider).value,
-      device: await support.deviceDetails(),
-      theme: ref.read(activeThemeProvider).name,
-      modulesOn: ref.read(enabledModulesProvider).length,
-      signedIn: ref.read(accountProvider).value != null,
-    );
-    final opened = await support.email(to: bugReportEmail, subject: subject, body: body);
+    final (subject, body) = await _report();
+    final user = ref.read(accountProvider).value;
+    final messenger = ScaffoldMessenger.of(context);
+    if (user != null) {
+      try {
+        await ref
+            .read(bugReporterProvider)
+            .send(uid: user.uid, email: user.email, subject: subject, body: body);
+        if (!mounted) return;
+        navigator.pop();
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(const SnackBar(content: Text('Report sent. Thank you!')));
+      } on Object {
+        if (!mounted) return;
+        setState(() {
+          _busy = false;
+          _problem = bugReportEmail.isEmpty
+              ? "It couldn't be sent. Check the internet connection and try again."
+              : "It couldn't be sent from here. Check the connection, or send it by email instead.";
+          _offerMail = bugReportEmail.isNotEmpty;
+        });
+      }
+      return;
+    }
+    await _sendByMail(subject, body);
+  }
+
+  bool _offerMail = false;
+
+  Future<void> _sendByMail([String? subject, String? body]) async {
+    final navigator = Navigator.of(context);
+    if (subject == null || body == null) {
+      (subject, body) = await _report();
+    }
+    final opened = await ref
+        .read(supportChannelProvider)
+        .email(to: bugReportEmail, subject: subject, body: body);
     if (!mounted) return;
     if (opened) {
       navigator.pop();
@@ -66,6 +97,15 @@ class _ReportBugState extends ConsumerState<_ReportBug> {
       });
     }
   }
+
+  Future<(String, String)> _report() async => bugReport(
+    description: _what.text,
+    appVersion: ref.read(appVersionProvider).value,
+    device: await ref.read(supportChannelProvider).deviceDetails(),
+    theme: ref.read(activeThemeProvider).name,
+    modulesOn: ref.read(enabledModulesProvider).length,
+    signedIn: ref.read(accountProvider).value != null,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +134,21 @@ class _ReportBugState extends ConsumerState<_ReportBug> {
           Text(_problem!, style: text.bodySmall?.copyWith(color: p.warning)),
         ],
         const SizedBox(height: KSpacing.md),
-        KButton(label: 'Open mail app', expand: true, loading: _busy, onPressed: _send),
+        KButton(
+          label: ref.watch(accountProvider).value != null ? 'Send report' : 'Open mail app',
+          expand: true,
+          loading: _busy,
+          onPressed: _send,
+        ),
+        if (_offerMail) ...[
+          const SizedBox(height: KSpacing.sm),
+          KButton(
+            label: 'Send by email instead',
+            variant: KButtonVariant.secondary,
+            expand: true,
+            onPressed: () => _sendByMail(),
+          ),
+        ],
       ],
     );
   }

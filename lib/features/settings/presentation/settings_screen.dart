@@ -249,15 +249,22 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: KSpacing.xl),
         KSectionHeader(context.byStyle('Intel', 'About')),
-        KCard(
-          glyph: KGlyphs.alert,
-          title: 'Report a bug',
-          subtitle: bugReportEmail.isEmpty
-              ? 'Not set up in this build'
-              : 'Opens your mail app with the details filled in',
-          trailing: chevron,
-          onTap: bugReportEmail.isEmpty ? null : () => showReportBugSheet(context),
-        ),
+        () {
+          final signedIn = ref.watch(accountProvider).value != null;
+          return KCard(
+            glyph: KGlyphs.alert,
+            title: 'Report a bug',
+            subtitle: signedIn
+                ? 'Send it from here, straight to the developer'
+                : bugReportEmail.isEmpty
+                ? 'Sign in with Google (top of Settings) to send reports from here'
+                : 'Opens your mail app with the details filled in',
+            trailing: chevron,
+            onTap: signedIn || bugReportEmail.isNotEmpty
+                ? () => showReportBugSheet(context, signedIn: signedIn)
+                : null,
+          );
+        }(),
         const SizedBox(height: KSpacing.md),
         KSurface(
           child: Column(

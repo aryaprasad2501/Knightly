@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:knightly/core/design/components/k_button.dart';
 import 'package:knightly/core/database/app_database.dart';
 import 'package:knightly/core/design/components/k_navigation_bar.dart';
 import 'package:knightly/features/home_care/presentation/home_care_section.dart';
@@ -43,9 +44,11 @@ void main() {
     expect(care, findsOneWidget);
     expect(water, findsOneWidget);
     expect(tester.getTopLeft(care).dy, lessThan(tester.getTopLeft(water).dy));
-    expect(find.byTooltip('Arrange sections'), findsOneWidget);
+    // One Arrange button, at the top, with text.
+    expect(find.widgetWithText(KButton, 'Arrange'), findsOneWidget);
+    expect(find.text('Arrange sections'), findsNothing);
 
-    await tester.tap(find.byTooltip('Arrange sections'));
+    await tester.tap(find.widgetWithText(KButton, 'Arrange').hitTestable());
     await tester.pumpAndSettle();
     expect(find.text('Arrange Track'), findsOneWidget);
     await tester.tap(find.text('Default order'));

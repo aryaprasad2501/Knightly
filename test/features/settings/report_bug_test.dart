@@ -2,10 +2,13 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:knightly/features/account/application/account_providers.dart';
+import 'package:knightly/features/account/data/bug_reporter.dart';
 import 'package:knightly/features/settings/data/support_channel.dart';
 import 'package:knightly/features/settings/domain/bug_report.dart';
 import 'package:knightly/features/settings/presentation/report_bug_sheet.dart';
 
+import '../../helpers/fake_account.dart';
 import '../../helpers/pump_app.dart';
 
 class FakeSupport extends SupportChannel {
@@ -68,19 +71,19 @@ void main() {
     );
   });
 
-  testWidgets('without an address in the build, Report a bug says it is not set up', (tester) async {
+  testWidgets('signed out and no address in the build: it says to sign in', (tester) async {
     usePhoneViewport(tester);
     await pumpKnightlyApp(tester);
     await openSettings(tester);
     await scrollTo(tester, find.text('Report a bug'));
-    expect(find.text('Not set up in this build'), findsOneWidget);
+    expect(find.text('Sign in with Google (top of Settings) to send reports from here'), findsOneWidget);
   });
 
   testWidgets('the sheet opens the mail app with the report, or says there is none', (tester) async {
     usePhoneViewport(tester);
     final support = FakeSupport();
     await pumpKnightlyApp(tester, overrides: [supportChannelProvider.overrideWithValue(support)]);
-    unawaited(showReportBugSheet(tester.element(find.byType(Scaffold).first)));
+    unawaited(showReportBugSheet(tester.element(find.byType(Scaffold).first), signedIn: false));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).last, 'The dock flickers');
     await tester.tap(find.text('Open mail app'));
@@ -89,4 +92,64 @@ void main() {
     expect(support.sent?.body, contains('Phone: Google Pixel 8'));
     expect(find.text('Open mail app'), findsNothing, reason: 'the sheet closed');
   });
+
+  testWidgets('signed in: the report is sent from inside the app, with the account', (tester) async {
+    usePhoneViewport(tester);
+    final reporter = FakeReporter();
+    await pumpKnightlyApp(
+      tester,
+      account: FakeAccountService(user: FakeAccountService.sample),
+      overrides: [
+        bugReporterProvider.overrideWithValue(reporter),
+        supportChannelProvider.overrideWithValue(FakeSupport()),
+      ],
+    );
+    await openSettings(tester);
+    await scrollTo(tester, find.text('Report a bug'));
+    await tester.tap(find.text('Report a bug').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Calendar skips a day');
+    await tester.tap(find.text('Send report'));
+    await settleWithDatabase(tester);
+    expect(reporter.sent?.uid, FakeAccountService.sample.uid);
+    expect(reporter.sent?.subject, 'Knightly bug: Calendar skips a day');
+    expect(find.text('Report sent. Thank you!'), findsOneWidget);
+  });
+
+  testWidgets('signed in but offline: says so and keeps the text', (tester) async {
+    usePhoneViewport(tester);
+    await pumpKnightlyApp(
+      tester,
+      account: FakeAccountService(user: FakeAccountService.sample),
+      overrides: [
+        bugReporterProvider.overrideWithValue(FakeReporter(fail: true)),
+        supportChannelProvider.overrideWithValue(FakeSupport()),
+      ],
+    );
+    unawaited(showReportBugSheet(tester.element(find.byType(Scaffold).first), signedIn: true));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Offline report');
+    await tester.tap(find.text('Send report'));
+    await settleWithDatabase(tester);
+    expect(find.textContaining("couldn't be sent"), findsOneWidget);
+    expect(find.text('Offline report'), findsOneWidget);
+  });
+}
+
+class FakeReporter implements BugReporter {
+  FakeReporter({this.fail = false});
+
+  final bool fail;
+  ({String uid, String subject})? sent;
+
+  @override
+  Future<void> send({
+    required String uid,
+    required String email,
+    required String subject,
+    required String body,
+  }) async {
+    if (fail) throw Exception('offline');
+    sent = (uid: uid, subject: subject);
+  }
 }

@@ -12,8 +12,6 @@ import '../../core/design/tokens/k_motion.dart';
 import '../../core/design/tokens/k_spacing.dart';
 import '../../features/calendar/application/calendar_providers.dart';
 import '../../features/calendar/presentation/event_editor_sheet.dart';
-import '../../features/habits/presentation/habit_editor_sheet.dart';
-import '../../features/routines/presentation/routine_editor_sheet.dart';
 import '../../features/settings/presentation/welcome_sheet.dart';
 import '../../features/tasks/presentation/task_ui_actions.dart';
 import 'package:flutter/services.dart';
@@ -80,20 +78,10 @@ class _AppShellState extends ConsumerState<AppShell> {
       label: 'New mission',
       onPressed: () => composeMission(context, ref),
     ),
-    3 when _on(AppModule.habits) => KDockAction(
-      glyph: KGlyphs.plus,
-      label: 'New habit',
-      onPressed: () => showHabitEditor(context),
-    ),
-    3 when _on(AppModule.routines) => KDockAction(
-      glyph: KGlyphs.plus,
-      label: 'New routine',
-      onPressed: () => showRoutineEditor(context),
-    ),
+    // Track has no dock action: its sections add their own items, and Home's
+    // "+" adds anything.
     _ => null,
   };
-
-  bool _on(AppModule module) => ref.read(enabledModulesProvider).contains(module);
 
   @override
   void initState() {

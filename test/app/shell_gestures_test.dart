@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:knightly/app/shell/floating_add_button.dart';
 import 'package:knightly/core/design/components/k_fab.dart';
@@ -97,5 +98,19 @@ void main() {
     // Restarting the app puts it back where it was left.
     await pumpKnightlyApp(tester, db: db);
     expect(tester.getCenter(find.byType(KFab)).dy, closeTo(after.dy, 2));
+  });
+
+  testWidgets('the dock shows no selection box over Home, and one on other tabs', (tester) async {
+    usePhoneViewport(tester);
+    await pumpKnightlyApp(tester);
+    double boxOpacity() => tester
+        .widget<AnimatedOpacity>(
+          find.descendant(of: find.byType(KNavigationBar), matching: find.byType(AnimatedOpacity)),
+        )
+        .opacity;
+    expect(boxOpacity(), 0, reason: 'Home is selected');
+    await tester.tap(find.descendant(of: find.byType(KNavigationBar), matching: find.text('Tasks')));
+    await tester.pumpAndSettle();
+    expect(boxOpacity(), 1);
   });
 }

@@ -3,6 +3,19 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../core/sync/cloud_store.dart';
 import '../../../core/sync/sync_tables.dart';
 
+/// Knightly's Firestore, configured once (settings must be applied before
+/// first use): no offline cache, since Drift is the local copy.
+FirebaseFirestore knightlyFirestore() {
+  final fs = FirebaseFirestore.instance;
+  if (!_configuredOnce) {
+    fs.settings = const Settings(persistenceEnabled: false);
+    _configuredOnce = true;
+  }
+  return fs;
+}
+
+var _configuredOnce = false;
+
 /// [CloudStore] on Firestore: `users/{uid}` (profile) and one subcollection
 /// per synced table, `users/{uid}/{table}/{docId}`. Security Rules let a
 /// signed-in person reach only their own `users/{uid}` (firestore.rules).
@@ -19,11 +32,7 @@ class FirestoreCloudStore implements CloudStore {
   static const _serverAt = '_serverAt';
   static const _timeout = Duration(seconds: 25);
 
-  static FirebaseFirestore _configured() {
-    final fs = FirebaseFirestore.instance;
-    fs.settings = const Settings(persistenceEnabled: false);
-    return fs;
-  }
+  static FirebaseFirestore _configured() => knightlyFirestore();
 
   DocumentReference<Map<String, Object?>> get _profile => _fs.collection('users').doc(uid);
 

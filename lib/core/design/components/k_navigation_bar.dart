@@ -246,9 +246,15 @@ class KNavigationBar extends StatelessWidget {
           width: itemWidth - inset * 2,
           top: KSpacing.sm,
           bottom: KSpacing.sm,
-          child: tactical
-              ? _TacticalIndicator(color: p.accent, fill: p.accentMuted)
-              : _FelineIndicator(palette: p),
+          // No box over Home (the hub tab): Home is the dock's centre and
+          // already stands out. The box fades in on the other tabs.
+          child: AnimatedOpacity(
+            opacity: selectedIndex == hubIndex ? 0 : 1,
+            duration: style.glide,
+            child: tactical
+                ? _TacticalIndicator(color: p.accent, fill: p.accentMuted)
+                : _FelineIndicator(palette: p),
+          ),
         ),
         // A light that sweeps across the dock now and then.
         Positioned.fill(child: _DockGlint(tactical: tactical)),

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/account_service.dart';
+import '../data/bug_reporter.dart';
 
 /// The account backend. Tests override it with a fake.
 final accountServiceProvider = Provider<AccountService>((ref) => FirebaseAccountService());
@@ -38,3 +39,6 @@ final accountProvider = AsyncNotifierProvider<AccountController, AccountUser?>(A
 
 /// Whether this build can sign in at all (has Firebase config).
 final accountAvailableProvider = FutureProvider<bool>((ref) => ref.watch(accountServiceProvider).available);
+
+/// Sends in-app bug reports for signed-in people. Tests override it.
+final bugReporterProvider = Provider<BugReporter>((ref) => const FirestoreBugReporter());

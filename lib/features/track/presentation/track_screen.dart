@@ -15,7 +15,6 @@ import '../../../core/modules/app_module.dart';
 import '../../habits/application/habits_providers.dart';
 import '../../habits/domain/habit_stats.dart';
 import '../../../core/design/components/k_button.dart';
-import '../../../core/design/components/k_icon_button.dart';
 import '../../habits/presentation/habits_section.dart';
 import '../application/track_layout.dart';
 import 'arrange_track_sheet.dart';
@@ -75,26 +74,21 @@ class TrackScreen extends ConsumerWidget {
       eyebrow: eyebrow,
       title: context.byStyle('Console', 'Instincts'),
       backdrop: KBackdrop.track,
+      // One Arrange button, at the top.
       actions: [
         if (shown.length > 1)
-          KIconButton(glyph: KGlyphs.reorder, tooltip: 'Arrange sections', onPressed: arrange),
+          KButton(
+            label: 'Arrange',
+            glyph: KGlyphs.reorder,
+            variant: KButtonVariant.outlined,
+            size: KButtonSize.compact,
+            onPressed: arrange,
+          ),
       ],
       children: [
         for (final (i, section) in sections.indexed) ...[
           if (i > 0) const SizedBox(height: KSpacing.xl),
           section,
-        ],
-        if (shown.length > 1) ...[
-          const SizedBox(height: KSpacing.lg),
-          Center(
-            child: KButton(
-              label: 'Arrange sections',
-              glyph: KGlyphs.reorder,
-              variant: KButtonVariant.outlined,
-              size: KButtonSize.compact,
-              onPressed: arrange,
-            ),
-          ),
         ],
       ],
     );

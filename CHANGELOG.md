@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Report a bug from inside the app** when signed in with Google: "Send report" files it straight to
+  the developer (Firebase `bugReports`, readable only in the console), with "Send by email instead" if
+  it can't go. Signed out, the mail app is used as before.
 - **Report a bug** (Settings › About): describe the problem and Knightly opens your mail app with it
   and the app/phone details filled in (never your records); you press Send. The address is set when
   building (`--dart-define=KNIGHTLY_BUG_EMAIL=…`) so it isn't in the public source; without it the
@@ -71,6 +74,9 @@ versions follow `pubspec.yaml`.
   builds, so scheduling failed ("invalid_icon").
 
 ### Changed
+- Track: the floating "+ New habit / New routine" button is gone (each section and Home's "+" add
+  things); one "Arrange" button at the top instead of two.
+- Dock: no selection box over Home while you're on Home; the box shows on the other tabs.
 - Groundwork for optional cloud sync: Knightly now notes which records changed or were deleted
   (local only; nothing leaves the phone yet).
 - Riverpod 3.5 (state management); no visible change.

@@ -90,6 +90,8 @@ versions follow `pubspec.yaml`.
   builds, so scheduling failed ("invalid_icon").
 
 ### Changed
+- Wishlist got its own picture header, like the other modules: the rain-lit skyline (Dark Knight) and
+  the pink moon (Shadow Cat), on its Track section and its page.
 - Search opens as a see-through layer over the page: just the search bar and results, with the page
   dimmed behind (no blur, for speed).
 - Track: the floating "+ New habit / New routine" button is gone (each section and Home's "+" add

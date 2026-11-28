@@ -74,6 +74,10 @@ PANELS = {
     'dk_homecare': ('DK-07_Fortress_of_Discipline.png', (0.0, 0.08, 1.0)),
     # Blossom tree, moon and the far castle above the garden.
     'sc_homecare': ('SC-07_Moon_Garden.png', (0.0, 0.15, 1.0)),
+    # The rain-lit skyline and its glowing windows, right of the banner (Wishlist).
+    'dk_wishlist': ('DK-03_Rainy_Rooftops.png', (0.25, 0.27, 1.0)),
+    # The pink moon over the skyline (Wishlist).
+    'sc_wishlist': ('SC-01_Moonlit_Skyline_APPROVED.png', (0.0, 0.095, 1.0)),
 }
 
 # source file -> [(box in source px, vertical offset of the source patch)]

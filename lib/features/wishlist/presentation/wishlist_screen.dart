@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/design/components/k_art_header.dart';
 import '../../../core/design/components/k_bottom_sheet.dart';
 import '../../../core/design/components/k_button.dart';
 import '../../../core/design/components/k_chip.dart';
@@ -102,26 +103,62 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
       children: [
         if (summary != null)
           KSurface(
+            padding: EdgeInsets.zero,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                WishBudgetBar(summary: summary, symbol: settings.symbol),
-                const SizedBox(height: KSpacing.sm),
-                Text(
-                  [
-                    'Still wanted: ${formatMoney(summary.wantMinor, settings.symbol)}',
-                    if (summary.unpricedCount > 0) '${summary.unpricedCount} without a price',
-                  ].join(' · '),
-                  style: text.bodySmall?.copyWith(color: p.textMuted),
+                KArtHeader(
+                  image: AssetImage(
+                    context.byStyle('assets/panels/dk_wishlist.webp', 'assets/panels/sc_wishlist.webp'),
+                  ),
+                  height: 200,
+                  child: Semantics(
+                    container: true,
+                    excludeSemantics: true,
+                    label: _headline(items, summary, settings.symbol),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'WANT · PLAN · BUY',
+                          style: text.labelSmall?.copyWith(color: p.textMuted, letterSpacing: 1.4),
+                        ),
+                        Text(switch (items.where((i) => i.status != WishStatus.bought).length) {
+                          0 => 'Nothing to buy',
+                          final n => '$n to buy',
+                        }, style: context.numerals.hero),
+                        Text(
+                          'Still wanted ${formatMoney(summary.wantMinor, settings.symbol)}',
+                          style: text.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                const SizedBox(height: KSpacing.sm),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: KButton(
-                    label: settings.budgetMinor == null ? 'Set a monthly budget' : 'Edit budget',
-                    variant: KButtonVariant.secondary,
-                    size: KButtonSize.compact,
-                    onPressed: () => showWishBudgetSheet(context, settings),
+                Padding(
+                  padding: const EdgeInsets.all(KSpacing.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      WishBudgetBar(summary: summary, symbol: settings.symbol),
+                      if (summary.unpricedCount > 0) ...[
+                        const SizedBox(height: KSpacing.xs),
+                        Text(
+                          '${summary.unpricedCount} item${summary.unpricedCount == 1 ? '' : 's'} without a price',
+                          style: text.bodySmall?.copyWith(color: p.textMuted),
+                        ),
+                      ],
+                      const SizedBox(height: KSpacing.sm),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: KButton(
+                          label: settings.budgetMinor == null ? 'Set a monthly budget' : 'Edit budget',
+                          variant: KButtonVariant.secondary,
+                          size: KButtonSize.compact,
+                          onPressed: () => showWishBudgetSheet(context, settings),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -176,6 +213,12 @@ class _WishlistScreenState extends ConsumerState<WishlistScreen> {
         ),
       ],
     );
+  }
+
+  static String _headline(List<WishItem> items, WishlistSummary summary, String symbol) {
+    final open = items.where((i) => i.status != WishStatus.bought).length;
+    return '$open to buy. Still wanted ${formatMoney(summary.wantMinor, symbol)}, '
+        'planned ${formatMoney(summary.plannedMinor, symbol)}';
   }
 
   /// Rename or delete a category (its items stay, uncategorized).

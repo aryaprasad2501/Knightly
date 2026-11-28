@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/router/app_routes.dart';
+import '../../../core/design/components/k_art_header.dart';
 import '../../../core/design/components/k_button.dart';
 import '../../../core/design/components/k_divider.dart';
 import '../../../core/design/components/k_section_header.dart';
@@ -43,20 +44,28 @@ class WishlistSection extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(KSpacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      open.isEmpty ? 'Nothing to buy' : '${open.length} to buy',
-                      style: context.numerals.large,
-                    ),
-                    const SizedBox(height: KSpacing.sm),
-                    if (summary != null) WishBudgetBar(summary: summary, symbol: symbol),
-                  ],
+              KArtHeader(
+                image: AssetImage(
+                  context.byStyle('assets/panels/dk_wishlist.webp', 'assets/panels/sc_wishlist.webp'),
+                ),
+                height: 170,
+                onTap: openList,
+                actionLabel: 'Open list',
+                child: Semantics(
+                  container: true,
+                  label: 'Wishlist: ${open.isEmpty ? 'nothing to buy' : '${open.length} to buy'}',
+                  excludeSemantics: true,
+                  child: Text(
+                    open.isEmpty ? 'Nothing to buy' : '${open.length} to buy',
+                    style: context.numerals.large,
+                  ),
                 ),
               ),
+              if (summary != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(KSpacing.lg, KSpacing.md, KSpacing.lg, KSpacing.sm),
+                  child: WishBudgetBar(summary: summary, symbol: symbol),
+                ),
               for (final (i, item) in open.take(_shown).indexed) ...[
                 if (i > 0) const KDivider(indent: KSpacing.lg, spacing: 0),
                 WishItemTile(key: ValueKey(item.id), item: item, symbol: symbol),

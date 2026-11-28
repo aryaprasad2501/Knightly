@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:knightly/core/database/app_database.dart';
-import 'package:knightly/core/design/components/k_button.dart';
 import 'package:knightly/core/design/components/k_navigation_bar.dart';
 import 'package:knightly/core/design/components/k_toggle.dart';
 import 'package:knightly/core/time/calendar_date.dart';
@@ -134,9 +133,7 @@ void main() {
     expect(find.text('Welcome to Knightly'), findsOneWidget);
     expect(find.text('Two nights. Choose yours.'), findsOneWidget);
     expect(find.textContaining('For the ladies'), findsOneWidget);
-    await tester.ensureVisible(find.widgetWithText(KButton, 'Enter the night'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(KButton, 'Enter the night'));
+    await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     expect(find.text('Welcome to Knightly'), findsNothing);
     final seen = await tester.runAsync(

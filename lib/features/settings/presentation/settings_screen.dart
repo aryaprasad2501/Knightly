@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'welcome_sheet.dart';
 import '../../../app/router/app_routes.dart';
 import '../domain/bug_report.dart';
 import 'report_bug_sheet.dart';
@@ -249,6 +250,14 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: KSpacing.xl),
         KSectionHeader(context.byStyle('Intel', 'About')),
+        KCard(
+          glyph: KGlyphs.info,
+          title: 'Welcome tour',
+          subtitle: 'The five short steps from the first start: themes, tabs, +, your data, reminders',
+          trailing: chevron,
+          onTap: () => showWelcomeTour(context),
+        ),
+        const SizedBox(height: KSpacing.md),
         () {
           final signedIn = ref.watch(accountProvider).value != null;
           return KCard(

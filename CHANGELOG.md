@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Welcome tour**: the first-start welcome is now five short steps: choose a theme, the five tabs, adding
+  anything with +, where your data lives (offline, backup file, optional Google sync), and reminders
+  (with an "Allow reminders" button). Skip it any time; see it again from Settings › Welcome tour.
 - **Automatic sleep detection** (Sleep page → "Detect sleep automatically"): the phone notices when you
   sleep (Android's sleep detection in Google Play services; motion and light, on the phone) and each
   night appears in Sleep by itself, ready to edit or delete. It asks for the "Physical activity"

@@ -4,6 +4,9 @@ _Last updated: 2026-11-27 · Insights complete_
 
 ## Where things stand
 
+**Latest (2026-11-29, Phase 5 #14):** onboarding = `settings/presentation/welcome_sheet.dart` 5-step tour
+(`showWelcomeTour`; Settings › About › Welcome tour). Next in Phase 5: Help Center, then Demo mode. 695 tests.
+
 **Latest (2026-11-29):** automatic sleep detection. Android `SleepTracker.kt` / `SleepReceiver` (Sleep API,
 ACTIVITY_RECOGNITION, boot re-register), channel `knightly/sleep`; Dart `sleep/domain/sleep_detection.dart`,
 `data/sleep_detection_channel.dart` (`SleepDetector`, tests use `FakeSleepDetector` via `pumpKnightlyApp(sleep:)`),

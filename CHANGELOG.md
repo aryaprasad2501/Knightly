@@ -6,6 +6,12 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Classic theme** (Settings › theme, or the welcome tour): a third, quiet theme for those who prefer
+  less spectacle. Deep ink, ivory type and antique-gold rules; even rounded corners; Cormorant headings;
+  a gold "K" monogram. Pages sit under a calm sky where a few faint stars twinkle and a lamp glow breathes
+  slowly; panel headers are plain engraved frames instead of pictures. No skyline, bats, cats, HUD room
+  or start-up sequence; the dock is always the plain capsule with a fine gold underline; Insights panels
+  simply fade in; switching to it is a soft fade.
 - **Units** (Settings › Units): water in ml / L or US fl oz, weight in kg or lb, height in cm or feet and
   inches, each on its own. Everything shown converts (Track, Home, Insights, reminders, home-screen
   widgets) and weights and heights are typed in the chosen unit. What you logged is unchanged.

@@ -205,6 +205,25 @@ class _CurtainPainter extends CustomPainter {
       return;
     }
 
+    if (family == KStyleFamily.classic) {
+      // Classic: the night simply fades in and out, a diamond at the turn.
+      c.drawRect(Offset.zero & size, Paint()..color = canvas.withValues(alpha: cover));
+      final v = Curves.easeIn.transform(((cover - 0.6) / 0.4).clamp(0.0, 1.0));
+      if (v > 0) {
+        final m = size.center(Offset.zero);
+        c.drawPath(
+          Path()..addPolygon([
+            m.translate(0, -10),
+            m.translate(10, 0),
+            m.translate(0, 10),
+            m.translate(-10, 0),
+          ], true),
+          Paint()..color = accent.withValues(alpha: v),
+        );
+      }
+      return;
+    }
+
     final center = size.center(Offset.zero);
     final maxR = size.longestSide * 0.75;
     // Radius of the open "eye": shrinks while closing, grows while opening.

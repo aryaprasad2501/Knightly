@@ -196,7 +196,8 @@ class _FelineBoot extends StatelessWidget {
                         Text('Knightly', style: context.textStyles.headlineLarge),
                         const SizedBox(height: KSpacing.xs),
                         Text(
-                          KnightlyThemeId.shadowCat.tagline,
+                          (context.style.isClassic ? KnightlyThemeId.classic : KnightlyThemeId.shadowCat)
+                              .tagline,
                           style: context.textStyles.bodyMedium?.copyWith(color: p.accentStrong),
                         ),
                       ],

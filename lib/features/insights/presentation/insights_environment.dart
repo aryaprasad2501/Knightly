@@ -12,6 +12,7 @@ import '../../../core/design/theme/k_hud_colors.dart';
 import '../../../core/design/theme/knightly_style.dart';
 import '../../../core/design/theme/theme_context.dart';
 import 'insights_tilt.dart';
+import '../../../core/design/ambient/k_classic_scene.dart';
 
 /// A clock for ambient motion shared by the Insights screen: ticks at 30 Hz
 /// while full effects are on, the tab is visible and the live backdrop is on;
@@ -169,6 +170,23 @@ class _InsightsEnvironmentState extends State<InsightsEnvironment> {
     final dpr = math.min(MediaQuery.devicePixelRatioOf(context), 2.0);
     final rich = widget.effects != KEffects.low;
     final tactical = family == KStyleFamily.tactical;
+    if (family == KStyleFamily.classic) {
+      // Classic: the same quiet sky as every other page; no room, no HUD.
+      return IgnorePointer(
+        child: ExcludeSemantics(
+          child: RepaintBoundary(
+            child: CustomPaint(
+              size: Size.infinite,
+              painter: ClassicScenePainter(
+                palette: context.palette,
+                time: widget.time,
+                scroll: widget.scroll,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     _loadCave(tactical);
     final room = _cave;
     final tilt = InsightsTilt.of(context);

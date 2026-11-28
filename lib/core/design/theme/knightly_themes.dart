@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'knightly_palette.dart';
 import 'knightly_style.dart';
 
-/// The two Knightly themes. Both are dark; there is no light mode.
+/// The Knightly themes. All are dark; there is no light mode.
 ///
 /// They are complete design languages, not recolours: each has its own
 /// palette, shapes, iconography weight, motion, progress visuals, ambient
@@ -29,6 +29,17 @@ enum KnightlyThemeId {
     traits: 'Elegant · Stealthy · Fearless',
     tagline: 'Move in silence.',
     family: KStyleFamily.feline,
+  ),
+
+  /// For those who prefer quiet: deep ink, ivory type, antique gold rules,
+  /// even corners and slow fades. No scenes or sweeping effects.
+  classic(
+    storageValue: 'classic',
+    displayName: 'Classic',
+    inspiration: 'Timeless and calm',
+    traits: 'Quiet · Refined · Unhurried',
+    tagline: 'Keep good hours.',
+    family: KStyleFamily.classic,
   );
 
   const KnightlyThemeId({
@@ -63,6 +74,7 @@ enum KnightlyThemeId {
   KnightlyPalette get palette => switch (this) {
     KnightlyThemeId.darkKnight => _darkKnight,
     KnightlyThemeId.shadowCat => _shadowCat,
+    KnightlyThemeId.classic => _classic,
   };
 
   KnightlyStyle get style => KnightlyStyle.of(family);
@@ -130,4 +142,36 @@ const _shadowCat = KnightlyPalette(
   focusRing: Color(0xB3F27E9C),
   ambient: Color(0x33A3365C),
   scrim: Color(0xCC050304),
+);
+
+/// Deep ink blue-black, ivory and parchment type, antique gold for the few
+/// things that matter. Muted sage for success, soft amber for warnings.
+const _classic = KnightlyPalette(
+  canvas: Color(0xFF0C0E13),
+  surfaceSunken: Color(0xFF0F1117),
+  surface: Color(0xFF14171E),
+  surfaceRaised: Color(0xFF1A1E26),
+  surfaceOverlay: Color(0xFF21252E),
+  outline: Color(0xFF2A2E37),
+  outlineStrong: Color(0xFF40444E),
+  textPrimary: Color(0xFFEFE9DD),
+  textSecondary: Color(0xFFC2BBAE),
+  textMuted: Color(0xFF9B9486),
+  textDisabled: Color(0xFF55524C),
+  accent: Color(0xFFC6A664),
+  accentStrong: Color(0xFFDCC48D),
+  accentMuted: Color(0x2EC6A664),
+  onAccent: Color(0xFF1A1407),
+  signal: Color(0xFFD8D2C6),
+  success: Color(0xFF8DB596),
+  successMuted: Color(0x268DB596),
+  warning: Color(0xFFD9A55B),
+  warningMuted: Color(0x26D9A55B),
+  danger: Color(0xFFD9775F),
+  dangerMuted: Color(0x29D9775F),
+  onDanger: Color(0xFF240C06),
+  pressedOverlay: Color(0x12F5EBD6),
+  focusRing: Color(0xB3DCC48D),
+  ambient: Color(0x1FC6A664),
+  scrim: Color(0xCC06070A),
 );

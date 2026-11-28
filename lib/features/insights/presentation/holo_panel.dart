@@ -302,6 +302,15 @@ class _HoloPanelState extends State<HoloPanel> with SingleTickerProviderStateMix
         ),
         builder: (context, child) {
           final t = progress.value;
+          if (context.style.isClassic) {
+            // Classic: a quiet fade and a small rise; no swing, no tilt.
+            if (t >= 1) return child!;
+            final e = Curves.easeOutCubic.transform(t.clamp(0, 1));
+            return Opacity(
+              opacity: e,
+              child: Transform.translate(offset: Offset(0, 12 * (1 - e)), child: child),
+            );
+          }
           if (t >= 1) return _tilted(context, child!);
           // Swings in from the side like a screen sliding out of the wall,
           // turning to face you as it lands.

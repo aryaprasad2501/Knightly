@@ -131,7 +131,7 @@ void main() {
     final db = await pumpKnightlyApp(tester, now: now, showWelcome: true);
     await settleWithDatabase(tester);
     expect(find.text('Welcome to Knightly'), findsOneWidget);
-    expect(find.text('Two nights. Choose yours.'), findsOneWidget);
+    expect(find.text('Three nights. Choose yours.'), findsOneWidget);
     expect(find.textContaining('For the ladies'), findsOneWidget);
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();

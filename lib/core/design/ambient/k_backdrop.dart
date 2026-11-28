@@ -54,10 +54,16 @@ class KBackdropArt {
   /// screen. They are decoded at this size.
   static const imageAspect = 1600 / 720;
 
-  static KBackdropArt of(KBackdrop page, KStyleFamily family) =>
-      family == KStyleFamily.tactical ? _tactical[page]! : _feline[page]!;
+  /// The page's picture, or null for Classic (it paints its own quiet sky).
+  static KBackdropArt? of(KBackdrop page, KStyleFamily family) => switch (family) {
+    KStyleFamily.tactical => _tactical[page]!,
+    KStyleFamily.feline => _feline[page]!,
+    KStyleFamily.classic => null,
+  };
 
-  static Iterable<KBackdropArt> all(KStyleFamily family) => KBackdrop.values.map((page) => of(page, family));
+  static Iterable<KBackdropArt> all(KStyleFamily family) => [
+    for (final page in KBackdrop.values) ?of(page, family),
+  ];
 }
 
 const _tactical = <KBackdrop, KBackdropArt>{

@@ -3,14 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../tokens/k_spacing.dart';
 import 'k_shapes.dart';
 
-/// The two design languages. Components branch on this for shape, motion and
-/// decoration; colours always come from `KnightlyPalette`.
+/// The design languages. Components branch on this for shape, motion and
+/// decoration; colours always come from `KnightlyPalette`. Code that only
+/// asks tactical-or-not treats classic like feline unless it says otherwise.
 enum KStyleFamily {
   /// Dark Knight: engineered, angular, precise, mechanical.
   tactical,
 
   /// Shadow Cat: fluid, almond-shaped, refined, unhurried.
   feline,
+
+  /// Classic: calm and timeless. Even rounded corners, fine rules, slow
+  /// fades; no scenes, no sweeping motion.
+  classic,
 }
 
 /// Non-colour design language of a theme, read via `context.style`.
@@ -27,7 +32,11 @@ class KnightlyStyle extends ThemeExtension<KnightlyStyle> {
     required this.glideCurve,
   });
 
-  factory KnightlyStyle.of(KStyleFamily family) => family == KStyleFamily.tactical ? tactical : feline;
+  factory KnightlyStyle.of(KStyleFamily family) => switch (family) {
+    KStyleFamily.tactical => tactical,
+    KStyleFamily.feline => feline,
+    KStyleFamily.classic => classic,
+  };
 
   static const tactical = KnightlyStyle._(
     family: KStyleFamily.tactical,
@@ -51,6 +60,17 @@ class KnightlyStyle extends ThemeExtension<KnightlyStyle> {
     glideCurve: Cubic(0.65, 0, 0.35, 1),
   );
 
+  static const classic = KnightlyStyle._(
+    family: KStyleFamily.classic,
+    glyphCap: StrokeCap.round,
+    glyphJoin: StrokeJoin.round,
+    glyphWeight: 0.82,
+    reveal: Duration(milliseconds: 420),
+    revealCurve: Curves.easeOutCubic,
+    glide: Duration(milliseconds: 380),
+    glideCurve: Curves.easeInOutCubic,
+  );
+
   final KStyleFamily family;
 
   /// Icon stroke style: square & mitred (tactical) or round (feline).
@@ -70,10 +90,15 @@ class KnightlyStyle extends ThemeExtension<KnightlyStyle> {
 
   bool get isTactical => family == KStyleFamily.tactical;
 
+  /// The calm theme: decoration and ambient motion stay away.
+  bool get isClassic => family == KStyleFamily.classic;
+
   /// Large panels: chamfered top-left/bottom-right cuts, or an almond
   /// (cat-eye) outline with two generous and two tight corners.
   OutlinedBorder panel({BorderSide side = BorderSide.none, double size = KRadius.lg}) => isTactical
       ? KChamferBorder(cut: size * 0.6, side: side)
+      : isClassic
+      ? RoundedRectangleBorder(side: side, borderRadius: BorderRadius.circular(size * 0.75))
       : RoundedRectangleBorder(
           side: side,
           borderRadius: BorderRadius.only(
@@ -85,8 +110,11 @@ class KnightlyStyle extends ThemeExtension<KnightlyStyle> {
         );
 
   /// Buttons and small interactive controls.
-  OutlinedBorder control({BorderSide side = BorderSide.none}) =>
-      isTactical ? KChamferBorder(cut: 9, side: side, minorRadius: 1.5) : StadiumBorder(side: side);
+  OutlinedBorder control({BorderSide side = BorderSide.none}) => isTactical
+      ? KChamferBorder(cut: 9, side: side, minorRadius: 1.5)
+      : isClassic
+      ? RoundedRectangleBorder(side: side, borderRadius: BorderRadius.circular(KRadius.sm))
+      : StadiumBorder(side: side);
 
   /// Square-ish controls (icon buttons, check marks).
   OutlinedBorder knob({BorderSide side = BorderSide.none, double cut = 7}) =>
@@ -97,7 +125,7 @@ class KnightlyStyle extends ThemeExtension<KnightlyStyle> {
       ? KChamferBorder(cut: 22, side: side, corners: const {KCorner.topLeft, KCorner.topRight})
       : RoundedRectangleBorder(
           side: side,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(KRadius.xl + 8)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(isClassic ? KRadius.lg : KRadius.xl + 8)),
         );
 
   @override

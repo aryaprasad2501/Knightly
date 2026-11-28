@@ -37,7 +37,7 @@ void main() {
     );
     await settleWithDatabase(tester);
     expect(find.text('Step 1 of 5'), findsOneWidget);
-    expect(find.text('Two nights. Choose yours.'), findsOneWidget);
+    expect(find.text('Three nights. Choose yours.'), findsOneWidget);
 
     await tapButton(tester, 'Next');
     expect(find.text('Five places, one dock'), findsOneWidget);

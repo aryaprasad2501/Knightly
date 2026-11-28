@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design/ambient/k_backdrop.dart';
+import '../../../../core/design/ambient/k_classic_scene.dart';
 import '../../../../core/design/components/k_brand_mark.dart';
 import '../../../../core/design/components/k_metal_text.dart';
 import '../../../../core/design/components/k_surface.dart';
@@ -50,12 +51,15 @@ class ThemeOption extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.asset(
-                    KBackdropArt.of(KBackdrop.today, context.style.family).asset,
-                    fit: BoxFit.cover,
-                    alignment: Alignment(0, context.style.isTactical ? -0.05 : -0.42),
-                    cacheWidth: 720,
-                  ),
+                  if (KBackdropArt.of(KBackdrop.today, context.style.family) case final art?)
+                    Image.asset(
+                      art.asset,
+                      fit: BoxFit.cover,
+                      alignment: Alignment(0, context.style.isTactical ? -0.05 : -0.42),
+                      cacheWidth: 720,
+                    )
+                  else
+                    CustomPaint(painter: ClassicHeaderPainter(p)),
                   DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(

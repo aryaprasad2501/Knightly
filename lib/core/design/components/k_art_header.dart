@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
+
+import '../ambient/k_classic_scene.dart';
 
 import '../icons/k_glyph.dart';
 import '../icons/k_glyphs.dart';
@@ -32,31 +36,37 @@ class KArtHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final classic = context.style.isClassic;
     final art = SizedBox(
-      height: height,
+      // Classic has no pictures: a shorter engraved header instead.
+      height: classic ? math.max(130.0, height * 0.66) : height,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image(
-            image: image,
-            fit: BoxFit.cover,
-            alignment: Alignment.center,
-            filterQuality: FilterQuality.medium,
-            excludeFromSemantics: true,
-            // A missing or undecodable image leaves a plain panel, never an error box.
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
-          ),
+          if (classic)
+            CustomPaint(painter: ClassicHeaderPainter(p))
+          else
+            Image(
+              image: image,
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              filterQuality: FilterQuality.medium,
+              excludeFromSemantics: true,
+              // A missing or undecodable image leaves a plain panel, never an error box.
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           // Fade into the panel so text below and over the art stays readable.
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: const [0.0, 0.45, 1.0],
-                colors: [p.surface.withValues(alpha: 0.0), p.surface.withValues(alpha: 0.55), p.surface],
+          if (!classic)
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.0, 0.45, 1.0],
+                  colors: [p.surface.withValues(alpha: 0.0), p.surface.withValues(alpha: 0.55), p.surface],
+                ),
               ),
             ),
-          ),
           Positioned(left: KSpacing.lg, right: KSpacing.lg, bottom: KSpacing.md, child: child),
           if (onTap != null)
             Positioned(

@@ -8,10 +8,17 @@ import 'package:knightly/core/design/theme/knightly_style.dart';
 import 'package:knightly/core/design/theme/knightly_themes.dart';
 
 void main() {
-  test('every page has a backdrop picture on disk for both themes', () {
-    for (final family in KStyleFamily.values) {
+  test('Classic has no pictures; it paints its own sky', () {
+    for (final page in KBackdrop.values) {
+      expect(KBackdropArt.of(page, KStyleFamily.classic), isNull);
+    }
+    expect(KBackdropArt.all(KStyleFamily.classic), isEmpty);
+  });
+
+  test('every page has a backdrop picture on disk for both picture themes', () {
+    for (final family in [KStyleFamily.tactical, KStyleFamily.feline]) {
       for (final page in KBackdrop.values) {
-        final art = KBackdropArt.of(page, family);
+        final art = KBackdropArt.of(page, family)!;
         expect(File(art.asset).existsSync(), isTrue, reason: art.asset);
         for (final g in art.glows) {
           expect(g.x, inInclusiveRange(0, 1));
@@ -29,7 +36,7 @@ void main() {
         for (final (t, s) in const [(0.0, 0.0), (13.05, 0.0), (21.7, 420.0)]) {
           final painter = PhotoScenePainter(
             image: image,
-            art: KBackdropArt.of(page, family),
+            art: KBackdropArt.of(page, family)!,
             family: family,
             palette: theme.palette,
             time: ValueNotifier(t),

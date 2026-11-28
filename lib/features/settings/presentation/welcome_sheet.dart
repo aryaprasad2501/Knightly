@@ -191,8 +191,8 @@ class _ThemePage extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const _Heading(
-          'Two nights. Choose yours.',
-          'Each theme is its own world, not just a colour. Try both — you can change any time.',
+          'Three nights. Choose yours.',
+          'Each theme is its own world, not just a colour. Classic is the quiet one. Change any time.',
         ),
         for (final id in KnightlyThemeId.values) ...[
           ThemeOption(
@@ -257,7 +257,11 @@ class _TabsPage extends StatelessWidget {
         'Everything you record, brought together: trends, streaks, records.',
       ),
       _Tip(
-        context.byStyle(KGlyphs.gearTactical, KGlyphs.gearFeline),
+        context.byFamily(
+          tactical: KGlyphs.gearTactical,
+          feline: KGlyphs.gearFeline,
+          classic: KGlyphs.settings,
+        ),
         'Settings and search',
         'The gear at the top right of every tab opens Settings; the magnifier searches everything.',
       ),

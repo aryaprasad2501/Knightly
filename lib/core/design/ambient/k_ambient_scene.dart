@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../brand/k_emblems.dart';
 import 'k_backdrop.dart';
+import 'k_classic_scene.dart';
 import '../theme/knightly_palette.dart';
 import '../theme/knightly_style.dart';
 import '../theme/theme_context.dart';
@@ -163,6 +164,12 @@ class _KLiveSceneState extends ConsumerState<KLiveScene> with WidgetsBindingObse
             builder: (context, constraints) {
               final size = constraints.biggest;
               if (size.isEmpty || !size.isFinite) return const SizedBox.shrink();
+              if (family == KStyleFamily.classic) {
+                return CustomPaint(
+                  size: size,
+                  painter: ClassicScenePainter(palette: p, time: _time, scroll: widget.scroll),
+                );
+              }
               final photo = _photo;
               final art = _art;
               if (photo != null && art != null) {

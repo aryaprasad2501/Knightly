@@ -160,7 +160,8 @@ class KNavigationBar extends StatelessWidget {
                 ),
               ),
             ),
-            dockStyle == KDockStyle.capsule
+            // Classic keeps to the plain capsule whatever the dock setting.
+            dockStyle == KDockStyle.capsule || style.isClassic
                 ? _dock(context, p, style, tactical, shape, edge)
                 : _styledDock(context, p, style, tactical),
           ],
@@ -253,11 +254,13 @@ class KNavigationBar extends StatelessWidget {
             duration: style.glide,
             child: tactical
                 ? _TacticalIndicator(color: p.accent, fill: p.accentMuted)
+                : style.isClassic
+                ? _ClassicIndicator(color: p.accentStrong)
                 : _FelineIndicator(palette: p),
           ),
         ),
-        // A light that sweeps across the dock now and then.
-        Positioned.fill(child: _DockGlint(tactical: tactical)),
+        // A light that sweeps across the dock now and then (not in Classic).
+        if (!style.isClassic) Positioned.fill(child: _DockGlint(tactical: tactical)),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: endPad),
           child: Row(
@@ -630,6 +633,42 @@ class _MarkerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MarkerPainter old) => old.color != color || old.tactical != tactical;
+}
+
+/// Classic: a fine gold rule under the selected tab with a small diamond.
+class _ClassicIndicator extends StatelessWidget {
+  const _ClassicIndicator({required this.color});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(painter: _ClassicRulePainter(color));
+}
+
+class _ClassicRulePainter extends CustomPainter {
+  _ClassicRulePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height - 3;
+    final cx = size.width / 2;
+    final line = Paint()
+      ..color = color.withValues(alpha: 0.75)
+      ..strokeWidth = 1;
+    canvas
+      ..drawLine(Offset(cx - size.width * 0.28, y), Offset(cx - 5, y), line)
+      ..drawLine(Offset(cx + 5, y), Offset(cx + size.width * 0.28, y), line)
+      ..drawPath(
+        Path()
+          ..addPolygon([Offset(cx, y - 3), Offset(cx + 3, y), Offset(cx, y + 3), Offset(cx - 3, y)], true),
+        Paint()..color = color,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_ClassicRulePainter old) => old.color != color;
 }
 
 /// A soft almond of light with a moon-silver point beneath it.

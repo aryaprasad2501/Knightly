@@ -81,6 +81,30 @@ class KHudColors {
     ],
   );
 
-  static KHudColors of(BuildContext context) =>
-      context.style.family == KStyleFamily.tactical ? tactical : feline;
+  /// Antique gold, ivory and muted ink blues: quiet, like a printed chart.
+  static const classic = KHudColors(
+    deep: Color(0xFF0C0E13),
+    haze: Color(0xFF1C1F27),
+    grid: Color(0xFF2A2E37),
+    primary: Color(0xFFC6A664),
+    bright: Color(0xFFEFE2C0),
+    secondary: Color(0xFF8FA3B8),
+    secondaryBright: Color(0xFFE3E8EE),
+    series: [
+      Color(0xFFC6A664),
+      Color(0xFF8FA3B8),
+      Color(0xFF8DB596),
+      Color(0xFFD9A55B),
+      Color(0xFFB7A6C9),
+      Color(0xFFDCC48D),
+      Color(0xFF6F8399),
+      Color(0xFFEFE9DD),
+    ],
+  );
+
+  static KHudColors of(BuildContext context) => switch (context.style.family) {
+    KStyleFamily.tactical => tactical,
+    KStyleFamily.feline => feline,
+    KStyleFamily.classic => classic,
+  };
 }

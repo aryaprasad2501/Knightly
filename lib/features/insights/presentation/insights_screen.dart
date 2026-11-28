@@ -63,7 +63,9 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> with SingleTick
     final visible = TickerMode.valuesOf(context).enabled;
     if (visible && _wasVisible != true) {
       final first = _wasVisible == null || !ref.read(insightsIntroPlayedProvider);
-      if (!ref.read(insightsIntroPlayedProvider) && KEffects.of(context, ref).animates) {
+      if (!ref.read(insightsIntroPlayedProvider) &&
+          KEffects.of(context, ref).animates &&
+          !context.style.isClassic) {
         // First visit since Knightly started: the command centre comes online.
         _introRunning = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -194,7 +196,11 @@ class _InsightsScreenState extends ConsumerState<InsightsScreen> with SingleTick
                     top: insets.top + KSpacing.xs,
                     right: KSpacing.gutter - KSpacing.sm,
                     child: KIconButton(
-                      glyph: context.byStyle(KGlyphs.gearTactical, KGlyphs.gearFeline),
+                      glyph: context.byFamily(
+                        tactical: KGlyphs.gearTactical,
+                        feline: KGlyphs.gearFeline,
+                        classic: KGlyphs.settings,
+                      ),
                       tooltip: 'Settings',
                       variant: KIconButtonVariant.tonal,
                       onPressed: chrome.onSettings,

@@ -23,6 +23,35 @@ class KBrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    if (context.style.isClassic) {
+      // Classic: a gold "K" monogram in a fine ring, no artwork.
+      return Semantics(
+        label: 'Knightly',
+        image: true,
+        child: SizedBox.square(
+          dimension: size,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: p.surface,
+              shape: BoxShape.circle,
+              border: Border.all(color: p.accent.withValues(alpha: 0.7), width: size > 64 ? 1.5 : 1),
+            ),
+            child: Center(
+              child: Text(
+                'K',
+                style: TextStyle(
+                  fontFamily: KTypography.felineDisplay,
+                  fontWeight: FontWeight.w600,
+                  fontSize: size * 0.56,
+                  height: 1,
+                  color: p.accentStrong,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Semantics(
       label: 'Knightly',
       image: true,
@@ -81,7 +110,11 @@ class KWordmark extends StatelessWidget {
               ),
               const SizedBox(height: 3),
               Text(
-                tactical ? 'OWN THE NIGHT' : 'move in silence',
+                tactical
+                    ? 'OWN THE NIGHT'
+                    : context.style.isClassic
+                    ? 'keep good hours'
+                    : 'move in silence',
                 style: TextStyle(
                   fontFamily: KTypography.textFamily,
                   fontWeight: FontWeight.w600,

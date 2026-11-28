@@ -71,6 +71,11 @@ class KSurface extends StatelessWidget {
       panel = CustomPaint(
         foregroundPainter: tactical
             ? KBracketPainter(color: p.accent, length: 14, inset: 4)
+            : s.isClassic
+            ? KSheenBorderPainter(
+                shape: shape,
+                colors: [p.accent.withValues(alpha: 0.55), p.accent.withValues(alpha: 0.55)],
+              )
             : KSheenBorderPainter(
                 shape: shape,
                 colors: [

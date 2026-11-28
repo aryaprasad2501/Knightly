@@ -28,7 +28,7 @@ void main() {
         final family = theme == KnightlyThemeId.darkKnight ? KStyleFamily.tactical : KStyleFamily.feline;
         for (final t in times) {
           for (final (col, page) in KBackdrop.values.indexed) {
-            final art = KBackdropArt.of(page, family);
+            final art = KBackdropArt.of(page, family)!;
             final codec = await ui.instantiateImageCodec(File(art.asset).readAsBytesSync());
             final image = (await codec.getNextFrame()).image;
             c

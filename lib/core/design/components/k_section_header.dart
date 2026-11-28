@@ -81,6 +81,11 @@ class KSectionHeader extends StatelessWidget {
             ),
             if (tactical)
               Container(width: 6, height: 6, color: p.outlineStrong)
+            else if (context.style.isClassic)
+              Transform.rotate(
+                angle: 0.785398,
+                child: Container(width: 5, height: 5, color: p.accent.withValues(alpha: 0.7)),
+              )
             else
               KClawMarks(color: p.accent.withValues(alpha: 0.55), size: 12),
             if (hasAction) ...[

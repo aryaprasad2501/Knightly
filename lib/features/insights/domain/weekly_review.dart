@@ -228,3 +228,21 @@ ReviewLine? waterVsHabitsLine(InsightsInput input) {
     a > b ? ReviewTone.good : ReviewTone.neutral,
   );
 }
+
+/// The week's evening-review ratings as a sentence: the average and the best
+/// day, from (day, rating 1–5) pairs. Null with fewer than two rated days in
+/// the last 7.
+ReviewLine? ratingsLine(Iterable<(CalendarDate, int)> ratings, CalendarDate today) {
+  final week = [
+    for (final (d, r) in ratings)
+      if (!d.isAfter(today) && d.isAfter(today.addDays(-7))) (d, r),
+  ];
+  if (week.length < 2) return null;
+  final avg = week.fold(0, (n, e) => n + e.$2) / week.length;
+  final best = week.reduce((a, b) => b.$2 > a.$2 ? b : a);
+  return ReviewLine(
+    'You rated your days ${avg.toStringAsFixed(1)} out of 5 on average (${week.length} reviews); '
+    'the best was ${_weekdays[best.$1.weekday - 1]}.',
+    avg >= 3.5 ? ReviewTone.good : (avg < 2.5 ? ReviewTone.watch : ReviewTone.neutral),
+  );
+}

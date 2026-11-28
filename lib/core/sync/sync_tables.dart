@@ -43,6 +43,7 @@ const syncTables = [
   SyncTableSpec('meal_entries', parents: {'food_id': 'foods'}),
   SyncTableSpec('care_jobs'),
   SyncTableSpec('care_logs', parents: {'job_id': 'care_jobs'}),
+  SyncTableSpec('day_reviews'),
 ];
 
 SyncTableSpec specFor(String table) => syncTables.firstWhere((s) => s.table == table);

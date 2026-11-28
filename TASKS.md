@@ -128,7 +128,7 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Water reminders and a sleep wind-down reminder (2026-11-28)
 - [x] Workout templates (2026-11-28)
 - [x] Global quick-add (Home +) and search everything (2026-11-28)
-- [ ] Today: evening review entry point — in the spec, not built
+- [x] Evening review on Home (2026-11-28)
 - [ ] Re-measure Insights in Low mode on the Knightly_LowEnd AVD (crashed on boot 2026-11-27)
 - [x] Local notifications/reminders (events and routines; 2026-11-26)
 - [x] Data export/import (JSON) and local backup (Settings › Backup, safety copies)

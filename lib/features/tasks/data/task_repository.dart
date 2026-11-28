@@ -127,6 +127,17 @@ class TaskRepository {
     });
   }
 
+  /// Moves open missions to [date] (keeping their time). Repeating ones
+  /// move this occurrence only.
+  Future<void> moveTo(List<int> ids, CalendarDate date) => _db.transaction(() async {
+    final now = _clock();
+    for (final id in ids) {
+      await (_db.update(_db.tasks)..where((t) => t.id.equals(id) & t.completedAt.isNull())).write(
+        TasksCompanion(dueDate: Value(date.toStorage()), updatedAt: Value(now)),
+      );
+    }
+  });
+
   /// Ticks or unticks one checklist line.
   Future<void> setCheckDone(int checkId, {required bool done}) =>
       (_db.update(_db.taskChecks)..where((c) => c.id.equals(checkId))).write(

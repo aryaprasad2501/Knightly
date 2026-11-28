@@ -21,6 +21,7 @@ import 'package:knightly/features/settings/data/settings_repository.dart';
 import 'package:knightly/features/sleep/data/sleep_repository.dart';
 import 'package:knightly/features/sleep/domain/sleep.dart';
 import 'package:knightly/features/tasks/data/task_repository.dart';
+import 'package:knightly/features/today/data/day_review_repository.dart';
 import 'package:knightly/features/tasks/domain/recurrence.dart';
 import 'package:knightly/features/tasks/domain/task.dart';
 import 'package:knightly/features/water/data/water_repository.dart';
@@ -83,6 +84,7 @@ void main() {
     await habits.setNote(read, today.addDays(-1), 'Two chapters');
     await habits.setCount(water, today, 2);
     await habits.archive(water);
+    await DayReviewRepository(db, clock: () => now).save(today, rating: 4, note: 'Good day');
     await db
         .into(db.workoutTemplates)
         .insert(

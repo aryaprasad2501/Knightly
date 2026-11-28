@@ -12,6 +12,8 @@ import '../../water/application/water_providers.dart';
 import '../../workouts/application/workouts_providers.dart';
 import '../../tasks/domain/task.dart';
 import '../../workouts/domain/workout.dart';
+import '../../today/application/evening_review_providers.dart';
+import '../../today/domain/day_review.dart';
 import '../domain/insights.dart';
 import '../domain/weekly_review.dart';
 
@@ -116,8 +118,13 @@ final weeklyReviewProvider = Provider<AsyncValue<List<ReviewLine>>>((ref) {
   final input = ref.watch(insightsInputProvider);
   return ref.watch(insightsProvider(InsightPeriod.week)).whenData((week) {
     final i = input.value;
+    final rated = [
+      for (final r in ref.watch(dayReviewsProvider).value ?? const <DayReview>[])
+        if (r.rating case final n?) (r.date, n),
+    ];
     return [
       ...weeklyReview(week),
+      ?ratingsLine(rated, ref.watch(todayProvider)),
       if (i != null) ...[?sleepVsHabitsLine(i), ?workoutVsSleepLine(i), ?waterVsHabitsLine(i)],
     ];
   });

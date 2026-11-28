@@ -74,6 +74,7 @@ class BackupService {
       final templates = await (_db.select(
         _db.workoutTemplates,
       )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+      final reviews = await (_db.select(_db.dayReviews)..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
       return <String, List<Map<String, Object?>>>{
         'settings': [
           for (final s in settings)
@@ -351,6 +352,18 @@ class BackupService {
               'updatedAt': _time(t.updatedAt),
             },
         ],
+        'dayReviews': [
+          for (final r in reviews)
+            {
+              'id': r.id,
+              'uuid': r.uuid,
+              'date': r.date,
+              'rating': r.rating,
+              'note': r.note,
+              'createdAt': _time(r.createdAt),
+              'updatedAt': _time(r.updatedAt),
+            },
+        ],
       };
     });
 
@@ -454,6 +467,7 @@ class BackupService {
       careLogs: [for (final r in tables['careLogs']!) _careLogRow(r)],
       taskChecks: [for (final r in tables['taskChecks']!) _taskCheckRow(r)],
       templates: [for (final r in tables['workoutTemplates']!) _templateRow(r)],
+      reviews: [for (final r in tables['dayReviews']!) _reviewRow(r)],
     );
     _checkRelations(parsed);
     return parsed;
@@ -548,6 +562,8 @@ class BackupService {
     }
     unique(p.templates.map((r) => r.id.value));
     unique(p.templates.map((r) => r.uuid.value));
+    unique(p.reviews.map((r) => r.id.value));
+    unique(p.reviews.map((r) => r.date.value));
   }
 
   // ---- Restore --------------------------------------------------------------
@@ -561,6 +577,7 @@ class BackupService {
     await _db.transaction(() async {
       await _db.delete(_db.taskChecks).go();
       await _db.delete(_db.workoutTemplates).go();
+      await _db.delete(_db.dayReviews).go();
       await _db.delete(_db.careLogs).go();
       await _db.delete(_db.careJobs).go();
       await _db.delete(_db.mealEntries).go();
@@ -600,6 +617,7 @@ class BackupService {
         b.insertAll(_db.careLogs, parsed.careLogs);
         b.insertAll(_db.taskChecks, parsed.taskChecks);
         b.insertAll(_db.workoutTemplates, parsed.templates);
+        b.insertAll(_db.dayReviews, parsed.reviews);
       });
     });
     return parsed.summary;
@@ -915,6 +933,20 @@ class BackupService {
     updatedAt: Value(_requiredTime(r, 'updatedAt')),
   );
 
+  DayReviewsCompanion _reviewRow(Map<String, Object?> r) {
+    final rating = _optionalInt(r, 'rating');
+    if (rating != null && (rating < 1 || rating > 5)) throw _damaged;
+    return DayReviewsCompanion.insert(
+      id: Value(_int(r, 'id')),
+      uuid: Value(_uuid(r)),
+      date: _date(r, 'date'),
+      rating: Value(rating),
+      note: Value(_string(r, 'note', max: 500)),
+      createdAt: Value(_requiredTime(r, 'createdAt')),
+      updatedAt: Value(_requiredTime(r, 'updatedAt')),
+    );
+  }
+
   static double _double(Map<String, Object?> r, String key) {
     final v = r[key];
     if (v is num && v.isFinite && v >= 0) return v.toDouble();
@@ -993,6 +1025,7 @@ class _Parsed {
     required this.careLogs,
     required this.taskChecks,
     required this.templates,
+    required this.reviews,
   });
 
   final BackupSummary summary;
@@ -1016,6 +1049,7 @@ class _Parsed {
   final List<CareLogsCompanion> careLogs;
   final List<TaskChecksCompanion> taskChecks;
   final List<WorkoutTemplatesCompanion> templates;
+  final List<DayReviewsCompanion> reviews;
 }
 
 final backupServiceProvider = Provider<BackupService>(

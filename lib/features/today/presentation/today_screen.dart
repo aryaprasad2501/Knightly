@@ -10,6 +10,7 @@ import '../../calendar/presentation/today_schedule_card.dart';
 import '../../home_care/presentation/home_care_card.dart';
 import 'widgets/command_header.dart';
 import 'widgets/briefing_card.dart';
+import 'widgets/evening_review_card.dart';
 import 'widgets/quick_actions_grid.dart';
 import 'widgets/upcoming_mission_card.dart';
 
@@ -31,6 +32,8 @@ class TodayScreen extends ConsumerWidget {
     final sections = <List<Widget>>[
       // The briefing first: today's commitments and vitals at a glance.
       if (BriefingCard.hasContent(on)) const [BriefingCard()],
+      // From 7 pm: how the day went, a rating and a note.
+      if (EveningReviewCard.showsNow(ref)) const [EveningReviewCard()],
       if (on.contains(AppModule.missions)) const [UpcomingMissionHeader(), UpcomingMissionCard()],
       if (on.contains(AppModule.calendar)) const [KSectionHeader("Today's schedule"), TodayScheduleCard()],
       if (on.contains(AppModule.homeCare)) const [HomeCareCard()],

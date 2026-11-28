@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Evening review** on Home from 7 pm: missions done vs planned and habits left, "Move to tomorrow"
+  for missions still open (repeating ones stay), a 1–5 rating and a line about the day. Saved per
+  day, synced and backed up; Insights' weekly review averages the ratings.
 - **Search everything**: a search button next to Settings on every tab. Finds missions (titles, notes,
   checklists), habits (and their check-in notes), events, routines (and steps), Home care jobs, foods
   and workout templates, grouped by module; tap a result to open it.

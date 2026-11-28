@@ -9245,6 +9245,389 @@ class CareLogsCompanion extends UpdateCompanion<CareLogRow> {
   }
 }
 
+class $DayReviewsTable extends DayReviews with TableInfo<$DayReviewsTable, DayReviewRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DayReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _uuidMeta = const VerificationMeta('uuid');
+  @override
+  late final GeneratedColumn<String> uuid = GeneratedColumn<String>(
+    'uuid',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+    clientDefault: newUuid,
+  );
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<String> date = GeneratedColumn<String>(
+    'date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _ratingMeta = const VerificationMeta('rating');
+  @override
+  late final GeneratedColumn<int> rating = GeneratedColumn<int>(
+    'rating',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta('createdAt');
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta('updatedAt');
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, uuid, date, rating, note, createdAt, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'day_reviews';
+  @override
+  VerificationContext validateIntegrity(Insertable<DayReviewRow> instance, {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('uuid')) {
+      context.handle(_uuidMeta, uuid.isAcceptableOrUnknown(data['uuid']!, _uuidMeta));
+    }
+    if (data.containsKey('date')) {
+      context.handle(_dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('rating')) {
+      context.handle(_ratingMeta, rating.isAcceptableOrUnknown(data['rating']!, _ratingMeta));
+    }
+    if (data.containsKey('note')) {
+      context.handle(_noteMeta, note.isAcceptableOrUnknown(data['note']!, _noteMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(_createdAtMeta, createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(_updatedAtMeta, updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  DayReviewRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DayReviewRow(
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      uuid: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}uuid'])!,
+      date: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}date'])!,
+      rating: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}rating']),
+      note: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}note'])!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DayReviewsTable createAlias(String alias) {
+    return $DayReviewsTable(attachedDatabase, alias);
+  }
+}
+
+class DayReviewRow extends DataClass implements Insertable<DayReviewRow> {
+  final int id;
+
+  /// Stable id across devices and backups (see `newUuid`).
+  final String uuid;
+
+  /// The day reviewed, `yyyy-MM-dd`.
+  final String date;
+
+  /// How the day went, 1 (rough) to 5 (great); null when only a note was left.
+  final int? rating;
+  final String note;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const DayReviewRow({
+    required this.id,
+    required this.uuid,
+    required this.date,
+    this.rating,
+    required this.note,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['uuid'] = Variable<String>(uuid);
+    map['date'] = Variable<String>(date);
+    if (!nullToAbsent || rating != null) {
+      map['rating'] = Variable<int>(rating);
+    }
+    map['note'] = Variable<String>(note);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  DayReviewsCompanion toCompanion(bool nullToAbsent) {
+    return DayReviewsCompanion(
+      id: Value(id),
+      uuid: Value(uuid),
+      date: Value(date),
+      rating: rating == null && nullToAbsent ? const Value.absent() : Value(rating),
+      note: Value(note),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DayReviewRow.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DayReviewRow(
+      id: serializer.fromJson<int>(json['id']),
+      uuid: serializer.fromJson<String>(json['uuid']),
+      date: serializer.fromJson<String>(json['date']),
+      rating: serializer.fromJson<int?>(json['rating']),
+      note: serializer.fromJson<String>(json['note']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'uuid': serializer.toJson<String>(uuid),
+      'date': serializer.toJson<String>(date),
+      'rating': serializer.toJson<int?>(rating),
+      'note': serializer.toJson<String>(note),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  DayReviewRow copyWith({
+    int? id,
+    String? uuid,
+    String? date,
+    Value<int?> rating = const Value.absent(),
+    String? note,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => DayReviewRow(
+    id: id ?? this.id,
+    uuid: uuid ?? this.uuid,
+    date: date ?? this.date,
+    rating: rating.present ? rating.value : this.rating,
+    note: note ?? this.note,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DayReviewRow copyWithCompanion(DayReviewsCompanion data) {
+    return DayReviewRow(
+      id: data.id.present ? data.id.value : this.id,
+      uuid: data.uuid.present ? data.uuid.value : this.uuid,
+      date: data.date.present ? data.date.value : this.date,
+      rating: data.rating.present ? data.rating.value : this.rating,
+      note: data.note.present ? data.note.value : this.note,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DayReviewRow(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('date: $date, ')
+          ..write('rating: $rating, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, uuid, date, rating, note, createdAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DayReviewRow &&
+          other.id == this.id &&
+          other.uuid == this.uuid &&
+          other.date == this.date &&
+          other.rating == this.rating &&
+          other.note == this.note &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DayReviewsCompanion extends UpdateCompanion<DayReviewRow> {
+  final Value<int> id;
+  final Value<String> uuid;
+  final Value<String> date;
+  final Value<int?> rating;
+  final Value<String> note;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const DayReviewsCompanion({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    this.date = const Value.absent(),
+    this.rating = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  DayReviewsCompanion.insert({
+    this.id = const Value.absent(),
+    this.uuid = const Value.absent(),
+    required String date,
+    this.rating = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : date = Value(date);
+  static Insertable<DayReviewRow> custom({
+    Expression<int>? id,
+    Expression<String>? uuid,
+    Expression<String>? date,
+    Expression<int>? rating,
+    Expression<String>? note,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (uuid != null) 'uuid': uuid,
+      if (date != null) 'date': date,
+      if (rating != null) 'rating': rating,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  DayReviewsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? uuid,
+    Value<String>? date,
+    Value<int?>? rating,
+    Value<String>? note,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return DayReviewsCompanion(
+      id: id ?? this.id,
+      uuid: uuid ?? this.uuid,
+      date: date ?? this.date,
+      rating: rating ?? this.rating,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (uuid.present) {
+      map['uuid'] = Variable<String>(uuid.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<String>(date.value);
+    }
+    if (rating.present) {
+      map['rating'] = Variable<int>(rating.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DayReviewsCompanion(')
+          ..write('id: $id, ')
+          ..write('uuid: $uuid, ')
+          ..write('date: $date, ')
+          ..write('rating: $rating, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $HabitCheckInsTable extends HabitCheckIns with TableInfo<$HabitCheckInsTable, HabitCheckInRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -10417,6 +10800,19 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'CREATE TRIGGER sync_care_logs_delete AFTER DELETE ON care_logs WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = \'applying\') AND OLD.uuid IS NOT NULL BEGIN DELETE FROM sync_outbox WHERE entity = \'care_logs\' AND row_key = OLD.uuid;INSERT INTO sync_tombstones (entity, doc_id, deleted_at) VALUES (\'care_logs\', OLD.uuid, strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')) ON CONFLICT (entity, doc_id) DO UPDATE SET deleted_at = excluded.deleted_at;END',
     'sync_care_logs_delete',
   );
+  late final $DayReviewsTable dayReviews = $DayReviewsTable(this);
+  late final Trigger syncDayReviewsInsert = Trigger(
+    'CREATE TRIGGER sync_day_reviews_insert AFTER INSERT ON day_reviews WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = \'applying\') BEGIN INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES (\'day_reviews\', NEW.uuid, strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;END',
+    'sync_day_reviews_insert',
+  );
+  late final Trigger syncDayReviewsUpdate = Trigger(
+    'CREATE TRIGGER sync_day_reviews_update AFTER UPDATE ON day_reviews WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = \'applying\') BEGIN INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES (\'day_reviews\', NEW.uuid, strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;END',
+    'sync_day_reviews_update',
+  );
+  late final Trigger syncDayReviewsDelete = Trigger(
+    'CREATE TRIGGER sync_day_reviews_delete AFTER DELETE ON day_reviews WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = \'applying\') AND OLD.uuid IS NOT NULL BEGIN DELETE FROM sync_outbox WHERE entity = \'day_reviews\' AND row_key = OLD.uuid;INSERT INTO sync_tombstones (entity, doc_id, deleted_at) VALUES (\'day_reviews\', OLD.uuid, strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')) ON CONFLICT (entity, doc_id) DO UPDATE SET deleted_at = excluded.deleted_at;END',
+    'sync_day_reviews_delete',
+  );
   late final $HabitCheckInsTable habitCheckIns = $HabitCheckInsTable(this);
   late final Trigger syncHabitCheckInsInsert = Trigger(
     'CREATE TRIGGER sync_habit_check_ins_insert AFTER INSERT ON habit_check_ins WHEN NOT EXISTS (SELECT 1 FROM sync_meta WHERE "key" = \'applying\') BEGIN INSERT INTO sync_outbox (entity, row_key, changed_at) VALUES (\'habit_check_ins\', NEW.habit_id || \'|\' || NEW.date, strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')) ON CONFLICT (entity, row_key) DO UPDATE SET changed_at = excluded.changed_at;END',
@@ -10582,6 +10978,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncCareLogsInsert,
     syncCareLogsUpdate,
     syncCareLogsDelete,
+    dayReviews,
+    syncDayReviewsInsert,
+    syncDayReviewsUpdate,
+    syncDayReviewsDelete,
     habitCheckIns,
     syncHabitCheckInsInsert,
     syncHabitCheckInsUpdate,
@@ -10889,6 +11289,21 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName('care_logs', limitUpdateKind: UpdateKind.delete),
+      result: [
+        TableUpdate('sync_outbox', kind: UpdateKind.delete),
+        TableUpdate('sync_tombstones', kind: UpdateKind.insert),
+      ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('day_reviews', limitUpdateKind: UpdateKind.insert),
+      result: [TableUpdate('sync_outbox', kind: UpdateKind.insert)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('day_reviews', limitUpdateKind: UpdateKind.update),
+      result: [TableUpdate('sync_outbox', kind: UpdateKind.insert)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName('day_reviews', limitUpdateKind: UpdateKind.delete),
       result: [
         TableUpdate('sync_outbox', kind: UpdateKind.delete),
         TableUpdate('sync_tombstones', kind: UpdateKind.insert),
@@ -16535,6 +16950,192 @@ typedef $$CareLogsTableProcessedTableManager =
       CareLogRow,
       PrefetchHooks Function({bool jobId})
     >;
+typedef $$DayReviewsTableCreateCompanionBuilder =
+    DayReviewsCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      required String date,
+      Value<int?> rating,
+      Value<String> note,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+typedef $$DayReviewsTableUpdateCompanionBuilder =
+    DayReviewsCompanion Function({
+      Value<int> id,
+      Value<String> uuid,
+      Value<String> date,
+      Value<int?> rating,
+      Value<String> note,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+class $$DayReviewsTableFilterComposer extends Composer<_$AppDatabase, $DayReviewsTable> {
+  $$DayReviewsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnFilters(column));
+}
+
+class $$DayReviewsTableOrderingComposer extends Composer<_$AppDatabase, $DayReviewsTable> {
+  $$DayReviewsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get uuid =>
+      $composableBuilder(column: $table.uuid, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get rating =>
+      $composableBuilder(column: $table.rating, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => ColumnOrderings(column));
+}
+
+class $$DayReviewsTableAnnotationComposer extends Composer<_$AppDatabase, $DayReviewsTable> {
+  $$DayReviewsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get uuid => $composableBuilder(column: $table.uuid, builder: (column) => column);
+
+  GeneratedColumn<String> get date => $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get rating => $composableBuilder(column: $table.rating, builder: (column) => column);
+
+  GeneratedColumn<String> get note => $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$DayReviewsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DayReviewsTable,
+          DayReviewRow,
+          $$DayReviewsTableFilterComposer,
+          $$DayReviewsTableOrderingComposer,
+          $$DayReviewsTableAnnotationComposer,
+          $$DayReviewsTableCreateCompanionBuilder,
+          $$DayReviewsTableUpdateCompanionBuilder,
+          (DayReviewRow, BaseReferences<_$AppDatabase, $DayReviewsTable, DayReviewRow>),
+          DayReviewRow,
+          PrefetchHooks Function()
+        > {
+  $$DayReviewsTableTableManager(_$AppDatabase db, $DayReviewsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () => $$DayReviewsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$DayReviewsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () => $$DayReviewsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                Value<String> date = const Value.absent(),
+                Value<int?> rating = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => DayReviewsCompanion(
+                id: id,
+                uuid: uuid,
+                date: date,
+                rating: rating,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> uuid = const Value.absent(),
+                required String date,
+                Value<int?> rating = const Value.absent(),
+                Value<String> note = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => DayReviewsCompanion.insert(
+                id: id,
+                uuid: uuid,
+                date: date,
+                rating: rating,
+                note: note,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) =>
+              p0.map((e) => (e.readTable(table), BaseReferences(db, table, e))).toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DayReviewsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DayReviewsTable,
+      DayReviewRow,
+      $$DayReviewsTableFilterComposer,
+      $$DayReviewsTableOrderingComposer,
+      $$DayReviewsTableAnnotationComposer,
+      $$DayReviewsTableCreateCompanionBuilder,
+      $$DayReviewsTableUpdateCompanionBuilder,
+      (DayReviewRow, BaseReferences<_$AppDatabase, $DayReviewsTable, DayReviewRow>),
+      DayReviewRow,
+      PrefetchHooks Function()
+    >;
 typedef $$HabitCheckInsTableCreateCompanionBuilder =
     HabitCheckInsCompanion Function({
       required int habitId,
@@ -17243,6 +17844,7 @@ class $AppDatabaseManager {
   $$MealEntriesTableTableManager get mealEntries => $$MealEntriesTableTableManager(_db, _db.mealEntries);
   $$CareJobsTableTableManager get careJobs => $$CareJobsTableTableManager(_db, _db.careJobs);
   $$CareLogsTableTableManager get careLogs => $$CareLogsTableTableManager(_db, _db.careLogs);
+  $$DayReviewsTableTableManager get dayReviews => $$DayReviewsTableTableManager(_db, _db.dayReviews);
   $$HabitCheckInsTableTableManager get habitCheckIns =>
       $$HabitCheckInsTableTableManager(_db, _db.habitCheckIns);
   $$EventExceptionsTableTableManager get eventExceptions =>

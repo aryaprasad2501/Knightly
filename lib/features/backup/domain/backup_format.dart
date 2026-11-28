@@ -13,7 +13,7 @@
 ///            "routineRuns": [...], "waterLogs": [...], "sleepLogs": [...],
 ///            "workouts": [...], "workoutSets": [...], "foods": [...], "mealEntries": [...],
 ///            "careJobs": [...], "careLogs": [...], "taskChecks": [...],
-///            "workoutTemplates": [...]}
+///            "workoutTemplates": [...], "dayReviews": [...]}
 /// }
 /// ```
 ///
@@ -49,6 +49,7 @@ const backupTables = [
   'careLogs',
   'taskChecks',
   'workoutTemplates',
+  'dayReviews',
 ];
 
 /// Tables added after the first backup format; files made before them (an
@@ -69,6 +70,7 @@ const backupTablesSince = {
   'careLogs': 11,
   'taskChecks': 13,
   'workoutTemplates': 14,
+  'dayReviews': 19,
 };
 
 /// Settings that describe this device rather than the user's data; they are

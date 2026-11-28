@@ -117,14 +117,67 @@ class TaskRepository {
   }
 
   /// Updates a mission. A non-null [checks] replaces its checklist (lines
-  /// keep their ids; ones left out are deleted).
-  Future<void> update(int id, TaskDraft draft, {List<TaskCheckDraft>? checks}) {
-    final clean = _checked(draft);
+  /// keep their ids; ones left out are deleted). For a repeating mission
+  /// [scope] says which occurrences change (see [EditScope]).
+  Future<void> update(
+    int id,
+    TaskDraft draft, {
+    List<TaskCheckDraft>? checks,
+    EditScope scope = EditScope.thisAndFuture,
+  }) {
     final lines = _checkedLines(checks);
     return _db.transaction(() async {
-      await _update(id, clean);
+      final row = await _row(id);
+      final old = row == null ? null : _toTask(row);
+      if (old != null && old.isRecurring && scope == EditScope.thisOne) {
+        // The series carries on unchanged from its next date…
+        final today = CalendarDate.of(_clock());
+        var next = old.recurrence!.nextAfter(old.dueDate!);
+        while (next.isBefore(today)) {
+          next = old.recurrence!.nextAfter(next);
+        }
+        await _insertNext(old, next, _clock());
+        // …and this occurrence becomes a one-off with the edits.
+        final oneOff = _checked(
+          TaskDraft(
+            title: draft.title,
+            notes: draft.notes,
+            priority: draft.priority,
+            projectId: draft.projectId,
+            dueDate: draft.dueDate,
+            dueTime: draft.dueTime,
+          ),
+        );
+        await _update(id, oneOff);
+      } else {
+        await _update(id, _checked(draft));
+        if (old != null && scope == EditScope.all) await _renamePast(id, _checked(draft));
+      }
       if (lines != null) await _saveChecks(id, lines);
     });
+  }
+
+  /// Gives the earlier occurrences of a series (linked through nextTaskId)
+  /// the same name, notes, priority and project. Dates stay as they were.
+  Future<void> _renamePast(int id, TaskDraft clean) async {
+    final seen = <int>{id};
+    var current = id;
+    while (true) {
+      final previous = await (_db.select(
+        _db.tasks,
+      )..where((t) => t.nextTaskId.equals(current))).getSingleOrNull();
+      if (previous == null || !seen.add(previous.id)) return;
+      await (_db.update(_db.tasks)..where((t) => t.id.equals(previous.id))).write(
+        TasksCompanion(
+          title: Value(clean.title),
+          notes: Value(clean.notes),
+          priority: Value(clean.priority.storageValue),
+          projectId: Value(clean.projectId),
+          updatedAt: Value(_clock()),
+        ),
+      );
+      current = previous.id;
+    }
   }
 
   /// Moves open missions to [date] (keeping their time). Repeating ones

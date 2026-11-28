@@ -55,7 +55,7 @@ Status: `[x]` done (works end to end, tested) · `[~]` in progress · `[ ]` not 
 - [x] Manual drag-to-reorder within a day (2026-11-28)
 - [x] Search across missions (2026-11-28)
 - [x] Reminders for timed missions (2026-11-28, Settings › Notifications)
-- [ ] "Edit this occurrence vs. whole series" for repeating missions (today: edits apply to the open occurrence; future ones copy it)
+- [x] "Edit this occurrence / future / all" for repeating missions (2026-11-28)
 - [x] Completed history beyond the latest 200: "Show older missions" + full-history search (2026-11-28)
 
 ## Stage 3 — Habits module ✅

@@ -17,6 +17,20 @@ enum TaskPriority {
       values.firstWhere((p) => p.storageValue == value, orElse: () => TaskPriority.none);
 }
 
+/// Which occurrences of a repeating mission an edit applies to.
+enum EditScope {
+  /// This occurrence only: it becomes a one-off; the series carries on
+  /// unchanged from its next date.
+  thisOne,
+
+  /// This and the ones after it (the series from now on).
+  thisAndFuture,
+
+  /// Also past, completed occurrences: their names, notes, priority and
+  /// project (never their dates).
+  all,
+}
+
 /// A group of missions, e.g. "Home renovation" or "Work".
 class Project {
   const Project({required this.id, required this.name, this.deletedAt});

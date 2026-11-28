@@ -459,4 +459,25 @@ void main() {
     final open = await tester.runAsync(() => repoRef.watchOpen().first);
     expect([for (final t in open!..sort(compareOpenTasks)) t.title], ['Second', 'First']);
   });
+
+  testWidgets('editing a repeating mission asks which ones; "This one only" splits it off', (tester) async {
+    usePhoneViewport(tester);
+    await pumpSeededApp(
+      tester,
+      (repo) => repo.create(TaskDraft(title: 'Run', dueDate: today, recurrence: DailyRecurrence())),
+    );
+    await goToTab(tester, 'Tasks');
+    await tester.tap(find.text('Run').hitTestable());
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Run 5k');
+    await tapVisible(tester, find.text('Save changes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Change which missions?'), findsOneWidget);
+    await tester.tap(find.text('This one only'));
+    await settleWithDatabase(tester);
+    expect(find.text('Run 5k').hitTestable(), findsOneWidget);
+    await tapVisible(tester, find.textContaining('Upcoming').first);
+    await settleWithDatabase(tester);
+    expect(find.text('Run').hitTestable(), findsOneWidget, reason: 'the series carries on tomorrow');
+  });
 }

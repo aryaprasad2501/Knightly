@@ -288,6 +288,56 @@ void main() {
     await repo.update(a, TaskDraft(title: 'A2', dueDate: today));
     expect((await repo.find(a))!.sortOrder, 1, reason: 'same day keeps its place');
   });
+
+  group('editing a repeating mission', () {
+    test('this one only: it becomes a one-off; the series carries on unchanged', () async {
+      final id = await repo.create(TaskDraft(title: 'Run', dueDate: today, recurrence: DailyRecurrence()));
+      await repo.update(
+        id,
+        TaskDraft(title: 'Run 5k', dueDate: today, recurrence: DailyRecurrence()),
+        scope: EditScope.thisOne,
+      );
+      final open = {for (final t in await repo.watchOpen().first) t.title: t};
+      expect(open.keys, {'Run 5k', 'Run'});
+      expect((open['Run 5k']!.dueDate, open['Run 5k']!.isRecurring), (today, false));
+      expect((open['Run']!.dueDate, open['Run']!.isRecurring), (today.addDays(1), true));
+    });
+
+    test('all: past occurrences get the new name but keep their dates', () async {
+      final first = await repo.create(
+        TaskDraft(title: 'Water plants', dueDate: today, recurrence: DailyRecurrence()),
+      );
+      await repo.complete(first);
+      now = now.add(const Duration(days: 1));
+      final second = (await repo.watchOpen().first).single;
+      await repo.complete(second.id);
+      now = now.add(const Duration(days: 1));
+      final third = (await repo.watchOpen().first).single;
+
+      await repo.update(
+        third.id,
+        TaskDraft(title: 'Water the garden', dueDate: third.dueDate, recurrence: DailyRecurrence()),
+        scope: EditScope.all,
+      );
+      final done = await repo.watchCompleted().first;
+      expect({for (final t in done) t.title}, {'Water the garden'});
+      expect({for (final t in done) t.dueDate}, {today, today.addDays(1)});
+    });
+
+    test('this and future (the default) leaves the past alone', () async {
+      final first = await repo.create(
+        TaskDraft(title: 'Journal', dueDate: today, recurrence: DailyRecurrence()),
+      );
+      await repo.complete(first);
+      now = now.add(const Duration(days: 1));
+      final next = (await repo.watchOpen().first).single;
+      await repo.update(
+        next.id,
+        TaskDraft(title: 'Journal 10 min', dueDate: next.dueDate, recurrence: DailyRecurrence()),
+      );
+      expect((await repo.watchCompleted().first).single.title, 'Journal');
+    });
+  });
 }
 
 extension on TaskDraft {

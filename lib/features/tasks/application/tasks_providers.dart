@@ -159,8 +159,12 @@ class TaskActions {
   final TaskRepository _repo;
 
   Future<int> create(TaskDraft draft, {List<TaskCheckDraft>? checks}) => _repo.create(draft, checks: checks);
-  Future<void> update(int id, TaskDraft draft, {List<TaskCheckDraft>? checks}) =>
-      _repo.update(id, draft, checks: checks);
+  Future<void> update(
+    int id,
+    TaskDraft draft, {
+    List<TaskCheckDraft>? checks,
+    EditScope scope = EditScope.thisAndFuture,
+  }) => _repo.update(id, draft, checks: checks, scope: scope);
   Future<void> setCheckDone(int checkId, {required bool done}) => _repo.setCheckDone(checkId, done: done);
   Future<void> moveTo(List<int> ids, CalendarDate date) => _repo.moveTo(ids, date);
   Future<void> reorder(List<int> taskIds) => _repo.reorder(taskIds);

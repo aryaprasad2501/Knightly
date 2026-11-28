@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Edit one or all of a repeating mission**: saving changes asks "This one only" (it becomes a one-off;
+  the series continues unchanged), "This and future ones", or "All, including past ones" (past ones
+  get the new name, notes, priority and project, never new dates).
 - **Drag missions into order**: long-press a mission and drag it within Today, an upcoming day or
   No date (swipes still complete or delete). Moving a mission to another day starts it at the end there.
 - **Evening review** on Home from 7 pm: missions done vs planned and habits left, "Move to tomorrow"

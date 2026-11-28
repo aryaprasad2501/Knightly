@@ -197,6 +197,9 @@ class _TaskEditorState extends ConsumerState<_TaskEditor> {
       setState(() => _error = problem);
       return;
     }
+    // Ask first (repeating missions), then show progress while saving.
+    final scope = _isNew ? EditScope.thisAndFuture : await _askScope(widget.task!, draft);
+    if (scope == null || !mounted) return;
     setState(() => _saving = true);
     final actions = ref.read(taskActionsProvider);
     final navigator = Navigator.of(context);
@@ -204,7 +207,7 @@ class _TaskEditorState extends ConsumerState<_TaskEditor> {
       if (_isNew) {
         await actions.create(draft, checks: checks);
       } else {
-        await actions.update(widget.task!.id, draft, checks: checks);
+        await actions.update(widget.task!.id, draft, checks: checks, scope: scope);
       }
       navigator.pop();
     } on TaskValidationException catch (e) {
@@ -213,6 +216,63 @@ class _TaskEditorState extends ConsumerState<_TaskEditor> {
         _saving = false;
       });
     }
+  }
+
+  /// For a repeating mission whose fields changed: which occurrences the
+  /// edit applies to. Null when the person closed the question.
+  Future<EditScope?> _askScope(Task task, TaskDraft draft) async {
+    if (!task.isRecurring) return EditScope.thisAndFuture;
+    final before = task.toDraft();
+    final changed =
+        before.title != draft.title.trim() ||
+        before.notes != draft.notes.trim() ||
+        before.priority != draft.priority ||
+        before.projectId != draft.projectId ||
+        before.dueDate != draft.dueDate ||
+        before.dueTime != draft.dueTime ||
+        before.recurrence != draft.recurrence;
+    if (!changed) return EditScope.thisAndFuture; // e.g. only the checklist changed
+    // "This one only" makes no sense when the repeat rule itself changed.
+    final ruleChanged = before.recurrence != draft.recurrence;
+    return showKBottomSheet<EditScope>(
+      context: context,
+      title: 'Change which missions?',
+      subtitle: 'This mission repeats.',
+      child: Builder(
+        builder: (sheet) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!ruleChanged) ...[
+              KButton(
+                label: 'This one only',
+                variant: KButtonVariant.secondary,
+                expand: true,
+                onPressed: () => Navigator.of(sheet).pop(EditScope.thisOne),
+              ),
+              const SizedBox(height: KSpacing.sm),
+            ],
+            KButton(
+              label: 'This and future ones',
+              expand: true,
+              onPressed: () => Navigator.of(sheet).pop(EditScope.thisAndFuture),
+            ),
+            const SizedBox(height: KSpacing.sm),
+            KButton(
+              label: 'All, including past ones',
+              variant: KButtonVariant.secondary,
+              expand: true,
+              onPressed: () => Navigator.of(sheet).pop(EditScope.all),
+            ),
+            const SizedBox(height: KSpacing.xs),
+            Text(
+              'Past ones keep their dates; only the name, notes, priority and project change.',
+              style: sheet.textStyles.bodySmall?.copyWith(color: sheet.palette.textMuted),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Moves the mission to the Recycle Bin (recoverable; Undo in the snackbar).

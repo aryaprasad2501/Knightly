@@ -7,6 +7,7 @@ import 'package:knightly/features/habits/domain/habit.dart';
 import 'package:knightly/features/routines/data/routine_repository.dart';
 import 'package:knightly/features/routines/domain/routine.dart';
 import 'package:knightly/features/search/domain/search.dart';
+import 'package:knightly/features/search/presentation/search_screen.dart';
 import 'package:knightly/features/tasks/data/task_repository.dart';
 import 'package:knightly/features/tasks/domain/task.dart';
 
@@ -70,9 +71,10 @@ void main() {
     expect(find.text('MISSIONS · 1'), findsOneWidget);
     expect(find.text('ROUTINES · 1'), findsOneWidget);
     expect(find.text('“Pack the passport”'), findsOneWidget);
-    expect(find.text('Stretch'), findsNothing);
+    Finder inSearch(Finder f) => find.descendant(of: find.byType(SearchScreen), matching: f);
+    expect(inSearch(find.text('Stretch')), findsNothing);
 
-    await tester.tap(find.text('Weekend trip'));
+    await tester.tap(inSearch(find.text('Weekend trip')));
     await tester.pumpAndSettle();
     expect(find.text('Edit mission'), findsOneWidget);
   });

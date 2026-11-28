@@ -6,10 +6,11 @@ import '../../../app/router/app_routes.dart';
 import '../../../core/design/components/k_card.dart';
 import '../../../core/design/components/k_empty_state.dart';
 import '../../../core/design/components/k_section_header.dart';
+import '../../../core/design/components/k_surface.dart';
 import '../../../core/design/components/k_text_field.dart';
 import '../../../core/design/icons/k_glyph.dart';
 import '../../../core/design/icons/k_glyphs.dart';
-import '../../../core/design/layout/k_page.dart';
+import '../../../core/design/components/k_icon_button.dart';
 import '../../../core/design/theme/theme_context.dart';
 import '../../../core/design/tokens/k_spacing.dart';
 import '../../calendar/domain/calendar_event.dart';
@@ -80,48 +81,89 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final results = ref.watch(searchResultsProvider);
     final count = results.values.fold(0, (n, l) => n + l.length);
 
-    return KSubpage(
-      title: 'Search',
-      children: [
-        KTextField(
-          label: 'Search everything',
-          hint: 'Missions, habits, events, routines, notes…',
-          glyph: KGlyphs.search,
-          autofocus: true,
-          controller: _query,
-          textInputAction: TextInputAction.search,
-          onChanged: ref.read(searchQueryProvider.notifier).set,
-        ),
-        const SizedBox(height: KSpacing.lg),
-        if (query.trim().isEmpty)
-          Text(
-            'Search looks in titles, notes, checklists, routine steps and habit notes, in every module '
-            'that is on.',
-            style: text.bodySmall?.copyWith(color: p.textMuted),
-          )
-        else if (count == 0)
-          const KEmptyState(
-            glyph: KGlyphs.search,
-            title: 'Nothing found',
-            message: 'Try fewer or different words.',
-          )
-        else
-          for (final MapEntry(key: kind, value: hits) in results.entries) ...[
-            KSectionHeader('${kind.label} · ${hits.length}'),
-            for (final hit in hits) ...[
-              KCard(
-                glyph: _glyph(kind),
-                title: hit.item.title,
-                subtitle: hit.matchedIn != null
-                    ? '“${hit.matchedIn!.length > 80 ? '${hit.matchedIn!.substring(0, 80)}…' : hit.matchedIn}”'
-                    : (hit.item.detail.isEmpty ? null : hit.item.detail),
-                onTap: () => _open(context, hit),
+    // A see-through layer over the page you came from: only the search bar
+    // and the results, with the page dimmed behind (no blur: 60 fps rule).
+    return Scaffold(
+      backgroundColor: p.canvas.withValues(alpha: 0.93),
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(KSpacing.gutter, KSpacing.md, KSpacing.sm, 0),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: KTextField(
+                      label: 'Search everything',
+                      hint: 'Missions, habits, events, routines, notes…',
+                      glyph: KGlyphs.search,
+                      autofocus: true,
+                      controller: _query,
+                      textInputAction: TextInputAction.search,
+                      onChanged: ref.read(searchQueryProvider.notifier).set,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: KSpacing.lg),
+                    child: KIconButton(
+                      glyph: KGlyphs.close,
+                      tooltip: 'Close search',
+                      onPressed: () => Navigator.of(context).maybePop(),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: KSpacing.sm),
-            ],
-            const SizedBox(height: KSpacing.lg),
+            ),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  KSpacing.gutter,
+                  KSpacing.md,
+                  KSpacing.gutter,
+                  KSpacing.xxl,
+                ),
+                children: [
+                  const SizedBox(height: KSpacing.lg),
+                  if (query.trim().isEmpty)
+                    KSurface(
+                      child: Text(
+                        'Search looks in titles, notes, checklists, routine steps and habit notes, in every '
+                        'module that is on.',
+                        style: text.bodySmall?.copyWith(color: p.textSecondary),
+                      ),
+                    )
+                  else if (count == 0)
+                    const KSurface(
+                      child: KEmptyState(
+                        glyph: KGlyphs.search,
+                        title: 'Nothing found',
+                        message: 'Try fewer or different words.',
+                      ),
+                    )
+                  else
+                    for (final MapEntry(key: kind, value: hits) in results.entries) ...[
+                      KSectionHeader('${kind.label} · ${hits.length}'),
+                      for (final hit in hits) ...[
+                        KCard(
+                          glyph: _glyph(kind),
+                          title: hit.item.title,
+                          subtitle: hit.matchedIn != null
+                              ? '“${hit.matchedIn!.length > 80 ? '${hit.matchedIn!.substring(0, 80)}…' : hit.matchedIn}”'
+                              : (hit.item.detail.isEmpty ? null : hit.item.detail),
+                          onTap: () => _open(context, hit),
+                        ),
+                        const SizedBox(height: KSpacing.sm),
+                      ],
+                      const SizedBox(height: KSpacing.lg),
+                    ],
+                ],
+              ),
+            ),
           ],
-      ],
+        ),
+      ),
     );
   }
 }

@@ -11,6 +11,7 @@ import '../../workouts/domain/workout.dart';
 import '../../tasks/application/tasks_providers.dart';
 import '../../wishlist/application/wishlist_providers.dart';
 import '../domain/bin_item.dart';
+import '../../settings/application/units_controller.dart';
 
 /// Everything in the Recycle Bin — missions, projects, habits, events,
 /// routines, workouts, foods and Home care jobs — newest
@@ -101,7 +102,8 @@ final binItemsProvider = Provider<AsyncValue<List<BinItem>>>((ref) {
         id: w.id,
         title: w.name,
         deletedAt: w.deletedAt!,
-        detail: '${setCount(w.doneSets)}${w.volume == 0 ? '' : ' · ${formatKg(w.volume)}'}',
+        detail:
+            '${setCount(w.doneSets)}${w.volume == 0 ? '' : ' · ${ref.watch(unitsProvider).weightOf(w.volume)}'}',
       ),
     for (final f in foods.requireValue)
       BinItem(

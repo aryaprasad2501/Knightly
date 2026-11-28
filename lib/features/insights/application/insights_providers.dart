@@ -18,6 +18,7 @@ import '../../wishlist/application/wishlist_providers.dart';
 import '../../wishlist/domain/wishlist.dart';
 import '../domain/insights.dart';
 import '../domain/weekly_review.dart';
+import '../../settings/application/units_controller.dart';
 
 /// Insight areas whose module is on.
 final insightAreasProvider = Provider<Set<InsightArea>>((ref) {
@@ -100,7 +101,9 @@ final insightsInputProvider = Provider<AsyncValue<InsightsInput>>((ref) {
 
 /// The Insights picture for a period.
 final insightsProvider = Provider.family<AsyncValue<InsightsSnapshot>, InsightPeriod>(
-  (ref, period) => ref.watch(insightsInputProvider).whenData((input) => InsightsSnapshot.of(input, period)),
+  (ref, period) => ref
+      .watch(insightsInputProvider)
+      .whenData((input) => InsightsSnapshot.of(input, period, units: ref.watch(unitsProvider))),
 );
 
 /// Whether the command-centre activation has played since Knightly started.

@@ -1,3 +1,4 @@
+import '../../../core/units/units.dart';
 import '../../../core/time/calendar_date.dart';
 
 /// One drink logged against a day.
@@ -60,11 +61,5 @@ class WaterDay {
   }
 }
 
-/// "250 ml", "1.25 L", "2 L".
-String formatMl(int ml) {
-  if (ml < 1000) return '$ml ml';
-  final litres = ml / 1000;
-  var text = litres.toStringAsFixed(2);
-  text = text.replaceFirst(RegExp(r'0+$'), '').replaceFirst(RegExp(r'\.$'), '');
-  return '$text L';
-}
+/// "250 ml", "1.25 L", "2 L" (metric; screens use `context.units.water`).
+String formatMl(int ml) => Units.metric.water(ml);

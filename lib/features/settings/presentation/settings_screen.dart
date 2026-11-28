@@ -25,6 +25,8 @@ import '../../recycle_bin/application/recycle_bin_providers.dart';
 import '../application/display_controllers.dart';
 import '../application/live_backdrop_controller.dart';
 import '../application/theme_controller.dart';
+import '../application/units_controller.dart';
+import '../../../core/units/units.dart';
 import 'widgets/theme_option.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -219,6 +221,22 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: KSpacing.md),
         KCard(
+          glyph: KGlyphs.drop,
+          title: 'Units',
+          subtitle: () {
+            final u = ref.watch(unitsProvider);
+            return 'Water ${u.volume.label} · weight ${u.weight.label} · height ${u.length.label}';
+          }(),
+          trailing: chevron,
+          onTap: () => showKBottomSheet<void>(
+            context: context,
+            title: 'Units',
+            subtitle: 'How amounts are shown and typed in. What you logged stays the same.',
+            child: const _UnitsPicker(),
+          ),
+        ),
+        const SizedBox(height: KSpacing.md),
+        KCard(
           glyph: KGlyphs.settings,
           title: 'Modules',
           subtitle: '${modulesOn.length} of ${AppModule.values.length} on · switch off what you do not use',
@@ -350,5 +368,52 @@ class SettingsScreen extends ConsumerWidget {
         context,
       ).showSnackBar(const SnackBar(content: Text('Could not save theme. Please try again.')));
     }
+  }
+}
+
+class _UnitsPicker extends ConsumerWidget {
+  const _UnitsPicker();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final units = ref.watch(unitsProvider);
+    final set = ref.read(unitsControllerProvider.notifier).set;
+    Widget row<T extends Enum>(
+      String title,
+      List<T> values,
+      T current,
+      String Function(T) label,
+      Units Function(T) apply,
+    ) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: context.textStyles.titleSmall),
+        const SizedBox(height: KSpacing.xs),
+        Wrap(
+          spacing: KSpacing.sm,
+          runSpacing: KSpacing.sm,
+          children: [
+            for (final v in values)
+              KChip(label: label(v), selected: v == current, onSelected: (_) => set(apply(v))),
+          ],
+        ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        row('Water', VolumeUnit.values, units.volume, (v) => v.label, (v) => units.copyWith(volume: v)),
+        const SizedBox(height: KSpacing.lg),
+        row('Weight', WeightUnit.values, units.weight, (v) => v.label, (v) => units.copyWith(weight: v)),
+        const SizedBox(height: KSpacing.lg),
+        row('Height', LengthUnit.values, units.length, (v) => v.label, (v) => units.copyWith(length: v)),
+        const SizedBox(height: KSpacing.md),
+        Text(
+          'For example: ${units.water(250)} · ${units.weightOf(70)} · ${units.height(175)}',
+          style: context.textStyles.bodySmall?.copyWith(color: context.palette.textMuted),
+        ),
+      ],
+    );
   }
 }

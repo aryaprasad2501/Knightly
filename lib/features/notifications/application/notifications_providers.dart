@@ -19,6 +19,7 @@ import '../../tasks/application/tasks_providers.dart';
 import '../../tasks/domain/task.dart';
 import '../../water/application/water_providers.dart';
 import '../../../core/time/habit_schedule.dart';
+import '../../settings/application/units_controller.dart';
 
 /// Whether Knightly schedules reminders at all. On by default; Android still
 /// needs the user's permission (see [notificationAccessProvider]).
@@ -110,6 +111,7 @@ final plannedRemindersProvider = Provider<AsyncValue<List<PlannedReminder>>>((re
     planReminders(
       now: ref.watch(clockProvider)(),
       formatTime: formatReminderTime,
+      units: ref.watch(unitsProvider),
       events: calendarOn ? ref.watch(eventsProvider).requireValue : const <CalendarEvent>[],
       states: calendarOn ? ref.watch(occurrenceStatesProvider).requireValue : const {},
       routines: routinesOn ? ref.watch(routinesProvider).requireValue : const <Routine>[],

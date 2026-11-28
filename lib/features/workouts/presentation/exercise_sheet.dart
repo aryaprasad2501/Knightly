@@ -12,6 +12,7 @@ import '../../../core/design/tokens/k_spacing.dart';
 import '../application/workouts_providers.dart';
 import '../domain/exercise.dart';
 import '../domain/workout.dart';
+import '../../../core/units/units_scope.dart';
 
 /// An exercise's details: muscles, equipment, your history and how to do it.
 /// [onAdd] shows an "Add to workout" button.
@@ -79,8 +80,8 @@ class _ExerciseDetails extends ConsumerWidget {
                             const SizedBox(height: KSpacing.xs),
                             if (history.best != null)
                               Text(
-                                'Best set ${describeSet(history.best!)}'
-                                '${history.bestOneRepMax == null ? '' : ' · est. 1RM ${formatKg(history.bestOneRepMax!)}'}',
+                                'Best set ${describeSet(history.best!, context.units)}'
+                                '${history.bestOneRepMax == null ? '' : ' · est. 1RM ${context.units.weightOf(history.bestOneRepMax!)}'}',
                                 style: text.bodyMedium,
                               ),
                             Text(

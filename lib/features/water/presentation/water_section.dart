@@ -24,10 +24,12 @@ import '../../../core/time/calendar_date.dart';
 import '../../tasks/presentation/time_format.dart';
 import '../application/water_providers.dart';
 import '../domain/water.dart';
+import '../../../core/units/units_scope.dart';
 
 /// Logs [amountMl] now and offers Undo. Public entry point (Home quick action).
 Future<void> logWaterWithUndo(BuildContext context, WidgetRef ref, int amountMl) async {
   final messenger = ScaffoldMessenger.of(context);
+  final units = context.units;
   final actions = ref.read(waterActionsProvider);
   HapticFeedback.lightImpact().ignore();
   final id = await actions.add(amountMl);
@@ -35,7 +37,7 @@ Future<void> logWaterWithUndo(BuildContext context, WidgetRef ref, int amountMl)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text('${formatMl(amountMl)} of water logged'),
+        content: Text('${units.water(amountMl)} of water logged'),
         action: SnackBarAction(label: 'Undo', onPressed: () => actions.remove(id)),
       ),
     );
@@ -55,7 +57,7 @@ class WaterSection extends ConsumerWidget {
       children: [
         KSectionHeader(
           'Water',
-          actionLabel: goal == null ? null : 'Goal · ${formatMl(goal)}',
+          actionLabel: goal == null ? null : 'Goal · ${context.units.water(goal)}',
           onAction: goal == null ? null : () => _pickGoal(context, ref, goal),
         ),
         week.when(
@@ -111,7 +113,8 @@ class _WaterPanel extends ConsumerWidget {
             onTap: () => context.push(AppRoutes.waterDetails),
             child: Semantics(
               container: true,
-              label: 'Water today: ${formatMl(today.totalMl)} of ${formatMl(today.goalMl)}',
+              label:
+                  'Water today: ${context.units.water(today.totalMl)} of ${context.units.water(today.goalMl)}',
               excludeSemantics: true,
               child: Row(
                 children: [
@@ -135,12 +138,12 @@ class _WaterPanel extends ConsumerWidget {
                         FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
-                          child: Text(formatMl(today.totalMl), style: context.numerals.hero),
+                          child: Text(context.units.water(today.totalMl), style: context.numerals.hero),
                         ),
-                        Text('of ${formatMl(today.goalMl)}', style: text.bodyMedium),
+                        Text('of ${context.units.water(today.goalMl)}', style: text.bodyMedium),
                         const SizedBox(height: KSpacing.sm),
                         _StatusPill(
-                          label: today.reachedGoal ? 'Goal reached' : '${formatMl(left)} to go',
+                          label: today.reachedGoal ? 'Goal reached' : '${context.units.water(left)} to go',
                           color: today.reachedGoal ? p.success : p.accentStrong,
                           glyph: today.reachedGoal ? KGlyphs.check : KGlyphs.drop,
                         ),
@@ -160,7 +163,7 @@ class _WaterPanel extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: KButton(
-                        label: '+${formatMl(WaterAmounts.glass)}',
+                        label: '+${context.units.water(WaterAmounts.glass)}',
                         expand: true,
                         size: KButtonSize.compact,
                         onPressed: () => logWaterWithUndo(context, ref, WaterAmounts.glass),
@@ -169,7 +172,7 @@ class _WaterPanel extends ConsumerWidget {
                     const SizedBox(width: KSpacing.sm),
                     Expanded(
                       child: KButton(
-                        label: '+${formatMl(WaterAmounts.bottle)}',
+                        label: '+${context.units.water(WaterAmounts.bottle)}',
                         variant: KButtonVariant.secondary,
                         expand: true,
                         size: KButtonSize.compact,
@@ -254,7 +257,7 @@ class _ChoiceWrap extends StatelessWidget {
       children: [
         for (final ml in values)
           KChip(
-            label: formatMl(ml),
+            label: context.units.water(ml),
             glyph: KGlyphs.drop,
             selected: ml == selected,
             onSelected: (_) => Navigator.of(context).pop(ml),
@@ -319,7 +322,7 @@ class _WeekChart extends StatelessWidget {
     final barRadius = tactical ? BorderRadius.zero : BorderRadius.circular(KRadius.sm);
 
     return Semantics(
-      label: 'Last 7 days: goal met on $reached of 7 days, ${formatMl(average)} a day on average',
+      label: 'Last 7 days: goal met on $reached of 7 days, ${context.units.water(average)} a day on average',
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -327,7 +330,7 @@ class _WeekChart extends StatelessWidget {
           Text('Last 7 days', style: text.labelMedium),
           const SizedBox(height: KSpacing.xxs),
           Text(
-            'Average ${formatMl(average)} a day · goal met $reached of 7',
+            'Average ${context.units.water(average)} a day · goal met $reached of 7',
             style: text.bodySmall?.copyWith(color: p.textMuted),
           ),
           const SizedBox(height: KSpacing.md),
@@ -406,7 +409,7 @@ class _EntryRow extends ConsumerWidget {
     final p = context.palette;
     final text = context.textStyles;
     final time = formatClockTime(context, ClockTime(entry.loggedAt.hour, entry.loggedAt.minute));
-    final amount = formatMl(entry.amountMl);
+    final amount = context.units.water(entry.amountMl);
     return Semantics(
       container: true,
       child: Padding(
@@ -450,6 +453,7 @@ class _EntryRow extends ConsumerWidget {
 
   Future<void> _remove(BuildContext context, WidgetRef ref) async {
     final messenger = ScaffoldMessenger.of(context);
+    final units = context.units;
     final actions = ref.read(waterActionsProvider);
     final removed = await actions.remove(entry.id);
     if (removed == null) return;
@@ -457,7 +461,7 @@ class _EntryRow extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('${formatMl(removed.amountMl)} removed'),
+          content: Text('${units.water(removed.amountMl)} removed'),
           action: SnackBarAction(label: 'Undo', onPressed: () => actions.putBack(removed)),
         ),
       );

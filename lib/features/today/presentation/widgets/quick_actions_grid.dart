@@ -15,6 +15,7 @@ import '../../../water/domain/water.dart';
 import '../../../water/presentation/water_section.dart';
 import '../../../workouts/application/workouts_providers.dart';
 import '../../../workouts/presentation/workouts_section.dart';
+import '../../../../core/units/units_scope.dart';
 
 /// One-tap capture shortcuts for the modules that are on. Actions whose
 /// module does not exist yet are shown disabled and labelled "Soon".
@@ -44,7 +45,7 @@ class QuickActionsGrid extends ConsumerWidget {
       if (on.contains(AppModule.water))
         _ActionTile(
           glyph: KGlyphs.drop,
-          label: 'Log water · ${formatMl(WaterAmounts.glass)}',
+          label: 'Log water · ${context.units.water(WaterAmounts.glass)}',
           onTap: () => logWaterWithUndo(context, ref, WaterAmounts.glass),
         ),
       if (on.contains(AppModule.routines))

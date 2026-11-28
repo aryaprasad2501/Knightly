@@ -5,6 +5,7 @@ import '../../home_care/domain/care.dart';
 import '../../tasks/domain/task.dart';
 import 'module_reminders.dart';
 import '../../routines/domain/routine.dart';
+import '../../../core/units/units.dart';
 
 /// One notification to deliver at [at].
 class PlannedReminder {
@@ -77,6 +78,7 @@ List<PlannedReminder> planReminders({
   Map<CalendarDate, int> habitsDueOn = const {},
   int days = reminderWindowDays,
   int limit = maxScheduledReminders,
+  Units units = Units.metric,
 }) {
   final today = CalendarDate.of(now);
   final last = today.addDays(days);
@@ -181,8 +183,8 @@ List<PlannedReminder> planReminders({
             at: at,
             title: 'Time for water',
             body: d == today && waterTodayMl != null
-                ? '${_ml(waterTodayMl)} of ${_ml(waterGoalMl)} so far'
-                : 'Goal ${_ml(waterGoalMl)} today',
+                ? '${units.water(waterTodayMl)} of ${units.water(waterGoalMl)} so far'
+                : 'Goal ${units.water(waterGoalMl)} today',
             payload: 'water',
           ),
         );
@@ -237,8 +239,6 @@ String _eventBody(EventOccurrence o, int minutes, String Function(ClockTime) for
   if (t == null) return o.event.kind == EventKind.fixed ? 'All day today' : 'Today, any time';
   return minutes == 0 ? 'Now · ${formatTime(t)}' : 'At ${formatTime(t)}';
 }
-
-String _ml(int ml) => ml >= 1000 ? '${(ml / 1000).toStringAsFixed(ml % 1000 == 0 ? 0 : 1)} L' : '$ml ml';
 
 String _careNames(List<CareJobState> due) {
   final names = [for (final s in due.take(3)) s.job.name];

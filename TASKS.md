@@ -153,3 +153,4 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Onboarding: 5-step welcome tour, skippable, replay in Settings (2026-11-29)
 - [x] Help Center: Settings › Help with guides, FAQ, search, tour, Report a bug (2026-11-29)
 - [x] Demo mode: sample data in a separate temporary database, DEMO band, Leave wipes (2026-11-29)
+- [x] Units: kg/lb, ml/fl oz, cm/ft-in in Settings › Units, display and entry (2026-11-29)

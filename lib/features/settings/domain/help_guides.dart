@@ -369,6 +369,12 @@ const helpFaq = <HelpQuestion>[
     answer:
         'Sign in with the same Google account, or restore a backup file from Settings › Backup & restore.',
   ),
+  (
+    question: 'Can I use pounds, ounces or feet?',
+    answer:
+        'Yes: Settings › Units sets water (ml or fl oz), weight (kg or lb) and height (cm or ft / in) '
+        'separately. Only what is shown changes; what you logged stays the same.',
+  ),
   (question: 'Can I hide parts I do not use?', answer: 'Yes: Settings › Modules. Their data is kept.'),
   (question: 'Screens feel slow.', answer: 'Turn on Low mode in Settings, and turn off Live backdrop.'),
   (

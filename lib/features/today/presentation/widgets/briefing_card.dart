@@ -29,7 +29,7 @@ import '../../../sleep/domain/sleep.dart';
 import '../../../tasks/application/tasks_providers.dart';
 import '../../../tasks/presentation/time_format.dart';
 import '../../../water/application/water_providers.dart';
-import '../../../water/domain/water.dart';
+import '../../../../core/units/units_scope.dart';
 
 /// Home's briefing, right under the greeting. Not a card like the ones below
 /// it: a floating console with a live status line, a dial of today's
@@ -167,9 +167,9 @@ class _BriefingCardState extends ConsumerState<BriefingCard> with TickerProvider
       if (on.contains(AppModule.water))
         _Gauge(
           glyph: KGlyphs.drop,
-          label: water == null ? 'Water' : 'Water of ${formatMl(water.goalMl)}',
+          label: water == null ? 'Water' : 'Water of ${context.units.water(water.goalMl)}',
           caption: 'Water',
-          value: water == null ? '—' : formatMl(water.totalMl),
+          value: water == null ? '—' : context.units.water(water.totalMl),
           progress: water?.progress,
           onTap: () => context.push(AppRoutes.waterDetails),
         ),

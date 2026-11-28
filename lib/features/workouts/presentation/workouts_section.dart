@@ -17,6 +17,7 @@ import '../domain/workout.dart';
 import '../domain/workout_template.dart';
 import 'body_stats_card.dart';
 import 'workout_templates.dart';
+import '../../../core/units/units_scope.dart';
 
 /// Starts a workout (or resumes the one in progress) and opens it. Public
 /// entry point (Track, Home quick action).
@@ -78,7 +79,7 @@ class WorkoutsSection extends ConsumerWidget {
                   container: true,
                   label:
                       'This week: ${week.workouts} workouts, ${setCount(week.sets)}'
-                      '${week.volume == 0 ? '' : ', ${formatKg(week.volume)} lifted'}',
+                      '${week.volume == 0 ? '' : ', ${context.units.weightOf(week.volume)} lifted'}',
                   excludeSemantics: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +107,7 @@ class WorkoutsSection extends ConsumerWidget {
                                 Text(setCount(week.sets), style: text.bodyMedium),
                                 if (week.volume > 0)
                                   Text(
-                                    formatKg(week.volume),
+                                    context.units.weightOf(week.volume),
                                     style: text.bodySmall?.copyWith(color: p.textMuted),
                                   ),
                               ],
@@ -300,7 +301,7 @@ class _RecentRow extends StatelessWidget {
                 children: [
                   Text(date, style: text.bodySmall),
                   Text(
-                    '${setCount(workout.doneSets)}${workout.volume == 0 ? '' : ' · ${formatKg(workout.volume)}'}',
+                    '${setCount(workout.doneSets)}${workout.volume == 0 ? '' : ' · ${context.units.weightOf(workout.volume)}'}',
                     style: text.bodySmall?.copyWith(color: p.textMuted),
                   ),
                 ],

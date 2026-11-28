@@ -9,6 +9,7 @@ import '../../sleep/domain/sleep.dart';
 import '../../tasks/domain/task.dart';
 import '../../water/domain/water.dart';
 import '../../workouts/domain/workout.dart';
+import '../../../core/units/units.dart';
 
 /// What Insights measures. Each is present only while its module is on.
 enum InsightArea {
@@ -269,7 +270,7 @@ class InsightsSnapshot {
     return (morning: m / t, afternoon: a / t, evening: e / t, night: n / t);
   }
 
-  factory InsightsSnapshot.of(InsightsInput input, InsightPeriod period) {
+  factory InsightsSnapshot.of(InsightsInput input, InsightPeriod period, {Units units = Units.metric}) {
     final today = input.today;
     final on = input.areas;
     final first = today.addDays(-(insightsWindowDays - 1));
@@ -605,7 +606,7 @@ class InsightsSnapshot {
           'Water a day',
           avg([for (var d = from; !d.isAfter(today); d = d.addDays(1)) ?waterByDay[d]]),
           avg([for (var d = prevFrom; !d.isAfter(prevTo); d = d.addDays(1)) ?waterByDay[d]]),
-          (v) => v >= 1000 ? '${(v / 1000).toStringAsFixed(1)} L' : '${v.round()} ml',
+          units.water,
         ),
       if (on.contains(InsightArea.workouts))
         Trend(
@@ -666,7 +667,7 @@ class InsightsSnapshot {
         records.add(
           InsightRecord(
             'Biggest workout',
-            '${best.volume.round()} kg',
+            units.weightOf(best.volume.round()),
             '${best.name} · ${day(CalendarDate.of(best.finishedAt!))}',
           ),
         );

@@ -15,6 +15,7 @@ import '../../../core/time/clock.dart';
 import '../../tasks/presentation/time_format.dart';
 import '../application/water_providers.dart';
 import '../domain/water.dart';
+import '../../../core/units/units_scope.dart';
 
 /// One day's drinks: see each, remove one (with Undo) or add a forgotten
 /// drink to that day. Opened from the water details page.
@@ -46,13 +47,14 @@ class _WaterDay extends ConsumerWidget {
 
     Future<void> remove(WaterLog l) async {
       final messenger = ScaffoldMessenger.of(context);
+      final units = context.units;
       final removed = await actions.remove(l.id);
       if (removed == null) return;
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: Text('${formatMl(l.amountMl)} removed'),
+            content: Text('${units.water(l.amountMl)} removed'),
             action: SnackBarAction(label: 'Undo', onPressed: () => actions.putBack(removed)),
           ),
         );
@@ -62,7 +64,7 @@ class _WaterDay extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('Total ${formatMl(total)}', style: context.numerals.medium),
+        Text('Total ${context.units.water(total)}', style: context.numerals.medium),
         const SizedBox(height: KSpacing.md),
         if (logs.isEmpty)
           Text('No drinks logged this day.', style: text.bodyMedium?.copyWith(color: p.textMuted))
@@ -81,14 +83,14 @@ class _WaterDay extends ConsumerWidget {
                           padding: const EdgeInsets.only(left: KSpacing.lg),
                           child: Row(
                             children: [
-                              Expanded(child: Text(formatMl(l.amountMl), style: text.bodyLarge)),
+                              Expanded(child: Text(context.units.water(l.amountMl), style: text.bodyLarge)),
                               Text(
                                 formatClockTime(context, ClockTime(l.loggedAt.hour, l.loggedAt.minute)),
                                 style: text.bodySmall,
                               ),
                               KIconButton(
                                 glyph: KGlyphs.trash,
-                                tooltip: 'Remove ${formatMl(l.amountMl)}',
+                                tooltip: 'Remove ${context.units.water(l.amountMl)}',
                                 onPressed: () => remove(l),
                               ),
                             ],
@@ -110,7 +112,7 @@ class _WaterDay extends ConsumerWidget {
           children: [
             for (final ml in [150, 250, 330, 500, 750])
               KChip(
-                label: '+ ${formatMl(ml)}',
+                label: '+ ${context.units.water(ml)}',
                 glyph: KGlyphs.drop,
                 onSelected: (_) => actions.addOn(date, ml),
               ),

@@ -13,6 +13,7 @@ import '../../../core/design/theme/theme_context.dart';
 import '../../../core/design/tokens/k_spacing.dart';
 import '../application/workouts_providers.dart';
 import '../domain/workout.dart';
+import '../../../core/units/units_scope.dart';
 
 /// Every finished workout, newest first, grouped by month, with all-time
 /// totals. Tap one to see or edit it. Pushed route.
@@ -52,7 +53,7 @@ class WorkoutHistoryScreen extends ConsumerWidget {
             children: [
               _Total(value: '${all.length}', label: all.length == 1 ? 'Workout' : 'Workouts'),
               _Total(value: '$sets', label: 'Sets'),
-              _Total(value: volume == 0 ? '—' : formatKg(volume), label: 'Lifted'),
+              _Total(value: volume == 0 ? '—' : context.units.weightOf(volume), label: 'Lifted'),
             ],
           ),
         ),
@@ -106,7 +107,7 @@ class WorkoutHistoryScreen extends ConsumerWidget {
                                 ),
                                 if (w.volume > 0)
                                   Text(
-                                    formatKg(w.volume),
+                                    context.units.weightOf(w.volume),
                                     style: text.bodySmall?.copyWith(color: p.textMuted),
                                   ),
                               ],

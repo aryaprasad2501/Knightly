@@ -21,6 +21,7 @@ import '../../../core/time/clock.dart';
 import '../application/workouts_providers.dart';
 import '../domain/workout.dart';
 import '../domain/workout_insights.dart';
+import '../../../core/units/units_scope.dart';
 
 /// Workouts in depth: volume per day, how often you train, time spent, the
 /// weekly streak, the exercises you do most with their bests, and every
@@ -61,7 +62,7 @@ class _WorkoutDetailsScreenState extends ConsumerState<WorkoutDetailsScreen> {
               label: w.count == 0
                   ? 'Last $rangeName: no workouts'
                   : 'Last $rangeName: ${w.count} workouts, ${w.perWeek.toStringAsFixed(1)} a week, '
-                        '${formatKg(w.volume)} lifted',
+                        '${context.units.weightOf(w.volume)} lifted',
               excludeSemantics: true,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +75,7 @@ class _WorkoutDetailsScreenState extends ConsumerState<WorkoutDetailsScreen> {
                   Text(
                     w.count == 0
                         ? 'Finish a workout to start your history.'
-                        : '${w.perWeek.toStringAsFixed(1)} a week · ${formatKg(w.volume)} lifted',
+                        : '${w.perWeek.toStringAsFixed(1)} a week · ${context.units.weightOf(w.volume)} lifted',
                     style: text.bodyMedium,
                   ),
                 ],
@@ -125,7 +126,7 @@ class _WorkoutDetailsScreenState extends ConsumerState<WorkoutDetailsScreen> {
             KStatTile(
               label: 'Biggest day',
               glyph: KGlyphs.spark,
-              value: biggest == null ? '—' : formatKg(biggest.volume),
+              value: biggest == null ? '—' : context.units.weightOf(biggest.volume),
               caption: biggest == null
                   ? 'No weights logged yet'
                   : detailDayLabel(context, biggest.date, today),
@@ -176,7 +177,7 @@ class _WorkoutDetailsScreenState extends ConsumerState<WorkoutDetailsScreen> {
                               children: [
                                 Text(e.name, style: text.bodyMedium),
                                 Text(
-                                  '${setCount(e.sets)}${e.volume > 0 ? ' · ${formatKg(e.volume)}' : ''}',
+                                  '${setCount(e.sets)}${e.volume > 0 ? ' · ${context.units.weightOf(e.volume)}' : ''}',
                                   style: text.bodySmall,
                                 ),
                               ],
@@ -185,11 +186,14 @@ class _WorkoutDetailsScreenState extends ConsumerState<WorkoutDetailsScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(e.bestKg == null ? '—' : formatKg(e.bestKg!), style: text.labelLarge),
+                              Text(
+                                e.bestKg == null ? '—' : context.units.weightOf(e.bestKg!),
+                                style: text.labelLarge,
+                              ),
                               Text(
                                 e.bestOneRepMax == null
                                     ? 'best set'
-                                    : 'est. 1RM ${formatKg(e.bestOneRepMax!)}',
+                                    : 'est. 1RM ${context.units.weightOf(e.bestOneRepMax!)}',
                                 style: text.bodySmall?.copyWith(color: p.textMuted),
                               ),
                             ],
@@ -238,7 +242,7 @@ class _WorkoutDetailsScreenState extends ConsumerState<WorkoutDetailsScreen> {
                               ),
                             ),
                             Text(
-                              '${setCount(s.doneSets)}${s.volume > 0 ? ' · ${formatKg(s.volume)}' : ''}',
+                              '${setCount(s.doneSets)}${s.volume > 0 ? ' · ${context.units.weightOf(s.volume)}' : ''}',
                               style: text.bodySmall?.copyWith(color: p.textSecondary),
                             ),
                           ],

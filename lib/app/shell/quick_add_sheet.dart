@@ -19,6 +19,7 @@ import '../../features/tasks/presentation/task_editor_sheet.dart';
 import '../../features/water/domain/water.dart';
 import '../../features/water/presentation/water_section.dart';
 import '../../features/workouts/presentation/workouts_section.dart';
+import '../../core/units/units_scope.dart';
 
 /// The Home "+": a small panel of everything you can add, for the modules
 /// that are on. Choosing one closes the panel and opens that editor.
@@ -35,7 +36,7 @@ Future<void> showQuickAddSheet(BuildContext context, WidgetRef ref) {
     if (on.contains(AppModule.water))
       (
         KGlyphs.drop,
-        'Water · ${formatMl(WaterAmounts.glass)}',
+        'Water · ${context.units.water(WaterAmounts.glass)}',
         (c) => logWaterWithUndo(c, ref, WaterAmounts.glass),
       ),
     if (on.contains(AppModule.nutrition)) (KGlyphs.leaf, 'Food', (c) async => openLogFood(c, ref)),

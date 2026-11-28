@@ -23,6 +23,8 @@ import '../application/workouts_providers.dart';
 import 'workout_templates.dart';
 import '../domain/workout.dart';
 import 'exercise_sheet.dart';
+import '../../../core/units/units.dart';
+import '../../../core/units/units_scope.dart';
 
 /// A workout: live while in progress (timer, tick sets, finish), editable
 /// afterwards. Pushed route; reached through [AppRoutes.workoutFor].
@@ -87,7 +89,10 @@ class WorkoutScreen extends ConsumerWidget {
               ),
               _Stat(value: '${workout.doneSets}', label: 'Sets'),
               const SizedBox(width: KSpacing.lg),
-              _Stat(value: workout.volume == 0 ? '—' : formatKg(workout.volume), label: 'Volume'),
+              _Stat(
+                value: workout.volume == 0 ? '—' : context.units.weightOf(workout.volume),
+                label: 'Volume',
+              ),
             ],
           ),
         ),
@@ -182,6 +187,7 @@ class WorkoutScreen extends ConsumerWidget {
       );
       if (!ok) return;
     }
+    final units = context.mounted ? context.units : null;
     await ref.read(workoutActionsProvider).finish(workout.id);
     router.pop();
     messenger
@@ -190,7 +196,7 @@ class WorkoutScreen extends ConsumerWidget {
         SnackBar(
           content: Text(
             'Workout saved · ${setCount(workout.doneSets)}'
-            '${workout.volume == 0 ? '' : ' · ${formatKg(workout.volume)}'}',
+            '${workout.volume == 0 ? '' : ' · ${(units ?? Units.metric).weightOf(workout.volume)}'}',
           ),
         ),
       );
@@ -370,7 +376,12 @@ class _ExerciseCard extends ConsumerWidget {
             children: [
               head('SET', flex: 1),
               head('PREVIOUS', flex: 3),
-              if (timed) head('SEC') else ...[if (weighted) head('KG'), head('REPS')],
+              if (timed)
+                head('SEC')
+              else ...[
+                if (weighted) head(context.units.weight.label.toUpperCase()),
+                head('REPS'),
+              ],
               const SizedBox(width: 48),
             ],
           ),
@@ -378,7 +389,7 @@ class _ExerciseCard extends ConsumerWidget {
             _SetRow(
               index: i,
               set: s,
-              previous: i < previous.length ? describeSet(previous[i]) : '—',
+              previous: i < previous.length ? describeSet(previous[i], context.units) : '—',
               timed: timed,
               weighted: weighted,
             ),
@@ -473,10 +484,14 @@ class _SetRow extends ConsumerWidget {
             if (weighted)
               cell(
                 KNumberField(
-                  value: set.weightKg,
+                  value: set.weightKg == null
+                      ? null
+                      : double.parse(context.units.toWeight(set.weightKg!).toStringAsFixed(1)),
                   decimal: true,
-                  semanticLabel: 'Set $n weight in kilograms',
-                  onChanged: (v) => v == null ? save(clearWeight: true) : save(weightKg: v.toDouble()),
+                  semanticLabel:
+                      'Set $n weight in ${context.units.weight == WeightUnit.kg ? 'kilograms' : 'pounds'}',
+                  onChanged: (v) =>
+                      v == null ? save(clearWeight: true) : save(weightKg: context.units.fromWeight(v)),
                 ),
               ),
             cell(

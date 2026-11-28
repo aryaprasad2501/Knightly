@@ -20,9 +20,9 @@ import '../../../core/design/tokens/k_spacing.dart';
 import '../../../core/time/calendar_date.dart';
 import '../../../core/time/clock.dart';
 import '../application/water_providers.dart';
-import '../domain/water.dart';
 import '../domain/water_insights.dart';
 import 'water_day_sheet.dart';
+import '../../../core/units/units_scope.dart';
 
 /// Water in depth: the chosen range's intake against the goal, streaks,
 /// when you drink and every day's total. Pushed route.
@@ -81,7 +81,7 @@ class _WaterDetailsScreenState extends ConsumerState<WaterDetailsScreen> {
             container: true,
             label: avg == null
                 ? 'Last $rangeName: nothing logged'
-                : 'Last $rangeName: ${formatMl(avg)} a day on average, goal met on ${w.goalDays} of $_range days',
+                : 'Last $rangeName: ${context.units.water(avg)} a day on average, goal met on ${w.goalDays} of $_range days',
             excludeSemantics: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,12 +93,12 @@ class _WaterDetailsScreenState extends ConsumerState<WaterDetailsScreen> {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(avg == null ? '—' : formatMl(avg), style: context.numerals.hero),
+                  child: Text(avg == null ? '—' : context.units.water(avg), style: context.numerals.hero),
                 ),
                 Text(
                   avg == null
                       ? 'Log a drink to start your history.'
-                      : 'Goal ${formatMl(w.goalMl)} · met on ${w.goalDays} of $_range days',
+                      : 'Goal ${context.units.water(w.goalMl)} · met on ${w.goalDays} of $_range days',
                   style: text.bodyMedium,
                 ),
               ],
@@ -115,7 +115,8 @@ class _WaterDetailsScreenState extends ConsumerState<WaterDetailsScreen> {
           values: [for (final d in w.days) d.totalMl == 0 ? null : d.totalMl.toDouble()],
           labels: dayChartLabels([for (final d in w.days) d.date.startOfDay]),
           target: w.goalMl.toDouble(),
-          semanticLabel: 'Daily water for the last $rangeName against the ${formatMl(w.goalMl)} goal',
+          semanticLabel:
+              'Daily water for the last $rangeName against the ${context.units.water(w.goalMl)} goal',
         ),
       ),
       const SizedBox(height: KSpacing.xl),
@@ -138,19 +139,19 @@ class _WaterDetailsScreenState extends ConsumerState<WaterDetailsScreen> {
           KStatTile(
             label: 'Best day',
             glyph: KGlyphs.spark,
-            value: best == null ? '—' : formatMl(best.totalMl),
+            value: best == null ? '—' : context.units.water(best.totalMl),
             caption: best == null ? 'Nothing logged yet' : detailDayLabel(context, best.date, today),
           ),
           KStatTile(
             label: 'Total',
             glyph: KGlyphs.drop,
-            value: formatMl(w.totalMl),
+            value: context.units.water(w.totalMl),
             caption: '$logged ${logged == 1 ? 'day' : 'days'} logged',
           ),
           KStatTile(
             label: 'Typical drink',
             glyph: KGlyphs.drop,
-            value: w.averageDrinkMl == null ? '—' : formatMl(w.averageDrinkMl!),
+            value: w.averageDrinkMl == null ? '—' : context.units.water(w.averageDrinkMl!),
             caption: '${w.logs.length} ${w.logs.length == 1 ? 'drink' : 'drinks'}',
           ),
           KStatTile(
@@ -158,7 +159,7 @@ class _WaterDetailsScreenState extends ConsumerState<WaterDetailsScreen> {
             glyph: KGlyphs.alert,
             tone: KTone.warning,
             value: '${logged - w.loggedDays.where((d) => d.reachedGoal).length}',
-            caption: 'logged days under ${formatMl(w.goalMl)}',
+            caption: 'logged days under ${context.units.water(w.goalMl)}',
           ),
         ],
       ),
@@ -205,7 +206,7 @@ class _WaterDetailsScreenState extends ConsumerState<WaterDetailsScreen> {
                       child: KProgressBar(
                         value: d.progress,
                         label: detailDayLabel(context, d.date, today),
-                        valueLabel: formatMl(d.totalMl),
+                        valueLabel: context.units.water(d.totalMl),
                         tone: d.reachedGoal ? KTone.success : KTone.accent,
                       ),
                     ),

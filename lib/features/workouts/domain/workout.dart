@@ -2,6 +2,8 @@
 /// best sets, estimated one-rep max). Plain Dart.
 library;
 
+import '../../../core/units/units.dart';
+
 /// One set as logged.
 class WorkoutSet {
   const WorkoutSet({
@@ -170,20 +172,16 @@ class ExerciseHistory {
 /// "1 set", "3 sets".
 String setCount(int n) => n == 1 ? '1 set' : '$n sets';
 
-/// "60 kg", "62.5 kg", "1.2 t" for big volumes.
-String formatKg(double kg) {
-  if (kg >= 10000) return '${(kg / 1000).toStringAsFixed(1)} t';
-  final whole = kg == kg.roundToDouble();
-  return '${whole ? kg.round() : kg.toStringAsFixed(1)} kg';
-}
+/// "60 kg", "62.5 kg", "1.2 t" for big volumes (metric; screens use `context.units.weightOf`).
+String formatKg(double kg) => Units.metric.weightOf(kg);
 
 /// A set as people say it: "60 kg × 8", "× 12", "45 s".
-String describeSet(WorkoutSet s) {
+String describeSet(WorkoutSet s, [Units units = Units.metric]) {
   if (s.durationSeconds != null && s.reps == null) {
     final d = s.durationSeconds!;
     return d >= 60 ? '${d ~/ 60}:${(d % 60).toString().padLeft(2, '0')}' : '$d s';
   }
   final reps = s.reps == null ? '' : '× ${s.reps}';
   if (s.weightKg == null || s.weightKg == 0) return reps.isEmpty ? '—' : reps;
-  return '${formatKg(s.weightKg!)} $reps'.trim();
+  return '${units.weightOf(s.weightKg!)} $reps'.trim();
 }

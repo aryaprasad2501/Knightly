@@ -6,6 +6,9 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Units** (Settings › Units): water in ml / L or US fl oz, weight in kg or lb, height in cm or feet and
+  inches, each on its own. Everything shown converts (Track, Home, Insights, reminders, home-screen
+  widgets) and weights and heights are typed in the chosen unit. What you logged is unchanged.
 - **Demo mode** (Settings › Help › Try with sample data): opens Knightly on made-up missions, habits with a
   month of check-ins, water, sleep, events and wishlist items, with a "DEMO" band at the top. It runs on a
   separate temporary copy: your own data is closed and untouched, nothing syncs, reminds, updates widgets

@@ -17,7 +17,7 @@ import '../features/settings/application/display_controllers.dart';
 import '../features/routines/application/routines_providers.dart';
 import '../features/tasks/application/tasks_providers.dart';
 import '../features/water/application/water_providers.dart';
-import '../features/water/domain/water.dart';
+import '../features/settings/application/units_controller.dart';
 
 /// Whether the home-screen widget may be updated (tests switch it off).
 final homeWidgetEnabledProvider = Provider<bool>((ref) => true);
@@ -65,6 +65,7 @@ class TodayWidgetData {
 const _off = (value: '—', detail: 'Off in Knightly');
 
 final todayWidgetDataProvider = Provider<TodayWidgetData>((ref) {
+  final units = ref.watch(unitsProvider);
   final on = ref.watch(enabledModulesProvider);
   final missions = on.contains(AppModule.missions) ? ref.watch(missionSummaryProvider).value : null;
   final habits = on.contains(AppModule.habits) ? ref.watch(habitSummaryProvider).value : null;
@@ -86,7 +87,8 @@ final todayWidgetDataProvider = Provider<TodayWidgetData>((ref) {
   // The two lower lines are the person's choice (Settings › Home-screen widget).
   final (lineA, lineB) = ref.watch(widgetLinesProvider).value ?? (WidgetLine.water, WidgetLine.nextMission);
   String line(WidgetLine l) => switch (l) {
-    WidgetLine.water => water == null ? '' : 'Water ${formatMl(water.totalMl)} of ${formatMl(water.goalMl)}',
+    WidgetLine.water =>
+      water == null ? '' : 'Water ${units.water(water.totalMl)} of ${units.water(water.goalMl)}',
     WidgetLine.nextMission => upcoming == null ? '' : 'Next: ${upcoming.title}',
     WidgetLine.nextEvent =>
       nextEvent == null
@@ -126,8 +128,8 @@ final todayWidgetDataProvider = Provider<TodayWidgetData>((ref) {
           ? (title: 'WATER', value: _off.value, detail: _off.detail)
           : (
               title: 'WATER',
-              value: formatMl(water.totalMl),
-              detail: 'of ${formatMl(water.goalMl)} · ${(water.progress * 100).round()}%',
+              value: units.water(water.totalMl),
+              detail: 'of ${units.water(water.goalMl)} · ${(water.progress * 100).round()}%',
             ),
       'event': !on.contains(AppModule.calendar)
           ? (title: 'NEXT EVENT', value: _off.value, detail: _off.detail)

@@ -6,6 +6,11 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Automatic sleep detection** (Sleep page → "Detect sleep automatically"): the phone notices when you
+  sleep (Android's sleep detection in Google Play services; motion and light, on the phone) and each
+  night appears in Sleep by itself, ready to edit or delete. It asks for the "Physical activity"
+  permission once, survives restarts, and never changes a night you entered yourself. Off until you
+  turn it on, per phone.
 - **Habit heatmap**: a habit's **Year view** (from its editor) shows every day of the last year as a
   square (done, part, missed, rest), the share done, current and best streak, the best month and its
   notes. Insights adds a **Habit year** panel for all habits together.

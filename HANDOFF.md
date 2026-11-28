@@ -4,6 +4,13 @@ _Last updated: 2026-11-27 · Insights complete_
 
 ## Where things stand
 
+**Latest (2026-11-29):** automatic sleep detection. Android `SleepTracker.kt` / `SleepReceiver` (Sleep API,
+ACTIVITY_RECOGNITION, boot re-register), channel `knightly/sleep`; Dart `sleep/domain/sleep_detection.dart`,
+`data/sleep_detection_channel.dart` (`SleepDetector`, tests use `FakeSleepDetector` via `pumpKnightlyApp(sleep:)`),
+`application/sleep_detection_controller.dart`, `presentation/sleep_detection_widgets.dart` (`SleepImportHost`
+wraps the app; `SleepDetectionCard` on the Sleep page). Not yet tried on a real phone (detection needs a real
+night). 693 tests, analyze clean, debug build OK.
+
 **Latest (2026-11-28):** Home `BriefingCard` (`today/presentation/widgets/briefing_card.dart`) leads Home and
 replaces `OverviewCard` + `DailyProgressCard` (removed). Gauges keep full screen-reader labels ("Missions done",
 "Water of 2 L: …"); the turning ring runs only with the live backdrop on and full effects. 417 tests.

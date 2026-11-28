@@ -58,6 +58,27 @@ class SleepRepository {
         );
   }
 
+  /// Adds a night detected by the phone, unless that morning already has a
+  /// night (one you entered is never overwritten). Returns whether it was
+  /// added.
+  Future<bool> addDetected(CalendarDate date, DateTime bedAt, DateTime wakeAt) => _db.transaction(() async {
+    final existing = await (_db.select(
+      _db.sleepLogs,
+    )..where((l) => l.date.equals(date.toStorage()))).getSingleOrNull();
+    if (existing != null) return false;
+    await _db
+        .into(_db.sleepLogs)
+        .insert(
+          SleepLogsCompanion.insert(
+            date: date.toStorage(),
+            bedtime: bedAt,
+            wakeTime: wakeAt,
+            updatedAt: Value(_clock()),
+          ),
+        );
+    return true;
+  });
+
   /// Removes an entry. Returns it, so Undo can put it back exactly.
   Future<SleepLog?> remove(int id) => _db.transaction(() async {
     final row = await (_db.select(_db.sleepLogs)..where((s) => s.id.equals(id))).getSingleOrNull();

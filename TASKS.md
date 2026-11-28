@@ -116,6 +116,7 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Calendar (local events + scheduled tasks/routines)
 - [x] Water (2026-11-26)
 - [x] Sleep (2026-11-27)
+- [x] Automatic sleep detection via the phone (Google Sleep API, 2026-11-29)
 - [x] Workouts (2026-11-27)
 - [x] Nutrition (2026-11-27)
 - [x] Home care — chores, garden, pets, maintenance with reminders (2026-11-27)

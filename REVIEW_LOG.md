@@ -55,6 +55,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 40 | Wishlist everywhere | 32b18dc | Home + > Wishlist item; search an item; delete and restore from Recycle Bin; Insights weekly review |
 | 41 | Wishlist picture header | d13810a | Track > Wishlist and its page, in both themes |
 | 42 | Habit heatmap | 7920348 | Tap a habit > Year view; Insights > Habit year |
+| 43 | Automatic sleep detection | (this commit) | Track > Sleep > Detect sleep automatically; allow Physical activity; next morning the night appears |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

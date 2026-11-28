@@ -13,6 +13,7 @@ import '../features/notifications/presentation/reminder_host.dart';
 import '../features/settings/application/display_controllers.dart';
 import '../features/settings/application/theme_controller.dart';
 import '../features/account/application/sync_controller.dart';
+import '../features/sleep/presentation/sleep_detection_widgets.dart';
 import 'home_widget_sync.dart';
 import 'router/app_router.dart';
 import 'router/app_routes.dart';
@@ -122,9 +123,11 @@ class _KnightlyAppState extends ConsumerState<KnightlyApp> with SingleTickerProv
           data: media.copyWith(disableAnimations: media.disableAnimations || reduceMotion),
           child: HomeWidgetSync(
             onOpen: _openReminder,
-            child: ReminderHost(
-              onOpen: _openReminder,
-              child: KBootSequence(child: child ?? const SizedBox.shrink()),
+            child: SleepImportHost(
+              child: ReminderHost(
+                onOpen: _openReminder,
+                child: KBootSequence(child: child ?? const SizedBox.shrink()),
+              ),
             ),
           ),
         );

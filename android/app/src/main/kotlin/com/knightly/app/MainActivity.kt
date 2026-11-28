@@ -3,6 +3,8 @@ package com.knightly.app
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Build
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -22,6 +24,28 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Automatic sleep detection (SleepTracker.kt).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SLEEP_CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "isEnabled" -> result.success(SleepTracker.isEnabled(this) && SleepTracker.hasPermission(this))
+                "start" -> {
+                    if (SleepTracker.hasPermission(this)) {
+                        SleepTracker.start(this) { problem -> result.success(problem) }
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        pendingSleep = result
+                        requestPermissions(arrayOf(Manifest.permission.ACTIVITY_RECOGNITION), REQUEST_SLEEP)
+                    } else {
+                        result.success("permission")
+                    }
+                }
+                "stop" -> {
+                    SleepTracker.stop(this)
+                    result.success(null)
+                }
+                "take" -> result.success(SleepTracker.take(this))
+                else -> result.notImplemented()
+            }
+        }
         // "Report a bug": phone details for the report, and handing the
         // prefilled email to the person's own mail app (they press Send).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SUPPORT_CHANNEL).setMethodCallHandler { call, result ->
@@ -129,6 +153,20 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    private var pendingSleep: MethodChannel.Result? = null
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQUEST_SLEEP) return
+        val result = pendingSleep ?: return
+        pendingSleep = null
+        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+            SleepTracker.start(this) { problem -> result.success(problem) }
+        } else {
+            result.success("permission")
+        }
+    }
+
     private fun displayName(uri: Uri): String? =
         contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
             if (cursor.moveToFirst()) cursor.getString(0) else null
@@ -137,6 +175,8 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val CHANNEL = "knightly/documents"
         private const val SUPPORT_CHANNEL = "knightly/support"
+        private const val SLEEP_CHANNEL = "knightly/sleep"
+        private const val REQUEST_SLEEP = 4201
         private const val REQUEST_SAVE = 4101
         private const val REQUEST_OPEN = 4102
         private const val MAX_OPEN_BYTES = 32 * 1024 * 1024

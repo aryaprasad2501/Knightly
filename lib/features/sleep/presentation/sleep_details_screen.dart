@@ -23,6 +23,7 @@ import '../../tasks/presentation/time_format.dart';
 import '../application/sleep_providers.dart';
 import '../domain/sleep.dart';
 import '../domain/sleep_insights.dart';
+import 'sleep_detection_widgets.dart';
 import 'sleep_editor_sheet.dart';
 
 /// Sleep in depth: nights against the goal, typical bed and wake times,
@@ -43,6 +44,8 @@ class _SleepDetailsScreenState extends ConsumerState<SleepDetailsScreen> {
     return KSubpage(
       title: 'Sleep',
       children: [
+        const SleepDetectionCard(),
+        const SizedBox(height: KSpacing.lg),
         ...insights.when(
           loading: () => const [
             Padding(

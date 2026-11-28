@@ -10,7 +10,10 @@ import 'package:knightly/features/account/application/sync_controller.dart';
 
 import '../core/sync/fake_cloud.dart';
 
+import 'package:knightly/features/sleep/data/sleep_detection_channel.dart';
+
 import 'fake_account.dart';
+import 'fake_sleep_detector.dart';
 import 'package:knightly/features/settings/application/display_controllers.dart';
 import 'package:knightly/core/design/motion/k_device_tilt.dart';
 import 'package:knightly/core/design/components/k_navigation_bar.dart';
@@ -71,6 +74,7 @@ Future<AppDatabase> pumpKnightlyApp(
   bool showWelcome = false,
   FakeAccountService? account,
   FakeCloud? cloud,
+  FakeSleepDetector? sleep,
 }) async {
   final database = db ?? testDatabase();
   await tester.pumpWidget(
@@ -92,6 +96,8 @@ Future<AppDatabase> pumpKnightlyApp(
         accountServiceProvider.overrideWithValue(account ?? FakeAccountService()),
         // Sync runs only when a test drives it, against an in-memory cloud.
         autoSyncEnabledProvider.overrideWithValue(false),
+        // No Android sleep detection in tests.
+        sleepDetectorProvider.overrideWithValue(sleep ?? FakeSleepDetector()),
         cloudStoreFactoryProvider.overrideWithValue((_) => cloud ?? FakeCloud()),
         if (now != null) clockProvider.overrideWithValue(() => now),
         ...overrides,

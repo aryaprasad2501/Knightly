@@ -16,14 +16,19 @@ enum TaskView {
 
 /// A titled group of missions in a list.
 class TaskSection {
-  const TaskSection(this.title, this.tasks, {this.emphasis = false});
+  const TaskSection(this.title, this.tasks, {this.emphasis = false, this.reorderable = false});
 
   final String title;
   final List<Task> tasks;
 
   /// Draw attention (used for "Overdue").
   final bool emphasis;
+
+  /// Missions here share one day, so they can be dragged into order.
+  final bool reorderable;
 }
+
+const _unordered = 1 << 30;
 
 /// Orders open missions the way a person scans a day: dated before undated,
 /// earlier dates first, timed before untimed, then higher priority, then oldest.
@@ -37,6 +42,8 @@ int compareOpenTasks(Task a, Task b) {
 
   return [
     byNullLast(a.dueDate, b.dueDate),
+    // Within a day, the person's own order (from dragging) comes first.
+    (a.sortOrder ?? _unordered).compareTo(b.sortOrder ?? _unordered),
     byNullLast(a.dueTime, b.dueTime),
     b.priority.storageValue.compareTo(a.priority.storageValue),
     a.createdAt.compareTo(b.createdAt),
@@ -62,7 +69,7 @@ List<TaskSection> sectionsFor(
       final dueToday = tasks.where((t) => t.isDueOn(today)).toList();
       return [
         if (overdue.isNotEmpty) TaskSection('Overdue', overdue, emphasis: true),
-        if (dueToday.isNotEmpty) TaskSection('Today', dueToday),
+        if (dueToday.isNotEmpty) TaskSection('Today', dueToday, reorderable: true),
       ];
     case TaskView.upcoming:
       final byDate = <CalendarDate, List<Task>>{};
@@ -70,11 +77,12 @@ List<TaskSection> sectionsFor(
         byDate.putIfAbsent(t.dueDate!, () => []).add(t);
       }
       return [
-        for (final MapEntry(:key, :value) in byDate.entries) TaskSection(describeDay(key, today), value),
+        for (final MapEntry(:key, :value) in byDate.entries)
+          TaskSection(describeDay(key, today), value, reorderable: true),
       ];
     case TaskView.anytime:
       final undated = tasks.where((t) => t.dueDate == null).toList();
-      return [if (undated.isNotEmpty) TaskSection('No date', undated)];
+      return [if (undated.isNotEmpty) TaskSection('No date', undated, reorderable: true)];
     case TaskView.done:
       final finished = done.where(inProject).toList()
         ..sort((a, b) => b.completedAt!.compareTo(a.completedAt!));

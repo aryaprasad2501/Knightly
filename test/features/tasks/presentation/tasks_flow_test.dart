@@ -12,6 +12,7 @@ import 'package:knightly/core/time/calendar_date.dart';
 import 'package:knightly/features/tasks/data/task_repository.dart';
 import 'package:knightly/features/tasks/domain/recurrence.dart';
 import 'package:knightly/features/tasks/domain/task.dart';
+import 'package:knightly/features/tasks/domain/task_views.dart';
 import 'package:knightly/features/tasks/presentation/widgets/task_filter_bar.dart';
 
 import '../../../helpers/pump_app.dart';
@@ -434,5 +435,28 @@ void main() {
     await tester.enterText(fieldOf('Search missions'), 'mission 0');
     await settleWithDatabase(tester);
     expect(find.text('Old mission 0').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('long-press and drag a mission to the top of its day', (tester) async {
+    usePhoneViewport(tester);
+    late TaskRepository repoRef;
+    await pumpSeededApp(tester, (repo) async {
+      repoRef = repo;
+      await repo.create(TaskDraft(title: 'First', dueDate: today));
+      await repo.create(TaskDraft(title: 'Second', dueDate: today));
+    });
+    await goToTab(tester, 'Tasks');
+    final second = find.text('Second').hitTestable();
+    final gesture = await tester.startGesture(tester.getCenter(second));
+    await tester.pump(const Duration(milliseconds: 700)); // long press
+    await gesture.moveBy(const Offset(0, -60));
+    await tester.pump();
+    await gesture.moveBy(const Offset(0, -60));
+    await tester.pump();
+    await gesture.up();
+    await settleWithDatabase(tester);
+
+    final open = await tester.runAsync(() => repoRef.watchOpen().first);
+    expect([for (final t in open!..sort(compareOpenTasks)) t.title], ['Second', 'First']);
   });
 }

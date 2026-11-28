@@ -52,7 +52,7 @@ Status: `[x]` done (works end to end, tested) · `[~]` in progress · `[ ]` not 
 ### Tasks follow-ups (not built — deliberately out of Stage 2 scope)
 
 - [x] Subtasks / checklist inside a mission (2026-11-28)
-- [ ] Manual drag-to-reorder within a day
+- [x] Manual drag-to-reorder within a day (2026-11-28)
 - [x] Search across missions (2026-11-28)
 - [x] Reminders for timed missions (2026-11-28, Settings › Notifications)
 - [ ] "Edit this occurrence vs. whole series" for repeating missions (today: edits apply to the open occurrence; future ones copy it)

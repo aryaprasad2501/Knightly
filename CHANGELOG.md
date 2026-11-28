@@ -6,6 +6,8 @@ versions follow `pubspec.yaml`.
 ## [Unreleased]
 
 ### Added
+- **Drag missions into order**: long-press a mission and drag it within Today, an upcoming day or
+  No date (swipes still complete or delete). Moving a mission to another day starts it at the end there.
 - **Evening review** on Home from 7 pm: missions done vs planned and habits left, "Move to tomorrow"
   for missions still open (repeating ones stay), a 1–5 rating and a line about the day. Saved per
   day, synced and backed up; Insights' weekly review averages the ratings.

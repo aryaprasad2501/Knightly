@@ -109,6 +109,7 @@ class BackupService {
               'createdAt': _time(t.createdAt),
               'updatedAt': _time(t.updatedAt),
               'deletedAt': _time(t.deletedAt),
+              'sortOrder': t.sortOrder,
             },
         ],
         'habits': [
@@ -688,6 +689,7 @@ class BackupService {
     createdAt: Value(_requiredTime(r, 'createdAt')),
     updatedAt: Value(_requiredTime(r, 'updatedAt')),
     deletedAt: Value(_optionalTime(r, 'deletedAt')),
+    sortOrder: Value(_optionalInt(r, 'sortOrder')),
   );
 
   HabitsCompanion _habitRow(Map<String, Object?> r) => HabitsCompanion.insert(

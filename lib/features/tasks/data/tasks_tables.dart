@@ -56,6 +56,10 @@ class Tasks extends Table {
 
   /// Set when the mission is in the Recycle Bin.
   DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  /// The person's own order within its day (0 first); null until dragged,
+  /// and reset when the mission moves to another day. Added in schema v20.
+  IntColumn get sortOrder => integer().nullable()();
 }
 
 /// A mission's checklist, in [position] order. Added in schema v13.

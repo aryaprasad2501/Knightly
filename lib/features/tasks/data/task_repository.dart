@@ -133,8 +133,19 @@ class TaskRepository {
     final now = _clock();
     for (final id in ids) {
       await (_db.update(_db.tasks)..where((t) => t.id.equals(id) & t.completedAt.isNull())).write(
-        TasksCompanion(dueDate: Value(date.toStorage()), updatedAt: Value(now)),
+        // A new day starts the mission at the end of that day's own order.
+        TasksCompanion(dueDate: Value(date.toStorage()), sortOrder: const Value(null), updatedAt: Value(now)),
       );
+    }
+  });
+
+  /// Saves the order of [taskIds] within their day (first = top).
+  Future<void> reorder(List<int> taskIds) => _db.transaction(() async {
+    final now = _clock();
+    for (final (i, id) in taskIds.indexed) {
+      await (_db.update(
+        _db.tasks,
+      )..where((t) => t.id.equals(id))).write(TasksCompanion(sortOrder: Value(i), updatedAt: Value(now)));
     }
   });
 
@@ -145,6 +156,9 @@ class TaskRepository {
       );
 
   Future<void> _update(int id, TaskDraft clean) async {
+    // Moving to another day resets the mission's place in that day's order.
+    final before = await _row(id);
+    final dayChanged = before != null && before.dueDate != clean.dueDate?.toStorage();
     await (_db.update(_db.tasks)..where((t) => t.id.equals(id))).write(
       TasksCompanion(
         title: Value(clean.title),
@@ -154,6 +168,7 @@ class TaskRepository {
         dueDate: Value(clean.dueDate?.toStorage()),
         dueMinute: Value(clean.dueTime?.inMinutes),
         recurrence: Value(clean.recurrence?.encode()),
+        sortOrder: dayChanged ? const Value(null) : const Value.absent(),
         updatedAt: Value(_clock()),
       ),
     );
@@ -433,6 +448,7 @@ class TaskRepository {
     completedAt: r.completedAt,
     createdAt: r.createdAt,
     deletedAt: r.deletedAt,
+    sortOrder: r.sortOrder,
   );
 
   // A single corrupt value must not take down the whole list.

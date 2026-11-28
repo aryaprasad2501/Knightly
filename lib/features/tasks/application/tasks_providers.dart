@@ -163,6 +163,7 @@ class TaskActions {
       _repo.update(id, draft, checks: checks);
   Future<void> setCheckDone(int checkId, {required bool done}) => _repo.setCheckDone(checkId, done: done);
   Future<void> moveTo(List<int> ids, CalendarDate date) => _repo.moveTo(ids, date);
+  Future<void> reorder(List<int> taskIds) => _repo.reorder(taskIds);
 
   /// Moves a mission to the Recycle Bin (see `TaskRepository.trash`).
   Future<void> trash(int id, {bool onlyThisOccurrence = false}) =>

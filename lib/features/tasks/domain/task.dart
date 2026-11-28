@@ -76,6 +76,7 @@ class Task {
     this.recurrence,
     this.completedAt,
     this.deletedAt,
+    this.sortOrder,
   });
 
   final int id;
@@ -93,6 +94,9 @@ class Task {
 
   /// When the mission was moved to the Recycle Bin, or null.
   final DateTime? deletedAt;
+
+  /// The person's own order within its day, or null (see [compareOpenTasks]).
+  final int? sortOrder;
 
   bool get isDone => completedAt != null;
   bool get isDeleted => deletedAt != null;

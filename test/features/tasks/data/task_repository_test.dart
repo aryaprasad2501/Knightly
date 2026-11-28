@@ -6,6 +6,7 @@ import 'package:knightly/core/time/calendar_date.dart';
 import 'package:knightly/features/tasks/data/task_repository.dart';
 import 'package:knightly/features/tasks/domain/recurrence.dart';
 import 'package:knightly/features/tasks/domain/task.dart';
+import 'package:knightly/features/tasks/domain/task_views.dart';
 
 void main() {
   late AppDatabase db;
@@ -267,6 +268,25 @@ void main() {
     );
     final task = (await repo.watchOpen().first).single;
     expect((task.dueDate, task.recurrence), (null, null));
+  });
+
+  test('missions keep the dragged order within a day; moving to another day resets it', () async {
+    final a = await repo.create(TaskDraft(title: 'A', dueDate: today));
+    final b = await repo.create(TaskDraft(title: 'B', dueDate: today));
+    final c = await repo.create(TaskDraft(title: 'C', dueDate: today));
+    Future<List<String>> order() async {
+      final open = await repo.watchOpen().first;
+      return [for (final t in open..sort(compareOpenTasks)) t.title];
+    }
+
+    expect(await order(), ['A', 'B', 'C']);
+    await repo.reorder([c, a, b]);
+    expect(await order(), ['C', 'A', 'B']);
+
+    await repo.update(c, TaskDraft(title: 'C', dueDate: today.addDays(1)));
+    expect((await repo.find(c))!.sortOrder, isNull, reason: 'a new day starts unordered');
+    await repo.update(a, TaskDraft(title: 'A2', dueDate: today));
+    expect((await repo.find(a))!.sortOrder, 1, reason: 'same day keeps its place');
   });
 }
 

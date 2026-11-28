@@ -81,19 +81,22 @@ class TasksScreen extends ConsumerWidget {
             else
               for (final section in sections) ...[
                 KSectionHeader('${section.title} · ${section.tasks.length}'),
-                // One card per mission: the board reads as a stack of case files.
-                for (final task in section.tasks) ...[
-                  KSurface(
-                    padding: EdgeInsets.zero,
-                    child: TaskTile(
-                      task: task,
-                      today: today,
-                      projectName: board.projectName(task.projectId),
-                      checks: board.checksOf(task.id),
+                if (section.reorderable && section.tasks.length > 1)
+                  _ReorderableTasks(section: section, board: board, today: today)
+                else
+                  // One card per mission: the board reads as a stack of case files.
+                  for (final task in section.tasks) ...[
+                    KSurface(
+                      padding: EdgeInsets.zero,
+                      child: TaskTile(
+                        task: task,
+                        today: today,
+                        projectName: board.projectName(task.projectId),
+                        checks: board.checksOf(task.id),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: KSpacing.sm),
-                ],
+                    const SizedBox(height: KSpacing.sm),
+                  ],
                 const SizedBox(height: KSpacing.lg),
               ],
             if (view == TaskView.done) _ShowOlder(loaded: board.done.length),
@@ -213,6 +216,51 @@ class _ShowOlder extends ConsumerWidget {
   }
 }
 
+/// One day's missions, dragged into order with a long press (a swipe still
+/// completes or deletes).
+class _ReorderableTasks extends ConsumerWidget {
+  const _ReorderableTasks({required this.section, required this.board, required this.today});
+
+  final TaskSection section;
+  final TaskBoard board;
+  final CalendarDate today;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tasks = section.tasks;
+    return ReorderableListView(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      buildDefaultDragHandles: false,
+      // onReorderItem already adjusts [to] for the removed item.
+      onReorderItem: (from, to) {
+        final ids = [for (final t in tasks) t.id];
+        ids.insert(to, ids.removeAt(from));
+        ref.read(taskActionsProvider).reorder(ids);
+      },
+      children: [
+        for (final (i, task) in tasks.indexed)
+          ReorderableDelayedDragStartListener(
+            key: ValueKey('order-${task.id}'),
+            index: i,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: KSpacing.sm),
+              child: KSurface(
+                padding: EdgeInsets.zero,
+                child: TaskTile(
+                  task: task,
+                  today: today,
+                  projectName: board.projectName(task.projectId),
+                  checks: board.checksOf(task.id),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class _EmptyView extends StatelessWidget {
   const _EmptyView({required this.view, required this.hasAnyTasks, required this.onCompose});
 
@@ -266,7 +314,7 @@ class _SwipeHint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
-      'Swipe right to complete · left to delete',
+      'Swipe right to complete · left to delete · long-press to move',
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.bodySmall,
     );

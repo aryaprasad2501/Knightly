@@ -106,6 +106,8 @@ class _BinRow extends ConsumerWidget {
     BinKind.workout => KGlyphs.dumbbell,
     BinKind.food => KGlyphs.leaf,
     BinKind.careJob => KGlyphs.home,
+    BinKind.wishItem => KGlyphs.spark,
+    BinKind.wishCategory => KGlyphs.folder,
   };
 
   Future<void> _restore(BuildContext context, WidgetRef ref) async {
@@ -136,6 +138,9 @@ class _BinRow extends ConsumerWidget {
           'The food is removed from this device; meals already logged keep their numbers. This cannot be undone.',
         BinKind.careJob =>
           'The job and its whole history are removed from this device. This cannot be undone.',
+        BinKind.wishItem => 'The item is removed from your wishlist for good. This cannot be undone.',
+        BinKind.wishCategory =>
+          'The category is removed; its items stay on the list, without a category. This cannot be undone.',
       },
       confirmLabel: 'Delete',
       destructive: true,

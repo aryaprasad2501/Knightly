@@ -15,6 +15,8 @@ import '../../tasks/application/tasks_providers.dart';
 import '../../tasks/domain/task.dart';
 import '../../workouts/application/workouts_providers.dart';
 import '../../workouts/domain/workout_template.dart';
+import '../../wishlist/application/wishlist_providers.dart';
+import '../../wishlist/domain/wishlist.dart';
 import '../domain/search.dart';
 
 /// Everything search can find, from the modules that are on. Each module's
@@ -114,6 +116,22 @@ final searchablesProvider = Provider<List<Searchable>>((ref) {
           detail: t.summary,
           extra: [for (final e in t.exercises) e.name],
           source: t,
+        ),
+      );
+    }
+  }
+  if (on.contains(AppModule.wishlist)) {
+    final cats = {
+      for (final c in ref.watch(wishCategoriesProvider).value ?? const <WishCategory>[]) c.id: c.name,
+    };
+    for (final w in ref.watch(wishItemsProvider).value ?? const <WishItem>[]) {
+      items.add(
+        Searchable(
+          kind: SearchKind.wish,
+          title: w.name,
+          detail: [w.status.label, if (cats[w.categoryId] case final c?) c].join(' · '),
+          extra: [if (w.notes.isNotEmpty) w.notes],
+          source: w,
         ),
       );
     }

@@ -9,7 +9,8 @@ enum SearchKind {
   routine('Routines'),
   careJob('Home care'),
   food('Foods'),
-  workoutTemplate('Workout templates');
+  workoutTemplate('Workout templates'),
+  wish('Wishlist');
 
   const SearchKind(this.label);
 

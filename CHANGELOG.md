@@ -9,7 +9,8 @@ versions follow `pubspec.yaml`.
 - **Wishlist & Purchase Planner** (new module, on Track): items with price, quantity, category (or none),
   status Want → Planned → Bought (tap the status to move it along), link and notes; a monthly budget
   with what's bought and planned against it; filters To buy / Want / Planned / Bought / All; categories
-  you can add, rename or delete; swipe to delete with Undo. Synced and backed up.
+  you can add, rename or delete; swipe to delete with Undo. Synced and backed up. Also in search, in
+  Home's "+" panel, in the Recycle Bin, and in Insights' weekly review (what you bought this week).
 - **Edit one or all of a repeating mission**: saving changes asks "This one only" (it becomes a one-off;
   the series continues unchanged), "This and future ones", or "All, including past ones" (past ones
   get the new name, notes, priority and project, never new dates).

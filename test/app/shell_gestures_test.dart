@@ -34,6 +34,7 @@ void main() {
       'Sleep',
       'Workout',
       'Home care job',
+      'Wishlist item',
     ]) {
       expect(find.bySemanticsLabel('Add $label'), findsOneWidget, reason: label);
     }

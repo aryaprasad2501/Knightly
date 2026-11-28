@@ -7,7 +7,9 @@ enum BinKind {
   routine('Routine'),
   workout('Workout'),
   food('Food'),
-  careJob('Home care job');
+  careJob('Home care job'),
+  wishItem('Wishlist item'),
+  wishCategory('Wishlist category');
 
   const BinKind(this.label);
 

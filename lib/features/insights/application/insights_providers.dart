@@ -14,6 +14,8 @@ import '../../tasks/domain/task.dart';
 import '../../workouts/domain/workout.dart';
 import '../../today/application/evening_review_providers.dart';
 import '../../today/domain/day_review.dart';
+import '../../wishlist/application/wishlist_providers.dart';
+import '../../wishlist/domain/wishlist.dart';
 import '../domain/insights.dart';
 import '../domain/weekly_review.dart';
 
@@ -125,6 +127,16 @@ final weeklyReviewProvider = Provider<AsyncValue<List<ReviewLine>>>((ref) {
     return [
       ...weeklyReview(week),
       ?ratingsLine(rated, ref.watch(todayProvider)),
+      if (ref.watch(enabledModulesProvider).contains(AppModule.wishlist))
+        ?spendLine(
+          [
+            for (final w in ref.watch(wishItemsProvider).value ?? const <WishItem>[])
+              if (w.status == WishStatus.bought && w.boughtAt != null && w.totalMinor != null)
+                (w.boughtAt!, w.totalMinor!),
+          ],
+          ref.watch(todayProvider),
+          (minor) => formatMoney(minor, ref.watch(wishlistSettingsProvider).value?.symbol ?? '₹'),
+        ),
       if (i != null) ...[?sleepVsHabitsLine(i), ?workoutVsSleepLine(i), ?waterVsHabitsLine(i)],
     ];
   });

@@ -246,3 +246,18 @@ ReviewLine? ratingsLine(Iterable<(CalendarDate, int)> ratings, CalendarDate toda
     avg >= 3.5 ? ReviewTone.good : (avg < 2.5 ? ReviewTone.watch : ReviewTone.neutral),
   );
 }
+
+/// What was bought in the last 7 days, from (bought-at, total) pairs, with
+/// [money] formatting the sum. Null when nothing priced was bought.
+ReviewLine? spendLine(Iterable<(DateTime, int)> bought, CalendarDate today, String Function(int) money) {
+  final week = [
+    for (final (at, total) in bought)
+      if (!CalendarDate.of(at).isAfter(today) && CalendarDate.of(at).isAfter(today.addDays(-7))) total,
+  ];
+  if (week.isEmpty) return null;
+  final sum = week.fold(0, (a, b) => a + b);
+  return ReviewLine(
+    'You bought ${week.length} ${week.length == 1 ? 'thing' : 'things'} from your wishlist this week, '
+    'for ${money(sum)}.',
+  );
+}

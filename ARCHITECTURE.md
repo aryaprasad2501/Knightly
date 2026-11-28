@@ -114,6 +114,7 @@ of re-implementing them:
 | home_care | `HomeCareSection` (`home_care_section.dart`) | Track |
 | home_care | `HomeArrivalRow` (`care_reminders_sheet.dart`) | Settings › Places |
 | tasks, habits, calendar, routines | `showTaskEditor`, `showHabitEditor`, `showEventEditor`, `showRoutineEditor` | Search results |
+| wishlist | `WishlistSection` (`wishlist_section.dart`), `showWishItemEditor` (`wish_item_editor.dart`) | Track; Home "+"; search |
 | routines | `RoutinesSection` (`routines_section.dart`) | Track tab |
 | routines | `showRoutineEditor()` (`routine_editor_sheet.dart`) | App shell dock "New routine" (Track, habits off); Calendar agenda |
 | routines | `openRoutineRun()` (`routines_section.dart`) | Calendar day agenda |

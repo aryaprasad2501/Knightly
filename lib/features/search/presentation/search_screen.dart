@@ -22,6 +22,8 @@ import '../../routines/domain/routine.dart';
 import '../../routines/presentation/routine_editor_sheet.dart';
 import '../../tasks/domain/task.dart';
 import '../../tasks/presentation/task_editor_sheet.dart';
+import '../../wishlist/domain/wishlist.dart';
+import '../../wishlist/presentation/wish_item_editor.dart';
 import '../application/search_providers.dart';
 import '../domain/search.dart';
 
@@ -52,6 +54,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     SearchKind.careJob => KGlyphs.home,
     SearchKind.food => KGlyphs.leaf,
     SearchKind.workoutTemplate => KGlyphs.dumbbell,
+    SearchKind.wish => KGlyphs.spark,
   };
 
   void _open(BuildContext context, SearchHit hit) {
@@ -64,6 +67,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         showEventEditor(context, event: e);
       case final Routine r:
         showRoutineEditor(context, routine: r);
+      case final WishItem w:
+        showWishItemEditor(context, item: w);
       case final CareJob j:
         context.push(AppRoutes.careJobFor(j.id));
       case _ when hit.item.kind == SearchKind.food:

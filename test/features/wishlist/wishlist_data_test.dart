@@ -1,6 +1,12 @@
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:knightly/features/recycle_bin/domain/bin_item.dart';
+import 'package:knightly/features/recycle_bin/application/recycle_bin_providers.dart';
+import 'package:knightly/features/insights/domain/weekly_review.dart';
+import 'package:knightly/core/time/calendar_date.dart';
+import 'package:knightly/core/database/database_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:knightly/core/database/app_database.dart';
 import 'package:knightly/core/sync/sync_engine.dart';
 import 'package:knightly/features/wishlist/data/wishlist_repository.dart';
@@ -126,5 +132,47 @@ void main() {
     final cat = (await rb.watchCategories().first).single;
     final item = (await rb.watchItems().first).single;
     expect((cat.name, item.name, item.categoryId, item.priceMinor), ('Gifts', 'Book for Mum', cat.id, 49900));
+  });
+
+  test('the weekly review says what was bought this week', () {
+    final today = CalendarDate(2026, 11, 28);
+    final line = spendLine(
+      [
+        (DateTime(2026, 11, 27, 12), 125000),
+        (DateTime(2026, 11, 28, 9), 5000),
+        (DateTime(2026, 11, 1), 99900),
+      ],
+      today,
+      (m) => formatMoney(m, '₹'),
+    )!;
+    expect(line.text, 'You bought 2 things from your wishlist this week, for ₹1,300.');
+    expect(spendLine(const [], today, (m) => '$m'), isNull);
+  });
+
+  test('deleted items and categories show in the Recycle Bin and come back from it', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    final container = ProviderContainer(overrides: [appDatabaseProvider.overrideWithValue(db)]);
+    addTearDown(container.dispose);
+    final repo = WishlistRepository(db, clock: () => now);
+    final cat = await repo.createCategory('Tech');
+    final id = await repo.create(WishItemDraft(name: 'Charger', categoryId: cat));
+    await repo.trash(id);
+    await repo.trashCategory(cat);
+    container.listen(binItemsProvider, (_, _) {});
+    List<BinItem> bin() => container.read(binItemsProvider).value ?? const [];
+    for (var i = 0; i < 50 && bin().length < 2; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+    expect(
+      {for (final b in bin()) (b.kind, b.title)},
+      {(BinKind.wishItem, 'Charger'), (BinKind.wishCategory, 'Tech')},
+    );
+    final actions = container.read(recycleBinActionsProvider);
+    for (final b in bin()) {
+      await actions.restore(b);
+    }
+    expect((await repo.watchItems().first).single.name, 'Charger');
+    expect((await repo.watchCategories().first).single.name, 'Tech');
   });
 }

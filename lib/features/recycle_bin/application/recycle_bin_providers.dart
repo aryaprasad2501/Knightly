@@ -9,6 +9,7 @@ import '../../routines/application/routines_providers.dart';
 import '../../workouts/application/workouts_providers.dart';
 import '../../workouts/domain/workout.dart';
 import '../../tasks/application/tasks_providers.dart';
+import '../../wishlist/application/wishlist_providers.dart';
 import '../domain/bin_item.dart';
 
 /// Everything in the Recycle Bin — missions, projects, habits, events,
@@ -24,6 +25,8 @@ final binItemsProvider = Provider<AsyncValue<List<BinItem>>>((ref) {
   final workouts = ref.watch(trashedWorkoutsProvider);
   final foods = ref.watch(trashedFoodsProvider);
   final care = ref.watch(trashedCareJobsProvider);
+  final wishes = ref.watch(trashedWishItemsProvider);
+  final wishCats = ref.watch(trashedWishCategoriesProvider);
   for (final value in <AsyncValue<Object>>[
     tasks,
     projects,
@@ -33,6 +36,8 @@ final binItemsProvider = Provider<AsyncValue<List<BinItem>>>((ref) {
     workouts,
     foods,
     care,
+    wishes,
+    wishCats,
   ]) {
     if (value.hasError) return AsyncError(value.error!, value.stackTrace ?? StackTrace.current);
   }
@@ -43,7 +48,9 @@ final binItemsProvider = Provider<AsyncValue<List<BinItem>>>((ref) {
       !routines.hasValue ||
       !workouts.hasValue ||
       !foods.hasValue ||
-      !care.hasValue) {
+      !care.hasValue ||
+      !wishes.hasValue ||
+      !wishCats.hasValue) {
     return const AsyncLoading();
   }
 
@@ -112,6 +119,22 @@ final binItemsProvider = Provider<AsyncValue<List<BinItem>>>((ref) {
         deletedAt: j.deletedAt!,
         detail: '${j.schedule.describe()} · history kept',
       ),
+    for (final w in wishes.requireValue)
+      BinItem(
+        kind: BinKind.wishItem,
+        id: w.id,
+        title: w.name,
+        deletedAt: w.deletedAt!,
+        detail: w.status.label,
+      ),
+    for (final c in wishCats.requireValue)
+      BinItem(
+        kind: BinKind.wishCategory,
+        id: c.id,
+        title: c.name,
+        deletedAt: c.deletedAt!,
+        detail: 'Its items stay on the list',
+      ),
   ]..sort((a, b) => b.deletedAt.compareTo(a.deletedAt));
   return AsyncData(items);
 });
@@ -126,6 +149,7 @@ class RecycleBinActions {
     this._workouts,
     this._nutrition,
     this._care,
+    this._wishlist,
   );
 
   final TaskActions _tasks;
@@ -135,6 +159,7 @@ class RecycleBinActions {
   final WorkoutActions _workouts;
   final NutritionActions _nutrition;
   final HomeCareActions _care;
+  final WishlistActions _wishlist;
 
   Future<void> restore(BinItem item) => switch (item.kind) {
     BinKind.mission => _tasks.restore(item.id),
@@ -145,6 +170,8 @@ class RecycleBinActions {
     BinKind.workout => _workouts.restore(item.id),
     BinKind.food => _nutrition.restore(item.id),
     BinKind.careJob => _care.restore(item.id),
+    BinKind.wishItem => _wishlist.restore(item.id),
+    BinKind.wishCategory => _wishlist.restoreCategory(item.id),
   };
 
   /// Deletes the item for good. Callers confirm with the user first.
@@ -157,6 +184,8 @@ class RecycleBinActions {
     BinKind.workout => _workouts.deletePermanently(item.id),
     BinKind.food => _nutrition.deletePermanently(item.id),
     BinKind.careJob => _care.deletePermanently(item.id),
+    BinKind.wishItem => _wishlist.deletePermanently(item.id),
+    BinKind.wishCategory => _wishlist.deleteCategoryPermanently(item.id),
   };
 
   /// Permanently deletes everything in the bin. Returns how many records went.
@@ -167,7 +196,8 @@ class RecycleBinActions {
       await _routines.emptyTrash() +
       await _workouts.emptyTrash() +
       await _nutrition.emptyTrash() +
-      await _care.emptyTrash();
+      await _care.emptyTrash() +
+      await _wishlist.emptyTrash();
 }
 
 final recycleBinActionsProvider = Provider<RecycleBinActions>(
@@ -179,5 +209,6 @@ final recycleBinActionsProvider = Provider<RecycleBinActions>(
     ref.watch(workoutActionsProvider),
     ref.watch(nutritionActionsProvider),
     ref.watch(homeCareActionsProvider),
+    ref.watch(wishlistActionsProvider),
   ),
 );

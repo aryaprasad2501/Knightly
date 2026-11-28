@@ -8,6 +8,7 @@ import '../../core/design/theme/theme_context.dart';
 import '../../core/design/tokens/k_spacing.dart';
 import '../../core/modules/app_module.dart';
 import '../../core/time/clock.dart';
+import '../../features/wishlist/presentation/wish_item_editor.dart';
 import '../../features/calendar/presentation/event_editor_sheet.dart';
 import '../../features/habits/presentation/habit_editor_sheet.dart';
 import '../../features/home_care/presentation/care_job_editor.dart';
@@ -41,6 +42,7 @@ Future<void> showQuickAddSheet(BuildContext context, WidgetRef ref) {
     if (on.contains(AppModule.sleep)) (KGlyphs.moon, 'Sleep', (c) => showSleepEditor(c, date: today)),
     if (on.contains(AppModule.workouts)) (KGlyphs.dumbbell, 'Workout', (c) => startOrResumeWorkout(c, ref)),
     if (on.contains(AppModule.homeCare)) (KGlyphs.home, 'Home care job', (c) async => showCareJobEditor(c)),
+    if (on.contains(AppModule.wishlist)) (KGlyphs.spark, 'Wishlist item', (c) => showWishItemEditor(c)),
   ];
   return showKBottomSheet<void>(
     context: context,

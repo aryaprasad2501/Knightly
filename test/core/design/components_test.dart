@@ -403,4 +403,21 @@ void main() {
     expect(tester.getSize(find.byType(KHeatmap)).width, lessThanOrEqualTo(360));
     expect(find.text('D'), findsWidgets, reason: 'month initials (December)');
   });
+
+  testWidgets('KHeatmap leaves out a partial first month that would collide', (tester) async {
+    await pumpThemed(
+      tester,
+      SizedBox(
+        width: 360,
+        child: KHeatmap(
+          cells: [for (var i = 0; i < 53 * 7; i++) null],
+          // Monday 24 November: December begins in the next week.
+          firstDay: DateTime(2025, 11, 24),
+          semanticLabel: 'A year',
+        ),
+      ),
+    );
+    expect(find.text('N'), findsOneWidget, reason: 'only the November at the end');
+    expect(find.text('D'), findsOneWidget);
+  });
 }

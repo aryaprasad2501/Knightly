@@ -66,7 +66,7 @@ class InsightsTicker extends StatelessWidget {
             const SizedBox(width: KSpacing.sm),
             Expanded(
               child: ClipRect(
-                child: effects.ambient
+                child: effects.ambient && !context.style.isClassic
                     ? LayoutBuilder(
                         builder: (context, constraints) {
                           final painter = TextPainter(

@@ -5,6 +5,16 @@ versions follow `pubspec.yaml`.
 
 ## [Unreleased]
 
+### Changed
+- Classic, after a look on the emulator: plain page titles (Track, Tasks, Calendar, Settings), its own
+  mottos, a still watch-dial ring on Home's briefing, a still Insights ticker, no stray ornament line
+  behind cards, plainer panel headers, and Settings says the dock is always the plain capsule.
+- Demo samples now reach the water goal on most days.
+
+### Fixed
+- Habit heatmaps no longer print two month initials on top of each other ("ND") when the year starts
+  late in a month.
+
 ### Added
 - **Classic theme** (Settings › theme, or the welcome tour): a third, quiet theme for those who prefer
   less spectacle. Deep ink, ivory type and antique-gold rules; even rounded corners; Cormorant headings;

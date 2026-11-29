@@ -31,8 +31,8 @@ class UpcomingMissionHeader extends ConsumerWidget {
     final later = next?.dueDate != null && next!.dueDate!.isAfter(ref.watch(todayProvider));
     return KSectionHeader(
       later
-          ? context.byStyle('Up next', 'Next on the prowl')
-          : context.byStyle('Primary objective', "Tonight's mark"),
+          ? context.byFamily(tactical: 'Up next', feline: 'Next on the prowl', classic: 'Up next')
+          : context.byFamily(tactical: 'Primary objective', feline: "Tonight's mark", classic: 'First thing'),
     );
   }
 }

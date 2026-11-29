@@ -7,7 +7,7 @@ import '../theme/knightly_palette.dart';
 
 /// The Classic theme's page background: deep ink fading down into the page,
 /// a lamp-warm glow that breathes very slowly, a scatter of faint stars that
-/// twinkle, and a fine gold rule with a small diamond near the foot. Nothing
+/// twinkle. Nothing
 /// sweeps or flies; one gradient, one glow and a few dozen dots per frame.
 class ClassicScenePainter extends CustomPainter {
   ClassicScenePainter({required this.palette, required this.time, this.scroll})
@@ -71,29 +71,14 @@ class ClassicScenePainter extends CustomPainter {
       star.color = p.signal.withValues(alpha: 0.10 + 0.32 * twinkle);
       canvas.drawCircle(Offset(x * size.width, y * size.height - lift * 0.6), 0.6 + 0.5 * speed, star);
     }
-
-    // A fine rule with a diamond, like a printed page ornament.
-    final y = size.height * 0.86 - lift;
-    final cx = size.width / 2;
-    final rule = Paint()
-      ..color = p.accent.withValues(alpha: 0.28)
-      ..strokeWidth = 1;
-    canvas
-      ..drawLine(Offset(size.width * 0.18, y), Offset(cx - 9, y), rule)
-      ..drawLine(Offset(cx + 9, y), Offset(size.width * 0.82, y), rule)
-      ..drawPath(
-        Path()
-          ..addPolygon([Offset(cx, y - 4), Offset(cx + 4, y), Offset(cx, y + 4), Offset(cx - 4, y)], true),
-        Paint()..color = p.accent.withValues(alpha: 0.45),
-      );
   }
 
   @override
   bool shouldRepaint(ClassicScenePainter old) => old.palette != palette || old.time != time;
 }
 
-/// A still, engraved panel header for Classic: ink gradient, a hairline
-/// inset frame and a centred diamond rule. Painted once; no images.
+/// A still, engraved panel header for Classic: an ink gradient and a
+/// hairline inset frame. Painted once; no images.
 class ClassicHeaderPainter extends CustomPainter {
   ClassicHeaderPainter(this.palette);
 
@@ -112,7 +97,7 @@ class ClassicHeaderPainter extends CustomPainter {
           colors: [Color.alphaBlend(p.ambient, p.surfaceRaised), p.surface],
         ).createShader(all),
     );
-    final frame = all.deflate(10);
+    final frame = all.deflate(6);
     canvas.drawRRect(
       RRect.fromRectAndRadius(frame, const Radius.circular(6)),
       Paint()
@@ -120,23 +105,6 @@ class ClassicHeaderPainter extends CustomPainter {
         ..strokeWidth = 1
         ..color = p.accent.withValues(alpha: 0.22),
     );
-    final y = frame.top + 18;
-    final cx = size.width / 2;
-    final rule = Paint()
-      ..color = p.accent.withValues(alpha: 0.35)
-      ..strokeWidth = 1;
-    canvas
-      ..drawLine(Offset(cx - 46, y), Offset(cx - 7, y), rule)
-      ..drawLine(Offset(cx + 7, y), Offset(cx + 46, y), rule)
-      ..drawPath(
-        Path()..addPolygon([
-          Offset(cx, y - 3.5),
-          Offset(cx + 3.5, y),
-          Offset(cx, y + 3.5),
-          Offset(cx - 3.5, y),
-        ], true),
-        Paint()..color = p.accent.withValues(alpha: 0.6),
-      );
   }
 
   @override

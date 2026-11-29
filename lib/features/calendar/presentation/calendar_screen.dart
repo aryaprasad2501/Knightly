@@ -66,7 +66,7 @@ class CalendarScreen extends ConsumerWidget {
 
     return KPage(
       eyebrow: focused == today ? 'Today · ${dayLabel(today)}' : dayLabel(focused),
-      title: context.byStyle('Operations', 'Night plans'),
+      title: context.byFamily(tactical: 'Operations', feline: 'Night plans', classic: 'Calendar'),
       backdrop: KBackdrop.calendar,
       children: [
         // A solid panel keeps the controls readable over the backdrop picture.

@@ -45,7 +45,7 @@ class SettingsScreen extends ConsumerWidget {
 
     return KPage(
       eyebrow: 'Configuration',
-      title: context.byStyle('Gear room', 'Wardrobe'),
+      title: context.byFamily(tactical: 'Gear room', feline: 'Wardrobe', classic: 'Settings'),
       backdrop: KBackdrop.settings,
       children: [
         // Optional Google account (cloud copy of everything).
@@ -62,7 +62,7 @@ class SettingsScreen extends ConsumerWidget {
           onTap: () => context.push(AppRoutes.account),
         ),
         const SizedBox(height: KSpacing.xl),
-        KSectionHeader(context.byStyle('Suit', 'Look')),
+        KSectionHeader(context.byFamily(tactical: 'Suit', feline: 'Look', classic: 'Appearance')),
         for (final id in KnightlyThemeId.values) ...[
           ThemeOption(id: id, selected: id == active, onSelect: () => _select(context, ref, id)),
           const SizedBox(height: KSpacing.md),
@@ -87,7 +87,9 @@ class SettingsScreen extends ConsumerWidget {
         KCard(
           glyph: KGlyphs.home,
           title: 'Dock style',
-          subtitle: ref.watch(dockModeProvider).value?.label ?? DockMode.reactor.label,
+          subtitle: context.style.isClassic
+              ? 'Classic always uses the plain capsule'
+              : ref.watch(dockModeProvider).value?.label ?? DockMode.reactor.label,
           trailing: chevron,
           onTap: () => showKBottomSheet<void>(
             context: context,

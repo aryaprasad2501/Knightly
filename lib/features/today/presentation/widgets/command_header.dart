@@ -56,7 +56,12 @@ class CommandHeader extends StatelessWidget {
         const SizedBox(height: KSpacing.sm),
         _Greeting(tactical ? phase.greeting.toUpperCase() : phase.greeting, style: text.displayMedium),
         const SizedBox(height: KSpacing.sm),
-        _LiveMotto(lines: [phase.prompt, ...(tactical ? _tacticalLines : _felineLines)]),
+        _LiveMotto(
+          lines: [
+            phase.prompt,
+            ...context.byFamily(tactical: _tacticalLines, feline: _felineLines, classic: _classicLines),
+          ],
+        ),
       ],
     );
   }
@@ -72,6 +77,12 @@ const _felineLines = [
   'Nine lives. One focus.',
   'Move in silence. Let results purr.',
   'Steal back your time, one night at a time.',
+];
+
+const _classicLines = [
+  'Keep good hours.',
+  'Small things, done well, every day.',
+  'An unhurried mind does more.',
 ];
 
 /// Whether header animations may run here.

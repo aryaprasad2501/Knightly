@@ -74,7 +74,7 @@ class TrackScreen extends ConsumerWidget {
 
     return KPage(
       eyebrow: eyebrow,
-      title: context.byStyle('Console', 'Instincts'),
+      title: context.byFamily(tactical: 'Console', feline: 'Instincts', classic: 'Track'),
       backdrop: KBackdrop.track,
       // One Arrange button, at the top.
       actions: [
@@ -183,7 +183,7 @@ class _PerformancePanel extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        KSectionHeader(context.byStyle('Performance', 'Tonight')),
+        KSectionHeader(context.byFamily(tactical: 'Performance', feline: 'Tonight', classic: 'Today')),
         KSurface(
           highlighted: true,
           child: Row(

@@ -58,7 +58,8 @@ Future<void> seedDemo(AppDatabase db, {required DateTime now, String? themeStora
   final water = WaterRepository(db, clock: () => now);
   for (var back = 7; back >= 0; back--) {
     final day = today.addDays(-back);
-    for (var i = 0; i < (back == 0 ? 3 : 5 + back % 3); i++) {
+    // Most past days reach the 2 L goal; a couple fall short.
+    for (var i = 0; i < (back == 0 ? 3 : (back % 3 == 0 ? 6 : 8 + back % 2)); i++) {
       await water.addOn(day, 250);
     }
   }

@@ -293,9 +293,11 @@ class _BriefingCardState extends ConsumerState<BriefingCard> with TickerProvider
                                     animation: _spin,
                                     builder: (context, _) => CustomPaint(
                                       painter: _InstrumentRing(
-                                        turn: _spin.value,
+                                        // Classic's dial stays still.
+                                        turn: context.style.isClassic ? 0 : _spin.value,
                                         reveal: t,
                                         tactical: tactical,
+                                        classic: context.style.isClassic,
                                         p: p,
                                       ),
                                     ),
@@ -701,11 +703,18 @@ class _GaugePainter extends CustomPainter {
 /// The turning ring around the dial: instrument ticks with a sweeping marker
 /// (Dark Knight) or a slow halo of petals (Shadow Cat).
 class _InstrumentRing extends CustomPainter {
-  _InstrumentRing({required this.turn, required this.reveal, required this.tactical, required this.p});
+  _InstrumentRing({
+    required this.turn,
+    required this.reveal,
+    required this.tactical,
+    required this.p,
+    this.classic = false,
+  });
 
   final double turn;
   final double reveal;
   final bool tactical;
+  final bool classic;
   final KnightlyPalette p;
 
   @override
@@ -741,6 +750,26 @@ class _InstrumentRing extends CustomPainter {
           ..strokeWidth = 2
           ..color = p.accentStrong,
       );
+    } else if (classic) {
+      // A watch dial: two fine rings and a small diamond at each quarter.
+      final line = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = p.accent.withValues(alpha: 0.45 * reveal);
+      c
+        ..drawCircle(Offset.zero, outer - 2, line)
+        ..drawCircle(Offset.zero, outer - 7, line..color = p.accent.withValues(alpha: 0.2 * reveal));
+      final dot = Paint()..color = p.accentStrong.withValues(alpha: 0.8 * reveal);
+      for (var i = 0; i < 4; i++) {
+        final y = -(outer - 4.5);
+        c
+          ..drawPath(
+            Path()
+              ..addPolygon([Offset(0, y - 3.5), Offset(3.5, y), Offset(0, y + 3.5), Offset(-3.5, y)], true),
+            dot,
+          )
+          ..rotate(math.pi / 2);
+      }
     } else {
       final petal = Paint()
         ..style = PaintingStyle.stroke
@@ -770,7 +799,11 @@ class _InstrumentRing extends CustomPainter {
 
   @override
   bool shouldRepaint(_InstrumentRing old) =>
-      old.turn != turn || old.reveal != reveal || old.tactical != tactical || old.p != p;
+      old.turn != turn ||
+      old.reveal != reveal ||
+      old.tactical != tactical ||
+      old.classic != classic ||
+      old.p != p;
 }
 
 /// The console's frame: no plate, just a soft glow behind, lit edge lines

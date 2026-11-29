@@ -76,7 +76,13 @@ class KHeatmap extends StatelessWidget {
       final day = firstDay.add(Duration(days: w * 7 + d));
       if (day.day == 1) return day.month;
     }
-    return w == 0 ? firstDay.month : null;
+    // The partial month at the start gets a label only when the next one
+    // begins far enough away not to collide with it.
+    if (w != 0) return null;
+    for (var d = 7; d < 21; d++) {
+      if (firstDay.add(Duration(days: d)).day == 1) return null;
+    }
+    return firstDay.month;
   }
 }
 

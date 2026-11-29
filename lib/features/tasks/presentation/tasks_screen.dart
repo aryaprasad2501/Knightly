@@ -40,7 +40,7 @@ class TasksScreen extends ConsumerWidget {
 
     return KPage(
       eyebrow: eyebrow,
-      title: context.byStyle('Case files', 'Targets'),
+      title: context.byFamily(tactical: 'Case files', feline: 'Targets', classic: 'Tasks'),
       backdrop: KBackdrop.missions,
       actions: [
         if (search == null)

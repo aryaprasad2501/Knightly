@@ -81,182 +81,182 @@ Status: READY FOR REVIEW = generated, awaiting your approval; PLANNED = not prod
         shadow_cat/backgrounds/38_sc_layer_pink_violet_leaks.webp
 #39   READY FOR REVIEW   Atmospheric rooftop haze
         shadow_cat/backgrounds/39_sc_layer_rooftop_haze.webp
-#55   READY FOR REVIEW   Icon — Home (plate 192 px, glyph 192 + 96 px)
+#55   NOT USED           Icon — Home (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/55_home.png
         dark_knight/icons/glyph/55_home@96.png
         dark_knight/icons/plate/55_home.png
         shadow_cat/icons/glyph/55_home.png
         shadow_cat/icons/glyph/55_home@96.png
         shadow_cat/icons/plate/55_home.png
-#56   READY FOR REVIEW   Icon — Calendar (plate 192 px, glyph 192 + 96 px)
+#56   NOT USED           Icon — Calendar (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/56_calendar.png
         dark_knight/icons/glyph/56_calendar@96.png
         dark_knight/icons/plate/56_calendar.png
         shadow_cat/icons/glyph/56_calendar.png
         shadow_cat/icons/glyph/56_calendar@96.png
         shadow_cat/icons/plate/56_calendar.png
-#57   READY FOR REVIEW   Icon — Missions (plate 192 px, glyph 192 + 96 px)
+#57   NOT USED           Icon — Missions (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/57_missions.png
         dark_knight/icons/glyph/57_missions@96.png
         dark_knight/icons/plate/57_missions.png
         shadow_cat/icons/glyph/57_missions.png
         shadow_cat/icons/glyph/57_missions@96.png
         shadow_cat/icons/plate/57_missions.png
-#58   READY FOR REVIEW   Icon — Habits (plate 192 px, glyph 192 + 96 px)
+#58   NOT USED           Icon — Habits (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/58_habits.png
         dark_knight/icons/glyph/58_habits@96.png
         dark_knight/icons/plate/58_habits.png
         shadow_cat/icons/glyph/58_habits.png
         shadow_cat/icons/glyph/58_habits@96.png
         shadow_cat/icons/plate/58_habits.png
-#59   READY FOR REVIEW   Icon — Routines (plate 192 px, glyph 192 + 96 px)
+#59   NOT USED           Icon — Routines (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/59_routines.png
         dark_knight/icons/glyph/59_routines@96.png
         dark_knight/icons/plate/59_routines.png
         shadow_cat/icons/glyph/59_routines.png
         shadow_cat/icons/glyph/59_routines@96.png
         shadow_cat/icons/plate/59_routines.png
-#60   READY FOR REVIEW   Icon — Sleep (plate 192 px, glyph 192 + 96 px)
+#60   NOT USED           Icon — Sleep (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/60_sleep.png
         dark_knight/icons/glyph/60_sleep@96.png
         dark_knight/icons/plate/60_sleep.png
         shadow_cat/icons/glyph/60_sleep.png
         shadow_cat/icons/glyph/60_sleep@96.png
         shadow_cat/icons/plate/60_sleep.png
-#61   READY FOR REVIEW   Icon — Water (plate 192 px, glyph 192 + 96 px)
+#61   NOT USED           Icon — Water (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/61_water.png
         dark_knight/icons/glyph/61_water@96.png
         dark_knight/icons/plate/61_water.png
         shadow_cat/icons/glyph/61_water.png
         shadow_cat/icons/glyph/61_water@96.png
         shadow_cat/icons/plate/61_water.png
-#62   READY FOR REVIEW   Icon — Fitness (plate 192 px, glyph 192 + 96 px)
+#62   NOT USED           Icon — Fitness (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/62_fitness.png
         dark_knight/icons/glyph/62_fitness@96.png
         dark_knight/icons/plate/62_fitness.png
         shadow_cat/icons/glyph/62_fitness.png
         shadow_cat/icons/glyph/62_fitness@96.png
         shadow_cat/icons/plate/62_fitness.png
-#63   READY FOR REVIEW   Icon — Nutrition (plate 192 px, glyph 192 + 96 px)
+#63   NOT USED           Icon — Nutrition (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/63_nutrition.png
         dark_knight/icons/glyph/63_nutrition@96.png
         dark_knight/icons/plate/63_nutrition.png
         shadow_cat/icons/glyph/63_nutrition.png
         shadow_cat/icons/glyph/63_nutrition@96.png
         shadow_cat/icons/plate/63_nutrition.png
-#64   READY FOR REVIEW   Icon — Analytics (plate 192 px, glyph 192 + 96 px)
+#64   NOT USED           Icon — Analytics (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/64_analytics.png
         dark_knight/icons/glyph/64_analytics@96.png
         dark_knight/icons/plate/64_analytics.png
         shadow_cat/icons/glyph/64_analytics.png
         shadow_cat/icons/glyph/64_analytics@96.png
         shadow_cat/icons/plate/64_analytics.png
-#65   READY FOR REVIEW   Icon — Settings (plate 192 px, glyph 192 + 96 px)
+#65   NOT USED           Icon — Settings (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/65_settings.png
         dark_knight/icons/glyph/65_settings@96.png
         dark_knight/icons/plate/65_settings.png
         shadow_cat/icons/glyph/65_settings.png
         shadow_cat/icons/glyph/65_settings@96.png
         shadow_cat/icons/plate/65_settings.png
-#66   READY FOR REVIEW   Icon — Notifications (plate 192 px, glyph 192 + 96 px)
+#66   NOT USED           Icon — Notifications (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/66_notifications.png
         dark_knight/icons/glyph/66_notifications@96.png
         dark_knight/icons/plate/66_notifications.png
         shadow_cat/icons/glyph/66_notifications.png
         shadow_cat/icons/glyph/66_notifications@96.png
         shadow_cat/icons/plate/66_notifications.png
-#67   READY FOR REVIEW   Icon — Backup (plate 192 px, glyph 192 + 96 px)
+#67   NOT USED           Icon — Backup (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/67_backup.png
         dark_knight/icons/glyph/67_backup@96.png
         dark_knight/icons/plate/67_backup.png
         shadow_cat/icons/glyph/67_backup.png
         shadow_cat/icons/glyph/67_backup@96.png
         shadow_cat/icons/plate/67_backup.png
-#68   READY FOR REVIEW   Icon — Projects (plate 192 px, glyph 192 + 96 px)
+#68   NOT USED           Icon — Projects (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/68_projects.png
         dark_knight/icons/glyph/68_projects@96.png
         dark_knight/icons/plate/68_projects.png
         shadow_cat/icons/glyph/68_projects.png
         shadow_cat/icons/glyph/68_projects@96.png
         shadow_cat/icons/plate/68_projects.png
-#69   READY FOR REVIEW   Icon — Priority (plate 192 px, glyph 192 + 96 px)
+#69   NOT USED           Icon — Priority (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/69_priority.png
         dark_knight/icons/glyph/69_priority@96.png
         dark_knight/icons/plate/69_priority.png
         shadow_cat/icons/glyph/69_priority.png
         shadow_cat/icons/glyph/69_priority@96.png
         shadow_cat/icons/plate/69_priority.png
-#70   READY FOR REVIEW   Icon — Clock (plate 192 px, glyph 192 + 96 px)
+#70   NOT USED           Icon — Clock (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/70_clock.png
         dark_knight/icons/glyph/70_clock@96.png
         dark_knight/icons/plate/70_clock.png
         shadow_cat/icons/glyph/70_clock.png
         shadow_cat/icons/glyph/70_clock@96.png
         shadow_cat/icons/plate/70_clock.png
-#71   READY FOR REVIEW   Icon — Search (plate 192 px, glyph 192 + 96 px)
+#71   NOT USED           Icon — Search (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/71_search.png
         dark_knight/icons/glyph/71_search@96.png
         dark_knight/icons/plate/71_search.png
         shadow_cat/icons/glyph/71_search.png
         shadow_cat/icons/glyph/71_search@96.png
         shadow_cat/icons/plate/71_search.png
-#72   READY FOR REVIEW   Icon — Add (plate 192 px, glyph 192 + 96 px)
+#72   NOT USED           Icon — Add (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/72_add.png
         dark_knight/icons/glyph/72_add@96.png
         dark_knight/icons/plate/72_add.png
         shadow_cat/icons/glyph/72_add.png
         shadow_cat/icons/glyph/72_add@96.png
         shadow_cat/icons/plate/72_add.png
-#73   READY FOR REVIEW   Icon — Edit (plate 192 px, glyph 192 + 96 px)
+#73   NOT USED           Icon — Edit (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/73_edit.png
         dark_knight/icons/glyph/73_edit@96.png
         dark_knight/icons/plate/73_edit.png
         shadow_cat/icons/glyph/73_edit.png
         shadow_cat/icons/glyph/73_edit@96.png
         shadow_cat/icons/plate/73_edit.png
-#74   READY FOR REVIEW   Icon — Delete (plate 192 px, glyph 192 + 96 px)
+#74   NOT USED           Icon — Delete (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/74_delete.png
         dark_knight/icons/glyph/74_delete@96.png
         dark_knight/icons/plate/74_delete.png
         shadow_cat/icons/glyph/74_delete.png
         shadow_cat/icons/glyph/74_delete@96.png
         shadow_cat/icons/plate/74_delete.png
-#75   READY FOR REVIEW   Icon — Archive (plate 192 px, glyph 192 + 96 px)
+#75   NOT USED           Icon — Archive (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/75_archive.png
         dark_knight/icons/glyph/75_archive@96.png
         dark_knight/icons/plate/75_archive.png
         shadow_cat/icons/glyph/75_archive.png
         shadow_cat/icons/glyph/75_archive@96.png
         shadow_cat/icons/plate/75_archive.png
-#76   READY FOR REVIEW   Icon — Complete (plate 192 px, glyph 192 + 96 px)
+#76   NOT USED           Icon — Complete (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/76_complete.png
         dark_knight/icons/glyph/76_complete@96.png
         dark_knight/icons/plate/76_complete.png
         shadow_cat/icons/glyph/76_complete.png
         shadow_cat/icons/glyph/76_complete@96.png
         shadow_cat/icons/plate/76_complete.png
-#77   READY FOR REVIEW   Icon — Repeat (plate 192 px, glyph 192 + 96 px)
+#77   NOT USED           Icon — Repeat (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/77_repeat.png
         dark_knight/icons/glyph/77_repeat@96.png
         dark_knight/icons/plate/77_repeat.png
         shadow_cat/icons/glyph/77_repeat.png
         shadow_cat/icons/glyph/77_repeat@96.png
         shadow_cat/icons/plate/77_repeat.png
-#78   READY FOR REVIEW   Icon — Reminder (plate 192 px, glyph 192 + 96 px)
+#78   NOT USED           Icon — Reminder (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/78_reminder.png
         dark_knight/icons/glyph/78_reminder@96.png
         dark_knight/icons/plate/78_reminder.png
         shadow_cat/icons/glyph/78_reminder.png
         shadow_cat/icons/glyph/78_reminder@96.png
         shadow_cat/icons/plate/78_reminder.png
-#79   READY FOR REVIEW   Icon — Progress (plate 192 px, glyph 192 + 96 px)
+#79   NOT USED           Icon — Progress (plate 192 px, glyph 192 + 96 px)
         dark_knight/icons/glyph/79_progress.png
         dark_knight/icons/glyph/79_progress@96.png
         dark_knight/icons/plate/79_progress.png
         shadow_cat/icons/glyph/79_progress.png
         shadow_cat/icons/glyph/79_progress@96.png
         shadow_cat/icons/plate/79_progress.png
-#80   READY FOR REVIEW   Empty-state illustrations (4 per theme)
+#80   NOT USED           Empty-state illustrations (4 per theme)
         dark_knight/illustrations/080_dk_empty_states_all_clear.png
         dark_knight/illustrations/080_dk_empty_states_no_habits.png
         dark_knight/illustrations/080_dk_empty_states_no_missions.png
@@ -297,42 +297,42 @@ Status: READY FOR REVIEW = generated, awaiting your approval; PLANNED = not prod
         shared/textures/95_noise_tile.png
 #96   READY FOR REVIEW   Glass panel overlay
         shared/textures/96_glass_overlay.png
-#97   READY FOR REVIEW   Home — command centre focus frame
+#97   NOT USED           Home — command centre focus frame
         dark_knight/pages/097_dk_home_mission_focus_frame.png
         shadow_cat/pages/097_sc_home_mission_focus_frame.png
-#98   READY FOR REVIEW   Calendar — city operations timeline / moon-phase strip
+#98   NOT USED           Calendar — city operations timeline / moon-phase strip
         dark_knight/pages/098_dk_calendar_timeline_strip.png
         shadow_cat/pages/098_sc_calendar_timeline_strip.png
-#99   READY FOR REVIEW   Tasks — classified mission board card
+#99   NOT USED           Tasks — classified mission board card
         dark_knight/pages/099_dk_tasks_case_file_card.png
         shadow_cat/pages/099_sc_tasks_case_file_card.png
-#100  READY FOR REVIEW   Track — monitoring dashboard dial
+#100  NOT USED           Track — monitoring dashboard dial
         dark_knight/pages/100_dk_track_monitor_dial.png
         shadow_cat/pages/100_sc_track_monitor_dial.png
-#101  READY FOR REVIEW   Settings — suit systems / wardrobe panel
+#101  NOT USED           Settings — suit systems / wardrobe panel
         dark_knight/pages/101_dk_settings_suit_panel.webp
         shadow_cat/pages/101_sc_settings_suit_panel.webp
-#102  READY FOR REVIEW   Routines — mission preparation sequence rail
+#102  NOT USED           Routines — mission preparation sequence rail
         dark_knight/pages/102_dk_routines_sequence_rail.png
         shadow_cat/pages/102_sc_routines_sequence_rail.png
-#103  READY FOR REVIEW   Sleep — night watch header
+#103  NOT USED           Sleep — night watch header
         dark_knight/pages/103_dk_sleep_night_watch_header.webp
         shadow_cat/pages/103_sc_sleep_night_watch_header.webp
-#104  READY FOR REVIEW   Fitness — training protocol header
+#104  NOT USED           Fitness — training protocol header
         dark_knight/pages/104_dk_fitness_training_header.webp
         shadow_cat/pages/104_sc_fitness_training_header.webp
-#105  READY FOR REVIEW   Nutrition — energy and fuel gauge
+#105  NOT USED           Nutrition — energy and fuel gauge
         dark_knight/pages/105_dk_nutrition_fuel_gauge.png
         shadow_cat/pages/105_sc_nutrition_fuel_gauge.png
-#106  READY FOR REVIEW   Analytics — tactical intelligence background
+#106  NOT USED           Analytics — tactical intelligence background
         dark_knight/pages/106_dk_analytics_intel_background.webp
         shadow_cat/pages/106_sc_analytics_intel_background.webp
-#107  READY FOR REVIEW   Full-page empty-state scenes (2 per theme)
+#107  NOT USED           Full-page empty-state scenes (2 per theme)
         dark_knight/illustrations/107_dk_empty_scene_all_clear.webp
         dark_knight/illustrations/107_dk_empty_scene_first_launch.webp
         shadow_cat/illustrations/107_sc_empty_scene_all_clear.webp
         shadow_cat/illustrations/107_sc_empty_scene_first_launch.webp
-#108  READY FOR REVIEW   Dialog and bottom-sheet elements
+#108  NOT USED           Dialog and bottom-sheet elements
         dark_knight/pages/108_dk_sheet_and_dialog_elements_dialog_frame.png
         dark_knight/pages/108_dk_sheet_and_dialog_elements_sheet_top.png
         shadow_cat/pages/108_sc_sheet_and_dialog_elements_dialog_frame.png
@@ -346,3 +346,9 @@ PLANNED
                   Download from a CC0 sound pack after approval (no audio encoder on this machine)
 118–121  Batch 4  Fonts: Dark Knight display, Shadow Cat display, body, data
                   Download OFL fonts after approval; body font Inter is already bundled
+
+BATCH 2 DECISION (2026-11-29)
+-----------------------------
+#55-80 and #97-108 are not used: the owner keeps Dark Knight and Shadow Cat as they are.
+The app already draws its icons as vector glyphs, and its own backdrops and panel art cover the page
+visuals. The files stay here for reference.

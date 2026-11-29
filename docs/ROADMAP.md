@@ -69,13 +69,13 @@ Rules that shape the order:
 | # | Feature | Size | What it involves |
 |---|---|---|---|
 | 10a | Units | M | Settings › Units: kg/lb, ml/oz (and cm/ft-in for height). Data stays metric; only display and entry convert. Touches water, workouts, body stats, nutrition |
-| 10b | Localization | L ⚑ | Move all screen text (~several thousand strings) into ARB files (`flutter_localizations`, part of the SDK, plus `intl` ⚑), then add languages (e.g. Hindi). Last, because every new screen above would otherwise need translating twice. **You'd supply or approve the translations** |
+| 10b | ~~Localization~~ **Not wanted (owner, 2026-11-29)** | L ⚑ | Move all screen text (~several thousand strings) into ARB files (`flutter_localizations`, part of the SDK, plus `intl` ⚑), then add languages (e.g. Hindi). Last, because every new screen above would otherwise need translating twice. **You'd supply or approve the translations** |
 
 ## Phase 7 — Theme pack
 
 | # | Item | Size | Notes |
 |---|---|---|---|
-| T | Theme pack batches 2–4 | L ⚑ | More icons, page pictures and animations from KNIGHTLY_THEME_PACK; some downloads need approval (DOWNLOAD_REQUESTS.txt) |
+| T | ~~Theme pack batches 2–4~~ **Not wanted (owner, 2026-11-29): Dark Knight and Shadow Cat stay as they are; Classic added instead** | L ⚑ | More icons, page pictures and animations from KNIGHTLY_THEME_PACK; some downloads need approval (DOWNLOAD_REQUESTS.txt) |
 
 ## Only if publishing someday
 
@@ -100,3 +100,9 @@ items. Order can change anytime; the dependencies are:
 - Help links to Report a bug, so #11 comes before #13.
 - Search includes the Wishlist once #1 exists.
 - Localization goes last.
+
+## Status (2026-11-29)
+
+Phases 1–5 and Units are done, plus the Classic theme. The owner closed the rest: no localization, no
+more theme pack batches, and **no changes to the current app or to Dark Knight / Shadow Cat**. Only bug
+fixes and the phone checks in Phase 0 remain.

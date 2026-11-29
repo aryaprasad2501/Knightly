@@ -259,7 +259,7 @@ ROWS = [
     # Packaged & instant
     (9000701, 'Instant noodles, masala (like Maggi), dry', 'pack', 439, 8.5, 60, 18.3, 2.5, [('1 pack', 70), ('1 double pack', 140)]),
     (9000702, 'Instant noodles, masala (like Maggi), cooked', 'pack', 123, 2.4, 16.8, 5.1, 0.7, [('1 bowl (1 pack)', 250)]),
-    (9000703, 'Atta noodles (like Maggi Atta), dry', 'pack', 400, 10, 60, 13.3, 7, [('1 pack', 75)]),
+    (9000703, 'Instant noodles, whole wheat atta (like Maggi Atta), dry', 'pack', 400, 10, 60, 13.3, 7, [('1 pack', 75)]),
     (9000704, 'Cup noodles, masala, dry', 'pack', 446, 9, 60, 19, 2.5, [('1 cup', 70)]),
     (9000705, 'Instant pasta, masala, dry', 'pack', 388, 9, 70, 8, 3, [('1 pack', 65)]),
     (9000706, 'Potato chips, masala (like Lay\'s Magic Masala)', 'pack', 540, 7, 53, 33.3, 4, [('1 small pack', 26), ('1 large pack', 52)]),

@@ -155,7 +155,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
               label: 'Search foods',
               controller: _search,
               glyph: KGlyphs.search,
-              hint: 'e.g. egg, rice, banana, chicken breast',
+              hint: 'e.g. roti, dal, paneer, maggi, banana',
               textInputAction: TextInputAction.search,
               textCapitalization: TextCapitalization.none,
               onChanged: (_) => setState(() {}),
@@ -230,7 +230,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                 ? Padding(
                     padding: const EdgeInsets.all(KSpacing.gutter),
                     child: Text(
-                      'Search over 7,400 foods, or save your own dishes with "New food". '
+                      'Search over 7,700 foods (about 300 Indian), or save your own dishes with "New food". '
                       'What you log shows here next time.',
                       style: text.bodyMedium?.copyWith(color: p.textSecondary),
                     ),

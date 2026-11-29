@@ -73,3 +73,6 @@ insight/
 # Firebase config (project keys): kept out of Git. See docs/CLOUD_SYNC_PLAN.md.
 /google-services.json
 android/app/google-services.json
+
+# Built APKs handed to the owner
+/*.apk

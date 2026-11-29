@@ -156,3 +156,4 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Units: kg/lb, ml/fl oz, cm/ft-in in Settings › Units, display and entry (2026-11-29)
 - [x] Classic theme: calm third theme, subtle animation only (2026-11-29); Pixel 8 frame timing recorded; low-end AVD not yet measured
 - [x] Theme pack batch 2 reviewed: not used; Dark Knight and Shadow Cat stay as they are (2026-11-29)
+- [x] Indian foods in the food list (~300, Indian first in search) (2026-11-29)

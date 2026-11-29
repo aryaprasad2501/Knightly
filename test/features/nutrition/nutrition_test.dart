@@ -37,10 +37,41 @@ void main() {
     );
 
     test('holds the USDA SR Legacy foods with unique ids and sane values', () {
-      expect(library.foods.length, 7448);
-      expect(library.foods.map((f) => f.id).toSet().length, 7448);
+      expect(library.foods.where((f) => !f.isIndian).length, 7448);
+      expect(library.foods.map((f) => f.id).toSet().length, library.foods.length);
       expect(library.foods.every((f) => f.per100g.kcal >= 0 && f.per100g.kcal <= 902), isTrue);
       expect(library.categories, isNot(contains('Baby Foods')));
+    });
+
+    test('Indian foods are there, in their own categories, and come first', () {
+      final indian = library.foods.where((f) => f.isIndian).toList();
+      expect(indian.length, greaterThanOrEqualTo(240));
+      expect(indian.every((f) => f.category.startsWith('Indian: ') && f.portions.isNotEmpty), isTrue);
+      expect(library.sortedCategories.first, startsWith('Indian: '));
+
+      final maggi = library.search('maggi');
+      expect(maggi.first.name, contains('like Maggi'));
+      expect(library.search('roti').first.name, startsWith('Roti / chapati'));
+      expect(library.search('rice').first.isIndian, isTrue);
+      expect(library.search('dal').first.isIndian, isTrue);
+      for (final q in [
+        'samosa',
+        'idli',
+        'dosa',
+        'paneer',
+        'biryani',
+        'chai',
+        'poha',
+        'gulab jamun',
+        'momos',
+      ]) {
+        expect(library.search(q), isNotEmpty, reason: q);
+        expect(library.search(q).first.isIndian, isTrue, reason: q);
+      }
+      // One roti weighs 40 g: about 106 kcal.
+      final roti = library.search('roti').first;
+      final one = roti.portions.firstWhere((p) => p.label == '1 roti');
+      expect(roti.forGrams(one.grams).kcal, closeTo(106, 1));
     });
 
     test('a raw egg is 143 kcal per 100 g, and one large egg weighs 50 g', () {

@@ -139,7 +139,8 @@ class _NutritionPanel extends ConsumerWidget {
                 Semantics(
                   container: true,
                   child: Text(
-                    'Food data: USDA FoodData Central (public domain).',
+                    'Food data: USDA FoodData Central (public domain) and approximate Indian values (recipes vary; '
+                    'pack labels are more exact).',
                     style: text.bodySmall?.copyWith(color: p.textMuted),
                   ),
                 ),

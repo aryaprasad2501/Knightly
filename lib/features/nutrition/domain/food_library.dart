@@ -8,7 +8,8 @@ class FoodPortion {
   final double grams;
 }
 
-/// A food from the bundled list (USDA SR Legacy). Values per 100 g.
+/// A food from the bundled list (USDA SR Legacy, plus Indian foods with ids
+/// from [indianIdStart]). Values per 100 g.
 class LibraryFood {
   LibraryFood({
     required this.id,
@@ -27,6 +28,12 @@ class LibraryFood {
   final List<FoodPortion> portions;
 
   final List<String> _words;
+
+  /// Ids of the bundled Indian foods start here (tool/nutrition/indian_foods.py).
+  static const indianIdStart = 9000000;
+
+  /// One of the bundled Indian foods; they come first in search.
+  bool get isIndian => id > indianIdStart;
 
   /// The part before the first comma ("Egg" of "Egg, whole, raw, fresh").
   String get headline => name.split(',').first;
@@ -48,6 +55,12 @@ class FoodLibrary {
   late final Map<int, LibraryFood> _byId = {for (final f in foods) f.id: f};
 
   LibraryFood? byId(int id) => _byId[id];
+
+  /// Categories for the filter chips: Indian ones first, then the rest A–Z.
+  List<String> get sortedCategories => [
+    ...categories.where((c) => c.startsWith('Indian')),
+    ...(categories.where((c) => !c.startsWith('Indian')).toList()..sort()),
+  ];
 
   /// Builds the library from the decoded `assets/data/foods.json`.
   factory FoodLibrary.fromJson(Map<String, Object?> json) {
@@ -91,6 +104,8 @@ class FoodLibrary {
       if (!lower.startsWith(words.first)) score += 1000;
       if (!words.every((q) => LibraryFood._wordsOf(head).any((w) => w.startsWith(q)))) score += 300;
       if (!f._words.contains(words.first) && !f._words.contains('${words.first}s')) score += 200;
+      // Most people using Knightly eat Indian food: those come first.
+      if (f.isIndian) score -= 400;
       scored.add((score, f));
     }
     scored.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.name.compareTo(b.$2.name));

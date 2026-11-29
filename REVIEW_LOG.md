@@ -63,6 +63,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 48 | Classic theme | be03e00 | Settings > choose CLASSIC; walk every tab, a details page, Insights; switch back and forth |
 | 49 | Classic polish from the emulator | d409375 | Classic: Home dial, Track title, Insights ticker; Insights > Habit year month letters |
 | 50 | Classic frame timing recorded | efada45 | Nothing to try: docs/PERFORMANCE.md › Classic theme |
+| 51 | Indian foods | (this commit) | Track > Nutrition > add: search maggi, roti, dal, samosa; Indian chips first |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

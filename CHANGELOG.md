@@ -16,6 +16,12 @@ versions follow `pubspec.yaml`.
   late in a month.
 
 ### Added
+- **Indian foods in Nutrition**: about 300 Indian foods in nine "Indian:" categories (breads & rice, dals &
+  curries, non-veg, breakfast & tiffin, snacks & street food, sweets, drinks, packaged & instant, staples &
+  dairy): roti, paratha, biryani, dal tadka, rajma, paneer dishes, idli, dosa, poha, samosa, vada pav,
+  momos, gulab jamun, chai, lassi, Maggi-style noodles, Parle-G-style biscuits and more, with Indian
+  servings (1 roti, 1 katori, 1 plate, 1 pack). They come first in search and in the category chips.
+  Values are approximate per 100 g; pack labels are more exact.
 - **Classic theme** (Settings › theme, or the welcome tour): a third, quiet theme for those who prefer
   less spectacle. Deep ink, ivory type and antique-gold rules; even rounded corners; Cormorant headings;
   a gold "K" monogram. Pages sit under a calm sky where a few faint stars twinkle and a lamp glow breathes

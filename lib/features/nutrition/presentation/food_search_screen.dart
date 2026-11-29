@@ -195,7 +195,7 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: KSpacing.gutter),
                 children: [
-                  for (final c in lib.categories.toList()..sort())
+                  for (final c in lib.sortedCategories)
                     Padding(
                       padding: const EdgeInsets.only(right: KSpacing.sm),
                       child: Center(

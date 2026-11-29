@@ -173,3 +173,18 @@ The emulator was slower this session than in the table above (Track baseline ~19
 3–5 ms), so scroll numbers are only comparable with each other: Insights scrolls about 30 % heavier
 than Track. **Not measured on Knightly_LowEnd** — that AVD crashed on boot (exit 139) this session.
 Low mode exists for weak phones; measure it on real low-end hardware before release.
+
+## Classic theme (2026-11-29)
+
+Classic draws its sky with `ClassicScenePainter`: one gradient, one radial glow and 34 dots per frame
+at 30 Hz, no bitmap. Same scripted run, release build with the probe, Pixel 8 AVD, back to back with
+Shadow Cat in the same session (11 windows of 5 s each):
+
+| Theme | Raster p50 | Raster p90 | Build p90 | Over 16.7 ms, total |
+|---|---|---|---|---|
+| Classic | 14.2–16.1 ms | 17.1–17.7 ms | 1.3–2.9 ms | 606 |
+| Shadow Cat | 14.7–16.1 ms | 17.0–17.8 ms | 1.3–2.7 ms | 651 |
+
+In this session the emulator paced every frame to the host display, so both themes cluster at about
+16 ms (see "How to measure"); the comparison, not the absolute number, is the result: Classic costs no
+more than Shadow Cat. Not yet measured on `Knightly_LowEnd` (that AVD did not boot last time).

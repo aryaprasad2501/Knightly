@@ -154,4 +154,4 @@ Original brief: **Routines domain + data layer** — `Routine` (name, time of da
 - [x] Help Center: Settings › Help with guides, FAQ, search, tour, Report a bug (2026-11-29)
 - [x] Demo mode: sample data in a separate temporary database, DEMO band, Leave wipes (2026-11-29)
 - [x] Units: kg/lb, ml/fl oz, cm/ft-in in Settings › Units, display and entry (2026-11-29)
-- [x] Classic theme: calm third theme, subtle animation only (2026-11-29); frame timing on the low-end AVD not yet measured
+- [x] Classic theme: calm third theme, subtle animation only (2026-11-29); Pixel 8 frame timing recorded; low-end AVD not yet measured

@@ -15,7 +15,15 @@ versions follow `pubspec.yaml`.
 - Habit heatmaps no longer print two month initials on top of each other ("ND") when the year starts
   late in a month.
 
+### Fixed
+- **Scrolling felt slow to show content**: page sections that come into view while scrolling now appear at
+  once (the entrance plays only while a page first opens), and Insights panels start their shorter entrance
+  as soon as they reach the screen.
+
 ### Added
+- **Calories burned for workouts**: each workout shows kcal burned (MET by exercise type × your weight ×
+  time, Compendium of Physical Activities), also in the Workouts card ("this week"), recent rows and the
+  workout log. Needs your weight in Body stats; without it nothing is guessed.
 - **Indian foods in Nutrition**: about 300 Indian foods in nine "Indian:" categories (breads & rice, dals &
   curries, non-veg, breakfast & tiffin, snacks & street food, sweets, drinks, packaged & instant, staples &
   dairy): roti, paratha, biryani, dal tadka, rajma, paneer dishes, idli, dosa, poha, samosa, vada pav,

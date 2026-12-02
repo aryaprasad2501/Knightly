@@ -10,6 +10,22 @@ import '../theme/theme_context.dart';
 ///
 /// Plays once per mount and never again on rebuilds; skipped when the system
 /// asks for reduced motion. At rest it adds no layer, so it costs nothing.
+/// Marks when a page started, so [KReveal] plays only while the page first
+/// assembles. Sections first built later (scrolled into view) appear at once
+/// instead of fading in after a delay.
+class KRevealScope extends InheritedWidget {
+  const KRevealScope({super.key, required this.since, required super.child});
+
+  /// Runs from the page's first build.
+  final Stopwatch since;
+
+  /// How long after the page opens sections still play their entrance.
+  static const window = Duration(milliseconds: 600);
+
+  @override
+  bool updateShouldNotify(KRevealScope oldWidget) => oldWidget.since != since;
+}
+
 class KReveal extends StatefulWidget {
   const KReveal({super.key, required this.order, required this.child});
 
@@ -44,7 +60,9 @@ class _KRevealState extends State<KReveal> with SingleTickerProviderStateMixin {
     super.didChangeDependencies();
     if (_started) return;
     _started = true;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    final scope = context.getInheritedWidgetOfExactType<KRevealScope>();
+    if (MediaQuery.disableAnimationsOf(context) ||
+        (scope != null && scope.since.elapsed > KRevealScope.window)) {
       _controller.value = 1;
       return;
     }

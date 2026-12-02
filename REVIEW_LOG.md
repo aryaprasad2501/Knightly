@@ -64,6 +64,7 @@ git diff review-start-2026-11-28..HEAD --stat
 | 49 | Classic polish from the emulator | d409375 | Classic: Home dial, Track title, Insights ticker; Insights > Habit year month letters |
 | 50 | Classic frame timing recorded | efada45 | Nothing to try: docs/PERFORMANCE.md › Classic theme |
 | 51 | Indian foods | bda188a | Track > Nutrition > add: search maggi, roti, dal, samosa; Indian chips first |
+| 52 | Scroll delay fix; workout calories | (this commit) | Scroll Track and Insights fast; set weight, finish a workout, see kcal |
 ### CRUD audit (2026-11-28)
 
 | Item | Create | View | Edit | Delete |

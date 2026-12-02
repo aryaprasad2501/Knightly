@@ -93,9 +93,18 @@ class WorkoutScreen extends ConsumerWidget {
                 value: workout.volume == 0 ? '—' : context.units.weightOf(workout.volume),
                 label: 'Volume',
               ),
+              const SizedBox(width: KSpacing.lg),
+              _Stat(value: '${ref.watch(workoutCaloriesProvider)(workout) ?? '—'}', label: 'kcal'),
             ],
           ),
         ),
+        if (ref.watch(bodyStatsProvider).value?.weightKg == null) ...[
+          const SizedBox(height: KSpacing.sm),
+          Text(
+            'Add your weight in Track › Workouts › Body stats to count calories burned.',
+            style: text.bodySmall?.copyWith(color: p.textMuted),
+          ),
+        ],
         const SizedBox(height: KSpacing.lg),
         if (exercises.isEmpty)
           const KEmptyState(

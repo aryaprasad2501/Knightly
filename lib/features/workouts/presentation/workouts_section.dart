@@ -79,7 +79,8 @@ class WorkoutsSection extends ConsumerWidget {
                   container: true,
                   label:
                       'This week: ${week.workouts} workouts, ${setCount(week.sets)}'
-                      '${week.volume == 0 ? '' : ', ${context.units.weightOf(week.volume)} lifted'}',
+                      '${week.volume == 0 ? '' : ', ${context.units.weightOf(week.volume)} lifted'}'
+                      '${(week.calories ?? 0) > 0 ? ', ${week.calories} kcal burned' : ''}',
                   excludeSemantics: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,6 +109,11 @@ class WorkoutsSection extends ConsumerWidget {
                                 if (week.volume > 0)
                                   Text(
                                     context.units.weightOf(week.volume),
+                                    style: text.bodySmall?.copyWith(color: p.textMuted),
+                                  ),
+                                if ((week.calories ?? 0) > 0)
+                                  Text(
+                                    '${week.calories} kcal burned',
                                     style: text.bodySmall?.copyWith(color: p.textMuted),
                                   ),
                               ],
@@ -262,13 +268,14 @@ class _ActiveBanner extends StatelessWidget {
   }
 }
 
-class _RecentRow extends StatelessWidget {
+class _RecentRow extends ConsumerWidget {
   const _RecentRow({required this.workout});
 
   final Workout workout;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kcal = ref.watch(workoutCaloriesProvider)(workout);
     final p = context.palette;
     final text = context.textStyles;
     final date = MaterialLocalizations.of(context).formatShortMonthDay(workout.startedAt);
@@ -301,7 +308,8 @@ class _RecentRow extends StatelessWidget {
                 children: [
                   Text(date, style: text.bodySmall),
                   Text(
-                    '${setCount(workout.doneSets)}${workout.volume == 0 ? '' : ' · ${context.units.weightOf(workout.volume)}'}',
+                    '${setCount(workout.doneSets)}${workout.volume == 0 ? '' : ' · ${context.units.weightOf(workout.volume)}'}'
+                    '${(kcal ?? 0) > 0 ? ' · $kcal kcal' : ''}',
                     style: text.bodySmall?.copyWith(color: p.textMuted),
                   ),
                 ],

@@ -20,7 +20,7 @@ class EntranceOnView extends StatefulWidget {
     super.key,
     required this.builder,
     required this.effects,
-    this.duration = const Duration(milliseconds: 900),
+    this.duration = const Duration(milliseconds: 450),
     this.delay = Duration.zero,
     this.hold = false,
   });
@@ -99,7 +99,9 @@ class _EntranceOnViewState extends State<EntranceOnView> with SingleTickerProvid
     final box = context.findRenderObject() as RenderBox?;
     if (box == null || !box.hasSize || !box.attached) return;
     final top = box.localToGlobal(Offset.zero).dy;
-    if (top < _screen * 0.92) {
+    // Start as soon as any part comes on screen, so the panel never lags
+    // behind the scroll.
+    if (top < _screen) {
       _started = true;
       if (widget.delay == Duration.zero) {
         _c.forward();

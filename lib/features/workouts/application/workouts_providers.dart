@@ -9,6 +9,7 @@ import '../../../core/time/habit_schedule.dart' show weekStartOf;
 import '../../settings/data/settings_repository.dart';
 import '../data/workout_repository.dart';
 import '../domain/body_stats.dart';
+import '../domain/calories_burned.dart';
 import '../domain/exercise.dart';
 import '../domain/workout.dart';
 import '../domain/workout_template.dart';
@@ -66,11 +67,20 @@ final exerciseHistoryProvider = Provider.family<ExerciseHistory, String>(
 
 /// This week's training (Monday to today) for Track and Home.
 class WorkoutWeek {
-  const WorkoutWeek({required this.workouts, required this.sets, required this.volume, required this.days});
+  const WorkoutWeek({
+    required this.workouts,
+    required this.sets,
+    required this.volume,
+    required this.days,
+    this.calories,
+  });
 
   final int workouts;
   final int sets;
   final double volume;
+
+  /// Calories burned in this week's workouts; null without a body weight.
+  final int? calories;
 
   /// Mondays-first flags: was there a finished workout that day.
   final List<bool> days;
@@ -84,12 +94,25 @@ final workoutWeekProvider = Provider<WorkoutWeek>((ref) {
       if (!CalendarDate.of(w.startedAt).isBefore(monday) && !CalendarDate.of(w.startedAt).isAfter(today)) w,
   ];
   final dates = {for (final w in week) CalendarDate.of(w.startedAt)};
+  final burned = ref.watch(workoutCaloriesProvider);
+  final hasWeight = ref.watch(bodyStatsProvider).value?.weightKg != null;
   return WorkoutWeek(
+    calories: hasWeight ? week.fold<int>(0, (sum, w) => sum + (burned(w) ?? 0)) : null,
     workouts: week.length,
     sets: week.fold(0, (n, w) => n + w.doneSets),
     volume: week.fold(0.0, (v, w) => v + w.volume),
     days: [for (var i = 0; i < 7; i++) dates.contains(monday.addDays(i))],
   );
+});
+
+/// Calories burned in a workout (see `calories_burned.dart`), from the body
+/// weight in Body stats and each exercise's category; null without a weight.
+final workoutCaloriesProvider = Provider<int? Function(Workout)>((ref) {
+  final weight = ref.watch(bodyStatsProvider).value?.weightKg;
+  final library = ref.watch(exerciseLibraryProvider).value;
+  final now = ref.watch(clockProvider)();
+  return (w) =>
+      workoutCalories(w, weightKg: weight, categoryOf: (id) => library?.byId(id)?.category, now: now);
 });
 
 /// User actions on workouts. Widgets never touch the repository directly.

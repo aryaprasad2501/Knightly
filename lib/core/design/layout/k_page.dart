@@ -65,6 +65,9 @@ class KPage extends StatefulWidget {
 }
 
 class _KPageState extends State<KPage> {
+  /// Sections built after the first moments (scrolled into view) skip the entrance.
+  final _revealClock = Stopwatch()..start();
+
   final _scroll = ScrollController();
   final _offset = ValueNotifier<double>(0);
 
@@ -199,8 +202,11 @@ class _KPageState extends State<KPage> {
                   KSpacing.gutter,
                   insets.bottom + KSpacing.xxl,
                 ),
-                sliver: SliverList.list(
-                  children: [for (final (i, child) in children.indexed) KReveal(order: i, child: child)],
+                sliver: KRevealScope(
+                  since: _revealClock,
+                  child: SliverList.list(
+                    children: [for (final (i, child) in children.indexed) KReveal(order: i, child: child)],
+                  ),
                 ),
               ),
             ],

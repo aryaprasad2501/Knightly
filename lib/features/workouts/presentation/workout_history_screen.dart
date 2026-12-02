@@ -39,6 +39,8 @@ class WorkoutHistoryScreen extends ConsumerWidget {
     }
     final sets = all.fold(0, (n, w) => n + w.doneSets);
     final volume = all.fold(0.0, (v, w) => v + w.volume);
+    final burned = ref.watch(workoutCaloriesProvider);
+    final kcal = all.fold(0, (n, w) => n + (burned(w) ?? 0));
     final months = <String, List<Workout>>{};
     final loc = MaterialLocalizations.of(context);
     for (final w in all) {
@@ -54,6 +56,7 @@ class WorkoutHistoryScreen extends ConsumerWidget {
               _Total(value: '${all.length}', label: all.length == 1 ? 'Workout' : 'Workouts'),
               _Total(value: '$sets', label: 'Sets'),
               _Total(value: volume == 0 ? '—' : context.units.weightOf(volume), label: 'Lifted'),
+              _Total(value: kcal == 0 ? '—' : '$kcal', label: 'kcal burned'),
             ],
           ),
         ),
@@ -108,6 +111,11 @@ class WorkoutHistoryScreen extends ConsumerWidget {
                                 if (w.volume > 0)
                                   Text(
                                     context.units.weightOf(w.volume),
+                                    style: text.bodySmall?.copyWith(color: p.textMuted),
+                                  ),
+                                if ((burned(w) ?? 0) > 0)
+                                  Text(
+                                    '${burned(w)} kcal',
                                     style: text.bodySmall?.copyWith(color: p.textMuted),
                                   ),
                               ],
